@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {solveTwoBone,softReach} from '../dist/animation/math.js';
 import {AnimationController,profilePhase,sampleMotion} from '../dist/animation/controller.js';
-import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=1.1.1-r2';
+import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=anim-001.2';
 import {PaintedFighter} from '../dist/folmer-rig.js';
 const json=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
 const rig=json('assets/rigs/humanoid_v1.json'),motions=json('assets/animations/humanoid_motions_v1.json').motions,profiles=json('assets/animations/weapon_profiles_v1.json').profiles,manifest=json('assets/packs/reference/manifest.runtime.json');
@@ -43,3 +43,60 @@ const eps=1e-5,key=.43,channel='rightX',clip=motions.vertical;
 const left=(sampleMotion(clip,key)[channel]-sampleMotion(clip,key-eps)[channel])/eps,right=(sampleMotion(clip,key+eps)[channel]-sampleMotion(clip,key)[channel])/eps;assert(Math.abs(left-right)<1,'velocity continuous through interpolation key');
 const walking=new AnimationController(rig,motions,profiles);let prior={};for(let n=0;n<150;n++){walking.update({moving:1},1/60,n*2,1);for(const side of ['r','l']){const foot=walking.feet[side],wx=walking.world['foot_'+side].x+walking.travel;if(prior[side]?.stance&&foot.stance)assert(Math.abs(wx-prior[side].x)<.05,'planted foot stays fixed while body moves');prior[side]={stance:foot.stance,x:wx};}}
 console.log(`ANIM-001: ${samples} poses, IK reach/limits/length, ${maxGrip.toFixed(5)} px attack grip error, foot lock, pause, transitions, asymmetric mutation, persistent renderer PASS`);
+
+const split = {...structuredClone(json('assets/packs/reference/manifest.runtime.json')), id:'split-test', anatomyLayout:'split'};
+split.equipment = split.equipment.filter(item => ['sword','chest'].includes(item.id));
+const farBones = ['arm_r_upper','arm_r_lower','hand_r','leg_r_upper','leg_r_lower','foot_r'];
+for (const boneId of farBones) {
+ const bone = rig.bones.find(b => b.id === boneId);
+ const part = structuredClone(split.parts.find(p => p.anatomy === bone.anatomy));
+ part.id += '_far';
+ part.bone = boneId;
+ if (boneId.startsWith('leg_')) {
+  part.pivot = part.proximal = [256,76];
+  part.distal = [256,434];
+  part.scale = bone.length / 358;
+ }
+ split.frames[part.id] = split.frames[part.anatomy];
+ split.parts.push(part);
+}
+
+for (const [partId, key, value] of [
+ ['thigh_far','scale',170/358], ['shin_far','scale',170/358], ['hand_far','bone','hand_l'],
+ ['forearm_far','anatomy','upper_arm'], ['foot_far','sourceSize',[256,256]]
+]) {
+ const invalid = structuredClone(split);
+ invalid.parts.find(p => p.id === partId)[key] = value;
+ assert.throws(() => validateManifest(invalid), undefined, partId + ' ' + key);
+}
+assert.throws(() => validateManifest({...split, parts:split.parts.slice(0,-1)}));
+assert.throws(() => validateManifest({...split, anatomyLayout:'shared'}));
+registerPack(split, 'https://example.test/manifest.json');
+
+const splitFighter = new PaintedFighter(scene,'test',true,0,{assetPack:split.id});
+for (const side of [0,1]) {
+ splitFighter.side = side;
+ splitFighter.pose({animOverride:'horizontal', animPhase:.48},1/60);
+ splitFighter.layout({},1000,800,1);
+ for (const id of farBones) {
+  const bone = splitFighter.controller.bindings[id];
+  assert.equal(splitFighter.partForBone(bone).id,bone.anatomy+'_far');
+  const near = splitFighter.controller.bindings[id.replace('_r','_l')];
+  assert.equal(splitFighter.partForBone(near).id,near.anatomy);
+ }
+}
+assert.throws(() => splitFighter.replacePart('hand_l','hand_far'));
+splitFighter.setMutation('hand');
+assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.hand_r).id,'claw_hand');
+assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.hand_l).id,'hand');
+splitFighter.setMutation('forearm');
+assert.equal(splitFighter.controller.lengths.arm_r_lower,146);
+splitFighter.setMutation('none');
+assert.equal(splitFighter.controller.lengths.arm_r_lower,126);
+assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.arm_r_lower).id,'forearm_far');
+assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.hand_r).id,'hand_far');
+splitFighter.setPack(manifest.id);
+assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.hand_r).id,'hand');
+splitFighter.setPack(split.id);
+assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.hand_r).id,'hand_far');
+console.log('ANIM-001.2: both orientations, six exact bone IDs, legacy fallback and mutation restoration PASS');

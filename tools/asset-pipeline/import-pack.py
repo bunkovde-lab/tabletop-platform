@@ -4,6 +4,39 @@ from pathlib import Path
 from PIL import Image
 import json, argparse, re, sys, shutil, math
 P=Path(__file__).resolve().parents[2]; AS=P/'dist/assets'
+BASE_ANATOMY = {'head', 'torso', 'pelvis', 'upper_arm', 'forearm', 'hand', 'thigh', 'shin', 'foot'}
+FAR_ANATOMY = {
+ 'arm_r_upper': 'upper_arm', 'arm_r_lower': 'forearm', 'hand_r': 'hand',
+ 'leg_r_upper': 'thigh', 'leg_r_lower': 'shin', 'foot_r': 'foot',
+}
+
+
+def validate_layout(manifest, bones):
+ layout = manifest.get('anatomyLayout', 'shared')
+ parts = manifest.get('parts', [])
+ if layout not in ('shared', 'split'):
+  raise ValueError('Unknown anatomyLayout')
+ if layout == 'shared':
+  if any('bone' in part for part in parts):
+   raise ValueError('Bone-specific parts require anatomyLayout: split')
+  if manifest.get('kind', 'body') == 'body' and not BASE_ANATOMY.issubset({r.get('anatomy') for r in parts}):
+   raise ValueError('Nine base anatomy types are required')
+  return
+ shared = [part.get('anatomy') for part in parts if 'bone' not in part]
+ far = {part['bone']: part for part in parts if 'bone' in part}
+ if (manifest.get('kind', 'body') != 'body' or len(parts) != 15 or len(shared) != 9
+     or set(shared) != BASE_ANATOMY or set(far) != set(FAR_ANATOMY)):
+  raise ValueError('Split anatomy requires nine base parts and six unique far bones')
+ for skeleton_id, anatomy in FAR_ANATOMY.items():
+  part, bone = far[skeleton_id], bones[skeleton_id]
+  if part.get('anatomy') != anatomy or part.get('sourceSize') != [512, 512]:
+   raise ValueError('Wrong anatomy or sourceSize for ' + skeleton_id)
+  if bone['length'] and (
+      not part.get('distal') or not part.get('proximal') or part.get('pivot') != part['proximal']
+      or not math.isclose(part.get('scale', 0) * math.dist(part['proximal'], part['distal']),
+                          bone['length'], abs_tol=0.01)):
+   raise ValueError('Joint distance or scale does not match ' + skeleton_id)
+
 def run(args):
  manifest_path=Path(args.input).resolve();m=json.loads(manifest_path.read_text());root=Path(args.root).resolve() if args.root else manifest_path.parent;warnings=[]
  def inside(name):
@@ -25,22 +58,29 @@ def run(args):
   if r.get('proximal') and r.get('distal') and r['proximal']==r['distal']:raise ValueError('Zero-length sprite joints')
  for mutation in m.get('mutations',[]):
   for bone,id in mutation.get('replacements',{}).items():
-   if bone not in bones or id not in resources or bones[bone]['anatomy']!=resources[id].get('anatomy'):raise ValueError('Incompatible mutation: '+bone)
+   if bone not in bones or id not in resources or bones[bone]['anatomy']!=resources[id].get('anatomy') or resources[id].get('bone',bone)!=bone:raise ValueError('Incompatible mutation: '+bone)
   for bone,o in mutation.get('boneOverrides',{}).items():
    if bone not in bones or 'length' in o and (not isinstance(o['length'],(int,float)) or not math.isfinite(o['length']) or not 0<o['length']<=500):raise ValueError('Invalid mutation geometry: '+bone)
  ids=[r.get('id') for r in entries]
  if len(ids)!=len(set(ids)) or any(not re.fullmatch(r'[a-z0-9][a-z0-9_-]*',x or '') for x in ids):raise ValueError('Duplicate/invalid resource IDs')
- required={'head','torso','pelvis','upper_arm','forearm','hand','thigh','shin','foot'}
- if m.get('kind','body')=='body' and not required.issubset({r.get('anatomy') for r in m.get('parts',[])}):raise ValueError('Nine base anatomy types are required')
+ validate_layout(m, bones)
  if len(entries)>30 and not m.get('imageBudgetJustification'):raise ValueError('More than 30 sprites requires imageBudgetJustification')
  output=Path(args.output).resolve() if args.output else AS/'packs'/m['id'];output.mkdir(parents=True,exist_ok=True)
- sheet=m.get('sheet');sheetImage=Image.open(inside(sheet['image'])).convert('RGBA') if sheet else None
+ sheet=m.get('sheet');sheetImage=Image.open(inside(sheet['image'])) if sheet else None
+ if sheetImage and (sheetImage.format != 'PNG' or sheetImage.mode != 'RGBA'):
+  raise ValueError('Sheet must be PNG RGBA')
+ if m.get('anatomyLayout') == 'split' and sheetImage and (
+     sheetImage.size != (2048, 2048) or sheet['columns'] != 4 or sheet['rows'] != 4):
+  raise ValueError('Split sheet must use a 4×4 grid of 512px cells')
  items=[]
  for r in entries:
   if r.get('image'):im=Image.open(inside(r['image']))
   elif sheetImage is not None:
    if 'cell' in r:
-    col,row=r['cell'];w=sheetImage.width/sheet['columns'];h=sheetImage.height/sheet['rows'];rect=[round(col*w),round(row*h),round((col+1)*w),round((row+1)*h)]
+    col,row=r['cell'];cols,rows=sheet['columns'],sheet['rows']
+    if not all(type(v) is int for v in (col,row,cols,rows)) or not (0<=col<cols and 0<=row<rows):
+     raise ValueError('Invalid sheet cell: '+r['id'])
+    w=sheetImage.width/cols;h=sheetImage.height/rows;rect=[round(col*w),round(row*h),round((col+1)*w),round((row+1)*h)]
    else:
     x,y,w,h=r['rect'];rect=[x,y,x+w,y+h]
    if min(rect)<0 or rect[2]>sheetImage.width or rect[3]>sheetImage.height:raise ValueError('Slice out of sheet: '+r['id'])

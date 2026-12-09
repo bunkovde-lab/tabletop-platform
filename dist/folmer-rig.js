@@ -1,21 +1,76 @@
-import {library} from './animation/library.js?v=1.1.1-r2';
+import {library} from './animation/library.js?v=anim-001.2';
+import {anatomyResource, findMutation, matchesBone, spriteTransform} from './animation/anatomy.js';
 import {AnimationController} from './animation/controller.js?v=1.1.1-r2';
 const SCALE=768/450;
 export class PaintedFighter{
  constructor(scene,key,heavy,side=0,profile={}){
   if(!library.ready)throw Error('Animation library not prepared');this.s=scene;this.key=key;this.heavy=heavy;this.side=side;this.profile=profile;this.pack=library.packs.get(profile.assetPack)||library.packs.get(library.defaultPack);this.spec=library.rig;this.controller=new AnimationController(this.spec,library.motions,library.profiles,profile.animationProfile||(heavy?'shield':'spear'));this.nodes={};this.sprites={};this.equipment={};this.partOverrides={};this.mutation=null;this.lastState={x:800,moving:0,attack:0,duration:1};this.root=scene.add.container(0,0).setDepth(10+side);this.shadow=scene.add.ellipse(0,0,166,21,0x100b10,.35).setDepth(3);this.rootScale=1;this.dead=false;
-  for(const bone of this.spec.bones){const node=bone.id==='root'?this.root:scene.add.container(...bone.position);if(bone.parent)this.nodes[bone.parent].add(node);this.nodes[bone.id]=node;if(bone.anatomy){const image=scene.add.image(0,0,'anim-pack:'+this.pack.id,(this.pack.byAnatomy.get(bone.anatomy)||library.packs.get(library.defaultPack).byAnatomy.get(bone.anatomy)).id).setOrigin(0);image.setDepth(bone.depth);node.add(image);this.sprites[bone.id]=image;}}
+  for (const bone of this.spec.bones) {
+   const node = bone.id === 'root' ? this.root : scene.add.container(...bone.position);
+   if (bone.parent) this.nodes[bone.parent].add(node);
+   this.nodes[bone.id] = node;
+   if (!bone.anatomy) continue;
+   const resource = this.partForBone(bone);
+   const image = scene.add.image(0, 0, 'anim-pack:' + resource.packId, resource.id).setOrigin(0);
+   image.setDepth(bone.depth);
+   node.add(image);
+   this.sprites[bone.id] = image;
+  }
   this.body=this.nodes.pelvis;this.head=this.sprites.head;
   // Keep the hierarchy immutable; sorting children changes only render order.
   for(const b of this.spec.bones){const node=this.nodes[b.id];if(node.parentContainer){node.setDepth(b.depth);node.parentContainer.sort('depth');}}
   this.refreshAnatomy();this.setLoadout(profile.visualEquipment||{});this.setMutation(profile.folmer?.mutation||'none');this.pose(this.lastState,0,0);this.controller.lastWorldX=null;
  }
- resource(id){return this.pack.resources.get(id)||library.packs.get(library.defaultPack).resources.get(id);}
- skin(sprite,resource,boneId=null){if(!resource)return;const resourcePack=library.packs.get(resource.packId)||this.pack,frame=resourcePack.frames[resource.id];if(!frame)throw Error('Missing atlas frame '+resource.id);sprite.setTexture('anim-pack:'+resourcePack.id,resource.id).setOrigin(0);const length=boneId?this.controller.lengths[boneId]:0,prox=resource.proximal,dist=resource.distal,scale=length&&prox&&dist?length/Math.hypot(dist[0]-prox[0],dist[1]-prox[1]):resource.scale,offset=resource.offset||[0,0];const origin=rotateOrigin({...resource,scale},frame,resource.angle||0);sprite.setScale(scale).setPosition(origin.x+offset[0],origin.y+offset[1]).setRotation(resource.angle||0);}
- refreshAnatomy(){for(const b of this.spec.bones){if(!b.anatomy)continue;const r=this.resource(this.partOverrides[b.id])||(this.pack.byAnatomy.get(b.anatomy)||library.packs.get(library.defaultPack).byAnatomy.get(b.anatomy));this.skin(this.sprites[b.id],r,b.id);}}
- setMutation(id){const m=(this.pack.mutations?.length?this.pack.mutations:library.packs.get(library.defaultPack).mutations||[]).find(m=>m.id===id);this.mutation=m||null;this.partOverrides={...(m?.replacements||{})};this.controller.setGeometry(m?.boneOverrides||{});this.refreshAnatomy();for(const [slot,e] of Object.entries(this.equipment))e.image.setVisible(!!e.id&&!m?.hideSlots?.includes(slot)&&!e.hidden&&!e.destroyed);}
- replacePart(boneId,resourceId){const resource=this.resource(resourceId),bone=this.controller.bindings[boneId];if(!this.sprites[boneId]||!resource||bone.anatomy!==resource.anatomy)throw Error('Incompatible anatomy replacement');this.partOverrides[boneId]=resourceId;if(resource.boneLength)this.controller.setGeometry({...this.controller.overrides,[boneId]:{length:resource.boneLength}});this.refreshAnatomy();}
- setPack(id){const p=library.packs.get(id);if(!p)throw Error('Unknown pack');const equipment=Object.fromEntries(Object.entries(this.equipment).map(([k,v])=>[k,v.id]));this.pack=p;this.partOverrides={};this.controller.setGeometry({});this.refreshAnatomy();for(const [slot,e]of Object.entries(this.equipment)){if(!this.resource(e.id))this.equip(slot,null);else this.equip(slot,e.id);}this.setMutation(this.mutation?.id||'none');}
+ get defaultPack() { return library.packs.get(library.defaultPack); }
+ resource(id) { return this.pack.resources.get(id) || this.defaultPack.resources.get(id); }
+ partForBone(bone) {
+  return this.resource(this.partOverrides[bone.id]) || anatomyResource(this.pack, this.defaultPack, bone);
+ }
+ skin(sprite, resource, boneId = null) {
+  const resourcePack = library.packs.get(resource.packId);
+  const frame = resourcePack.frames[resource.id];
+  if (!frame) throw Error('Missing atlas frame ' + resource.id);
+  const t = spriteTransform(resource, frame, this.controller.lengths[boneId]);
+  sprite.setTexture('anim-pack:' + resourcePack.id, resource.id).setOrigin(0);
+  sprite.setScale(t.scale).setPosition(t.x,t.y).setRotation(t.angle);
+ }
+ refreshAnatomy() {
+  for (const bone of this.spec.bones) {
+   if (bone.anatomy) this.skin(this.sprites[bone.id], this.partForBone(bone), bone.id);
+  }
+ }
+ setMutation(id) {
+  const mutation = findMutation(this.pack, this.defaultPack, id);
+  this.mutation = mutation || null;
+  this.partOverrides = {...mutation?.replacements};
+  this.controller.setGeometry(mutation?.boneOverrides || {});
+  this.refreshAnatomy();
+  for (const [slot, e] of Object.entries(this.equipment)) {
+   e.image.setVisible(!!e.id && !mutation?.hideSlots?.includes(slot) && !e.hidden && !e.destroyed);
+  }
+ }
+ replacePart(boneId, resourceId) {
+  const resource = this.resource(resourceId), bone = this.controller.bindings[boneId];
+  if (!this.sprites[boneId] || !matchesBone(resource, bone)) throw Error('Incompatible anatomy replacement');
+  this.partOverrides[boneId] = resourceId;
+  const overrides = {...this.controller.overrides};
+  const geometry = {...this.mutation?.boneOverrides?.[boneId]};
+  if (resource.boneLength) geometry.length = resource.boneLength;
+  if (Object.keys(geometry).length) overrides[boneId] = geometry;
+  else delete overrides[boneId];
+  this.controller.setGeometry(overrides);
+  this.refreshAnatomy();
+ }
+ setPack(id) {
+  const next = library.packs.get(id);
+  if (!next) throw Error('Unknown pack');
+  this.pack = next;
+  for (const [slot, equipment] of Object.entries(this.equipment)) {
+   const resource = this.resource(equipment.id);
+   this.equip(slot, resource?.slots?.includes(slot) ? resource.id : null, equipment);
+  }
+  this.setMutation(this.mutation?.id || 'none');
+ }
  equip(slot,id,state={}){const boneId=this.spec.slots[slot];if(!boneId)throw Error('Unknown equipment slot '+slot);let e=this.equipment[slot];if(!id){if(e)e.image.setVisible(false);if(e)e.id=null;return;}const r=this.resource(id);if(!r||!r.slots?.includes(slot))throw Error('Incompatible equipment '+id+' / '+slot);if(!e){const image=this.s.add.image(0,0,'anim-pack:'+r.packId,id).setOrigin(0);this.nodes[boneId].add(image);e=this.equipment[slot]={image,id};}e.id=id;e.hidden=!!state.hidden;e.destroyed=!!state.destroyed;e.condition=state.condition??100;this.skin(e.image,r);e.image.setDepth(r.depth??10);this.nodes[boneId].sort('depth');e.image.setAlpha(e.condition<30?.7:1).setVisible(!e.hidden&&!e.destroyed&&!this.mutation?.hideSlots?.includes(slot));if(slot==='weapon_r')this.weapon=e.image;if(slot==='shield')this.offhand=e.image;}
  setEquipmentState(slot,state){const e=this.equipment[slot];if(e?.id)this.equip(slot,e.id,{...e,...state});}
  setLoadout(v){const mapping={gladius:'sword','curved-sword':'sword',cleaver:'sword',trident:'spear','oval-shield':'shield','round-shield':'buckler','tower-shield':'shield',net:'buckler',armor:'chest',helmet:'helmet','closed-helmet':'helmet',legs:'greave'};
@@ -27,7 +82,7 @@ export class PaintedFighter{
  setWeaponProfile(id){this.controller.setProfile(id);if(id==='unarmed'){this.equip('weapon_r',null);this.equip('shield',null)}else if(id==='spear'){this.equip('weapon_r','spear');this.equip('shield',null)}else if(id==='shield'){this.equip('weapon_r','sword');this.equip('shield','shield')}else{this.equip('weapon_r','sword');this.equip('shield',null)}this.weapon=this.equipment.weapon_r?.image||this.sprites.hand_r;this.offhand=this.equipment.shield?.image||this.sprites.hand_l;}
  onCombatEvent(e,index){if(e.target===index&&['hit','miss','block','parry'].includes(e.type))this.controller.eventSignal(e.type);if(e.i===index&&e.type==='disarm'){this.equip(e.hand==='l'?'weapon_l':'weapon_r',null);this.controller.eventSignal('disarm');}if(e.i===index&&e.type==='injury')this.controller.eventSignal('injury');if(e.i===index&&e.type==='ability'&&e.skill==='mutation')this.controller.eventSignal('mutation');}
  pose(f,dt){this.lastState=f;if(f.anatomyDamage)for(const [id,value] of Object.entries(f.anatomyDamage))this.controller.setDamage(id,value);if(f.zones&&!f.anatomyDamage)for(const side of ['l','r']){this.controller.setDamage('arm_'+side+'_lower',f.zones.arms/3);this.controller.setDamage('leg_'+side+'_lower',f.zones.legs/3);}this.controller.update({...f,equipmentMass:1+(this.profile.weight||0)/30},dt,(f.x??800)*SCALE,this.side===0?1:-1);for(const b of this.spec.bones){if(b.id==='root')continue;const l=this.controller.local[b.id],node=this.nodes[b.id];node.setPosition(l.x,l.y).setRotation(l.angle);}
-  for(const [slot,e] of Object.entries(this.equipment)){if(!e.id)continue;const r=this.resource(e.id);if(slot.startsWith('weapon_')){const bone=this.spec.slots[slot],angle=this.controller.weaponAngle-this.controller.world[bone].angle;const origin=rotateOrigin(r,(library.packs.get(r.packId)||this.pack).frames[r.id],angle);const socket=this.spec.sockets[slot]?.position||[0,this.spec.gripOffset||18];e.image.setRotation(angle).setPosition(origin.x+socket[0],origin.y+socket[1]);}if(slot==='cloak')e.image.setRotation((r.angle||0)+this.controller.cloakAngle);}
+  for(const [slot,e] of Object.entries(this.equipment)){if(!e.id)continue;const r=this.resource(e.id);if(slot.startsWith('weapon_')){const bone=this.spec.slots[slot],angle=this.controller.weaponAngle-this.controller.world[bone].angle;const origin=spriteTransform(r,library.packs.get(r.packId).frames[r.id],0,angle);const socket=this.spec.sockets[slot]?.position||[0,this.spec.gripOffset||18];e.image.setRotation(angle).setPosition(origin.x+socket[0],origin.y+socket[1]);}if(slot==='cloak')e.image.setRotation((r.angle||0)+this.controller.cloakAngle);}
   for(const [id,sp]of Object.entries(this.sprites)){const severity=this.controller.damage[id]||0;if(severity>.1)sp.setTint(0xd3a4a4);else sp.clearTint();}
  }
  layout(f,w,h,s,offset=0){const x=w/2+((f.x??800)-800-offset)*s,y=this.s.arenaFoot??Math.min(h*.79,h-150);this.rootScale=s/SCALE;this.root.setPosition(x,y+this.controller.dropY*this.rootScale).setRotation(this.controller.roll*(this.side===0?1:-1)).setScale(this.side===0?this.rootScale:-this.rootScale,this.rootScale);this.shadow.setPosition(x,y+3*s).setScale(s);}
@@ -35,4 +90,3 @@ export class PaintedFighter{
  reset(){this.controller.event=null;this.controller.fallTime=0;}
  destroy(){if(this.dead)return;this.dead=true;this.root.destroy();this.shadow.destroy();}
 }
-function rotateOrigin(r,frame,angle){const scale=r.scale,x=(frame.trim[0]-r.pivot[0])*scale,y=(frame.trim[1]-r.pivot[1])*scale,c=Math.cos(angle),s=Math.sin(angle);return{x:x*c-y*s,y:x*s+y*c};}
