@@ -1,4 +1,4 @@
-import {library, validateManifest, registerPack, registerAnimationFrames} from './library.js?v=anim-001.2';
+import {library, validateManifest, registerPack, registerAnimationFrames} from './library.js?v=classic-refit';
 
 function sliceRegion(resource, sheet, grid) {
  if (resource.cell) {

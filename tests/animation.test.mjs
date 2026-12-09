@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {solveTwoBone,softReach} from '../dist/animation/math.js';
 import {AnimationController,profilePhase,sampleMotion} from '../dist/animation/controller.js';
-import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=anim-001.2';
+import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=classic-refit';
 import {PaintedFighter} from '../dist/folmer-rig.js';
 const json=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
 const rig=json('assets/rigs/humanoid_v1.json'),motions=json('assets/animations/humanoid_motions_v1.json').motions,profiles=json('assets/animations/weapon_profiles_v1.json').profiles,manifest=json('assets/packs/reference/manifest.runtime.json');
@@ -100,3 +100,45 @@ assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.hand_r).i
 splitFighter.setPack(split.id);
 assert.equal(splitFighter.partForBone(splitFighter.controller.bindings.hand_r).id,'hand_far');
 console.log('ANIM-001.2: both orientations, six exact bone IDs, legacy fallback and mutation restoration PASS');
+
+const classic = json('assets/packs/classic-refit/manifest.runtime.json');
+registerPack(classic, 'https://example.test/classic/manifest.runtime.json');
+const classicFighter = new PaintedFighter(scene, 'classic', true);
+const shoulderY = rig.bones.find(b => b.id === 'arm_l_upper').position[1];
+assert.equal(classicFighter.controller.local.arm_l_upper.y, shoulderY - classic.shoulderLift);
+for (const id of farBones) {
+ const bone = classicFighter.controller.bindings[id];
+ assert.equal(classicFighter.partForBone(bone).id, bone.anatomy + '_far');
+}
+for (const side of [0,1]) {
+ classicFighter.side = side;
+ for (const [motion, phase] of [['idle',0],['shield_block',.48],['horizontal',.48]]) {
+  for(let i=0;i<20;i++)classicFighter.pose({animOverride:motion,animPhase:phase},1/60);
+  const hand = classicFighter.controller.world.hand_l;
+  const shield = classicFighter.equipment.shield.image;
+  const shape = classicFighter.resource('shield');
+  assert(Math.abs(shield.rotation + hand.angle) < 1e-8, 'shield hangs vertically');
+  const frame = classic.frames.shield;
+  const px = (shape.pivot[0]-frame.trim[0])*shape.scale;
+  const py = (shape.pivot[1]-frame.trim[1])*shape.scale;
+  assert(Math.abs(shield.x + px * Math.cos(shield.rotation) - py * Math.sin(shield.rotation)) < 1e-8);
+  assert(Math.abs(shield.y + px * Math.sin(shield.rotation) + py * Math.cos(shield.rotation) - rig.gripOffset) < 1e-8, 'shield grip stays on the palm');
+  assert(shape.depth > classicFighter.resource('glove').depth, 'shield face covers the gripping glove');
+ }
+}
+classicFighter.equip('helmet','helmet');
+assert(!classicFighter.sprites.head.visible,'closed helmet hides the head silhouette');
+classicFighter.setEquipmentState('helmet',{destroyed:true});
+assert(classicFighter.sprites.head.visible,'destroyed helmet reveals the head');
+classicFighter.setEquipmentState('helmet',{destroyed:false});
+classicFighter.setMutation('head');
+assert(classicFighter.sprites.head.visible && !classicFighter.equipment.helmet.image.visible);
+classicFighter.setMutation('none');
+assert(!classicFighter.sprites.head.visible && classicFighter.equipment.helmet.image.visible);
+classicFighter.equip('boot_r','boot');
+assert(!classicFighter.sprites.foot_r.visible && classicFighter.sprites.foot_l.visible);
+classicFighter.equip('boot_r',null);
+assert(classicFighter.sprites.foot_r.visible);
+classicFighter.setPack(split.id);
+assert.equal(classicFighter.controller.local.arm_l_upper.y, shoulderY);
+console.log('Classic refit: six independent far sprites, shoulder reset, vertical shield grip and reversible helmet/boot coverage PASS');

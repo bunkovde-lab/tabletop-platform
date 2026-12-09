@@ -35,8 +35,8 @@ for part in m['parts']:
 def skin(bone):
  return far.get(bone['id']) or shared[bone['anatomy']]
 
-script="""import fs from 'node:fs';import {AnimationController} from './dist/animation/controller.js';const j=p=>JSON.parse(fs.readFileSync('dist/assets/'+p));const rig=j('rigs/humanoid_v1.json'),m=j('animations/humanoid_motions_v1.json').motions,profiles=j('animations/weapon_profiles_v1.json').profiles,poses=[];for(const id of Object.keys(m))for(const t of [0,.16,.32,.48,.6,.8,1]){const c=new AnimationController(rig,m,profiles,id==='unarmed'?'unarmed':'sword');for(let n=0;n<20;n++)c.update({animOverride:id,animPhase:t},1/60);poses.push({id,t,world:c.world});}console.log(JSON.stringify(poses));"""
-poses=json.loads(subprocess.check_output(['node','--input-type=module','-e',script],cwd=R));failures=[];count=0
+script="""import fs from 'node:fs';import {AnimationController} from './dist/animation/controller.js';const j=p=>JSON.parse(fs.readFileSync('dist/assets/'+p));const rig=j('rigs/humanoid_v1.json'),m=j('animations/humanoid_motions_v1.json').motions,profiles=j('animations/weapon_profiles_v1.json').profiles,poses=[];for(const id of Object.keys(m))for(const t of [0,.16,.32,.48,.6,.8,1]){const c=new AnimationController(rig,m,profiles,id==='unarmed'?'unarmed':'sword');c.setShoulderLift(Number(process.argv[1]));for(let n=0;n<20;n++)c.update({animOverride:id,animPhase:t},1/60);poses.push({id,t,world:c.world});}console.log(JSON.stringify(poses));"""
+poses=json.loads(subprocess.check_output(['node','--input-type=module','-e',script,str(m.get('shoulderLift',0))],cwd=R));failures=[];count=0
 
 def opacity(bone,w,x,y):
  r=skin(bone);s=r['scale']

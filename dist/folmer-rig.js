@@ -1,6 +1,6 @@
-import {library} from './animation/library.js?v=anim-001.2';
-import {anatomyResource, findMutation, matchesBone, spriteTransform} from './animation/anatomy.js';
-import {AnimationController} from './animation/controller.js?v=1.1.1-r2';
+import {library} from './animation/library.js?v=classic-refit';
+import {anatomyResource, findMutation, heldItemTransform, matchesBone, spriteTransform} from './animation/anatomy.js';
+import {AnimationController} from './animation/controller.js?v=classic-refit';
 const SCALE=768/450;
 export class PaintedFighter{
  constructor(scene,key,heavy,side=0,profile={}){
@@ -19,6 +19,7 @@ export class PaintedFighter{
   this.body=this.nodes.pelvis;this.head=this.sprites.head;
   // Keep the hierarchy immutable; sorting children changes only render order.
   for(const b of this.spec.bones){const node=this.nodes[b.id];if(node.parentContainer){node.setDepth(b.depth);node.parentContainer.sort('depth');}}
+  this.controller.setShoulderLift(this.pack.shoulderLift);
   this.refreshAnatomy();this.setLoadout(profile.visualEquipment||{});this.setMutation(profile.folmer?.mutation||'none');this.pose(this.lastState,0,0);this.controller.lastWorldX=null;
  }
  get defaultPack() { return library.packs.get(library.defaultPack); }
@@ -45,9 +46,17 @@ export class PaintedFighter{
   this.partOverrides = {...mutation?.replacements};
   this.controller.setGeometry(mutation?.boneOverrides || {});
   this.refreshAnatomy();
-  for (const [slot, e] of Object.entries(this.equipment)) {
-   e.image.setVisible(!!e.id && !mutation?.hideSlots?.includes(slot) && !e.hidden && !e.destroyed);
+  this.refreshEquipmentVisibility();
+ }
+ refreshEquipmentVisibility() {
+  const covered = new Set();
+  for (const [slot, equipment] of Object.entries(this.equipment)) {
+   const visible = !!equipment.id && !equipment.hidden && !equipment.destroyed &&
+    !this.mutation?.hideSlots?.includes(slot);
+   equipment.image.setVisible(visible);
+   if (visible && this.resource(equipment.id)?.coversAnatomy) covered.add(this.spec.slots[slot]);
   }
+  for (const [bone, sprite] of Object.entries(this.sprites)) sprite.setVisible(!covered.has(bone));
  }
  replacePart(boneId, resourceId) {
   const resource = this.resource(resourceId), bone = this.controller.bindings[boneId];
@@ -66,6 +75,7 @@ export class PaintedFighter{
   if (!next) throw Error('Unknown pack');
   const previous = this.pack;
   this.pack = next;
+  this.controller.setShoulderLift(next.shoulderLift);
   for (const [slot, equipment] of Object.entries(this.equipment)) {
    const previousStarter = previous.starterEquipment?.[slot];
    const id = previousStarter === equipment.id || (slot === 'waist_armor' && equipment.id === 'waist')
@@ -78,7 +88,32 @@ export class PaintedFighter{
   }
   this.setMutation(this.mutation?.id || 'none');
  }
- equip(slot,id,state={}){const boneId=this.spec.slots[slot];if(!boneId)throw Error('Unknown equipment slot '+slot);let e=this.equipment[slot];if(!id){if(e)e.image.setVisible(false);if(e)e.id=null;return;}const r=this.resource(id);if(!r||!r.slots?.includes(slot))throw Error('Incompatible equipment '+id+' / '+slot);if(!e){const image=this.s.add.image(0,0,'anim-pack:'+r.packId,id).setOrigin(0);this.nodes[boneId].add(image);e=this.equipment[slot]={image,id};}e.id=id;e.hidden=!!state.hidden;e.destroyed=!!state.destroyed;e.condition=state.condition??100;this.skin(e.image,r);e.image.setDepth(r.depth??10);this.nodes[boneId].sort('depth');e.image.setAlpha(e.condition<30?.7:1).setVisible(!e.hidden&&!e.destroyed&&!this.mutation?.hideSlots?.includes(slot));if(slot==='weapon_r')this.weapon=e.image;if(slot==='shield')this.offhand=e.image;}
+ equip(slot, id, state = {}) {
+  const boneId = this.spec.slots[slot];
+  if (!boneId) throw Error('Unknown equipment slot ' + slot);
+  let equipped = this.equipment[slot];
+  if (!id) {
+   if (equipped) {
+    equipped.id = null;
+    this.refreshEquipmentVisibility();
+   }
+   return;
+  }
+  const resource = this.resource(id);
+  if (!resource?.slots?.includes(slot)) throw Error('Incompatible equipment ' + id + ' / ' + slot);
+  if (!equipped) {
+   const image = this.s.add.image(0,0,'anim-pack:' + resource.packId,id).setOrigin(0);
+   this.nodes[boneId].add(image);
+   equipped = this.equipment[slot] = {image};
+  }
+  Object.assign(equipped, {id, hidden:!!state.hidden, destroyed:!!state.destroyed, condition:state.condition ?? 100});
+  this.skin(equipped.image, resource);
+  equipped.image.setDepth(resource.depth ?? 10).setAlpha(equipped.condition < 30 ? .7 : 1);
+  this.nodes[boneId].sort('depth');
+  if (slot === 'weapon_r') this.weapon = equipped.image;
+  if (slot === 'shield') this.offhand = equipped.image;
+  this.refreshEquipmentVisibility();
+ }
  setEquipmentState(slot,state){const e=this.equipment[slot];if(e?.id)this.equip(slot,e.id,{...e,...state});}
  setLoadout(v){const mapping={gladius:'sword','curved-sword':'sword',cleaver:'sword',trident:'spear','oval-shield':'shield','round-shield':'buckler','tower-shield':'shield',net:'buckler',armor:'chest',helmet:'helmet','closed-helmet':'helmet',legs:'greave'};
   this.equip('weapon_r',mapping[v.weapon?.shape]||(this.heavy?'sword':'spear'));this.equip('shield',this.heavy?(mapping[v.offhand?.shape]||'shield'):null);
@@ -93,7 +128,16 @@ export class PaintedFighter{
  setWeaponProfile(id){this.controller.setProfile(id);if(id==='unarmed'){this.equip('weapon_r',null);this.equip('shield',null)}else if(id==='spear'){this.equip('weapon_r','spear');this.equip('shield',null)}else if(id==='shield'){this.equip('weapon_r','sword');this.equip('shield','shield')}else{this.equip('weapon_r','sword');this.equip('shield',null)}this.weapon=this.equipment.weapon_r?.image||this.sprites.hand_r;this.offhand=this.equipment.shield?.image||this.sprites.hand_l;}
  onCombatEvent(e,index){if(e.target===index&&['hit','miss','block','parry'].includes(e.type))this.controller.eventSignal(e.type);if(e.i===index&&e.type==='disarm'){this.equip(e.hand==='l'?'weapon_l':'weapon_r',null);this.controller.eventSignal('disarm');}if(e.i===index&&e.type==='injury')this.controller.eventSignal('injury');if(e.i===index&&e.type==='ability'&&e.skill==='mutation')this.controller.eventSignal('mutation');}
  pose(f,dt){this.lastState=f;if(f.anatomyDamage)for(const [id,value] of Object.entries(f.anatomyDamage))this.controller.setDamage(id,value);if(f.zones&&!f.anatomyDamage)for(const side of ['l','r']){this.controller.setDamage('arm_'+side+'_lower',f.zones.arms/3);this.controller.setDamage('leg_'+side+'_lower',f.zones.legs/3);}this.controller.update({...f,equipmentMass:1+(this.profile.weight||0)/30},dt,(f.x??800)*SCALE,this.side===0?1:-1);for(const b of this.spec.bones){if(b.id==='root')continue;const l=this.controller.local[b.id],node=this.nodes[b.id];node.setPosition(l.x,l.y).setRotation(l.angle);}
-  for(const [slot,e] of Object.entries(this.equipment)){if(!e.id)continue;const r=this.resource(e.id);if(slot.startsWith('weapon_')){const bone=this.spec.slots[slot],angle=this.controller.weaponAngle-this.controller.world[bone].angle;const origin=spriteTransform(r,library.packs.get(r.packId).frames[r.id],0,angle);const socket=this.spec.sockets[slot]?.position||[0,this.spec.gripOffset||18];e.image.setRotation(angle).setPosition(origin.x+socket[0],origin.y+socket[1]);}if(slot==='cloak')e.image.setRotation((r.angle||0)+this.controller.cloakAngle);}
+  for (const [slot, equipment] of Object.entries(this.equipment)) {
+   if (!equipment.id) continue;
+   const resource = this.resource(equipment.id);
+   if (slot.startsWith('weapon_') || slot === 'shield' && resource.upright) {
+    const frame = library.packs.get(resource.packId).frames[resource.id];
+    const transform = heldItemTransform(resource, frame, slot, this.controller);
+    equipment.image.setRotation(transform.angle).setPosition(transform.x, transform.y);
+   }
+   if (slot === 'cloak') equipment.image.setRotation((resource.angle || 0) + this.controller.cloakAngle);
+  }
   for(const [id,sp]of Object.entries(this.sprites)){const severity=this.controller.damage[id]||0;if(severity>.1)sp.setTint(0xd3a4a4);else sp.clearTint();}
  }
  layout(f,w,h,s,offset=0){const x=w/2+((f.x??800)-800-offset)*s,y=this.s.arenaFoot??Math.min(h*.79,h-150);this.rootScale=s/SCALE;this.root.setPosition(x,y+this.controller.dropY*this.rootScale).setRotation(this.controller.roll*(this.side===0?1:-1)).setScale(this.side===0?this.rootScale:-this.rootScale,this.rootScale);this.shadow.setPosition(x,y+3*s).setScale(s);}

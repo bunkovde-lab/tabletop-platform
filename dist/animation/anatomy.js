@@ -60,3 +60,13 @@ export function spriteTransform(resource, frame, length = 0, angle = resource.an
  const [offsetX, offsetY] = resource.offset || [0, 0];
  return {scale, angle, x: x * cos - y * sin + offsetX, y: x * sin + y * cos + offsetY};
 }
+
+export function heldItemTransform(resource, frame, slot, controller) {
+ const bone = controller.rig.slots[slot];
+ const weapon = slot.startsWith('weapon_');
+ const worldAngle = weapon ? controller.weaponAngle : resource.angle || 0;
+ const angle = worldAngle - controller.world[bone].angle;
+ const [x, y] = controller.rig.sockets[slot].position;
+ const result = spriteTransform(resource, frame, 0, angle);
+ return {...result, x:result.x + x, y:result.y + y};
+}

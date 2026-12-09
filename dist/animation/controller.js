@@ -16,6 +16,9 @@ export class AnimationController{
  }
  setProfile(id){if(!this.profiles[id])throw Error('Unknown weapon profile '+id);this.profileId=id;this.profile=this.profiles[id];}
  setDamage(id,severity){if(!this.bindings[id])throw Error('Unknown bone '+id);this.damage[id]=clamp(Number(severity)||0,0,1);}
+ setShoulderLift(lift = 0) {
+  for (const id of ['arm_l_upper', 'arm_r_upper']) this.local[id].y = this.bindings[id].position[1] - lift;
+ }
  setGeometry(overrides={}){this.overrides=overrides;for(const b of this.rig.bones){const o=overrides[b.id];this.lengths[b.id]=o?.length??b.length;if(o?.length!==undefined&&(!Number.isFinite(o.length)||o.length<=0||o.length>500))throw Error('Invalid mutated bone length');}for(const b of this.rig.bones)if(b.parent&&this.lengths[b.parent])this.local[b.id].y=this.lengths[b.parent];for(const f of Object.values(this.feet))f.anchor=null;}
  eventSignal(type){const names={hit:'hurt',block:this.profileId==='shield'?'shield_block':'weapon_block',parry:'parry',miss:'dodge',injury:'stagger',disarm:'stagger',mutation:'unarmed'};const id=names[type];if(id){this.event={id,time:0,duration:this.motions[id].duration};if(type==='hit')this.impulse=-.18;}}
  update(state,dt,worldX=0,facing=1){dt=clamp(Number(dt)||0,0,.1);this.clock+=dt;if(this.lastWorldX!==null)this.travel+=(worldX-this.lastWorldX)*facing;this.lastWorldX=worldX;if(this.event)this.event.time+=dt;
