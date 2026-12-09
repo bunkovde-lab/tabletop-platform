@@ -66,3 +66,36 @@ body:has(#screen) .campaign-map .campaign-roster-card[aria-pressed=true]{outline
 @media(max-width:1050px){.campaign-map{grid-template-columns:minmax(180px,23%) minmax(0,1fr) minmax(195px,24%);gap:7px;padding:7px}.campaign-panel{padding:9px}.campaign-map-marker img{height:88px}.campaign-portrait{width:50px;height:66px}.campaign-roster-card{min-height:80px}}
 @media(max-width:900px){.campaign-map{grid-template-areas:'map map' 'location company';grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:auto}.campaign-center{min-height:490px}.campaign-map-marker img{height:105px}.campaign-brand{display:none}.campaign-location-actions{margin-top:0}.campaign-upkeep{margin-top:0}}
 @media(max-width:560px){.campaign-map{grid-template-areas:'map' 'location' 'company';grid-template-columns:minmax(0,1fr)}.campaign-center{min-height:450px}.campaign-map-viewport,.campaign-map-stage{min-height:315px}.campaign-map-marker img{height:82px}.campaign-map-marker{width:100px!important}.campaign-map-heading small{font-size:11px}.campaign-map-heading h2{font-size:20px}.campaign-zoom span{display:none}body:has(#screen)>footer>button{flex-basis:82px;min-width:82px;flex-direction:column;gap:2px;padding:3px}body:has(#screen)>footer .campaign-icon{width:24px;height:24px}#resources{gap:6px}#resources .campaign-icon{width:22px;height:22px}header{flex-wrap:wrap}}
+
+/* UI-004 — actual landscape, one coordinate system for terrain, roads and pins. */
+.campaign-map{grid-template-columns:minmax(195px,20%) minmax(0,1fr) minmax(195px,20%);gap:8px;align-items:stretch}
+.campaign-center{min-height:0}
+.campaign-map-viewport{flex:1 1 auto;min-height:0;display:block;background:#14120f;touch-action:pan-x pan-y;cursor:grab}
+.campaign-map-viewport.dragging{cursor:grabbing;user-select:none}
+.campaign-map-stage{width:max(calc(100% * var(--map-zoom)),calc(690px * var(--map-zoom)));height:auto;min-height:0;aspect-ratio:1672/941;background:#282719;position:relative;overflow:hidden}
+.campaign-world-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none}
+.campaign-map-compass{top:3%;right:2%;bottom:auto;width:clamp(38px,7%,78px);z-index:3;filter:drop-shadow(0 2px 3px #000)}
+.campaign-routes{z-index:1;overflow:visible}
+.campaign-routes polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.campaign-routes .road-base{stroke:#d9bd8f;stroke-width:1.6;stroke-dasharray:3 5;opacity:.65;filter:drop-shadow(0 1px 1px #20160a)}
+.campaign-routes .route-active{stroke:#ffd377;stroke-width:3;stroke-dasharray:6 4;filter:drop-shadow(0 0 3px #c78429)}
+body:has(#screen) .campaign-map .campaign-map-marker{transform:translate(-50%,calc(-100% + 6px));width:max-content;max-width:180px;min-height:48px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;z-index:2;padding:0 2px}
+.campaign-map-marker .campaign-marker-label{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 7px 2px 3px;border:1px solid #aa8150;background:#20150ded;border-radius:4px;box-shadow:0 2px 6px #000b}
+.campaign-map-marker .campaign-marker-label img{width:37px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 2px #000b);flex:none}
+.campaign-map-marker .campaign-marker-label span{padding:0;border:0;background:transparent;color:#f5e3c9;white-space:nowrap;font-family:Folmer,Georgia,serif;font-size:clamp(13px,1.3vw,17px)}
+.campaign-marker-stem{display:block;width:2px;height:15px;background:#d7ad69;box-shadow:0 0 2px #000}
+.campaign-marker-pin{display:block;width:12px;height:12px;border:2px solid #edc78d;border-radius:50%;background:#34200d;box-shadow:0 1px 4px #000}
+.campaign-map-marker .campaign-marker-state{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:1px 4px;border:0;background:#241a10d9;font-size:11px;color:#edc58b}
+.campaign-map-marker .campaign-marker-state:empty{display:none}
+.campaign-map-marker.here .campaign-marker-pin,.campaign-map-marker[aria-pressed=true] .campaign-marker-pin{background:#fff0a7;box-shadow:0 0 8px 3px #e8ab41}
+.campaign-map-marker[aria-pressed=true]{z-index:4!important}
+.campaign-map-marker[aria-pressed=true] .campaign-marker-label{border-color:#ffe3a2;box-shadow:0 0 8px #f4ba55}
+.campaign-map-marker.preview-point .campaign-marker-label{border-style:dashed}
+.campaign-map-marker.preview-point .campaign-marker-pin{background:#544b35}
+.campaign-map-crop{background-image:url(assets/campaign-ui/world-map.webp);background-repeat:no-repeat;background-size:400% auto}
+.campaign-route-bar .campaign-travel{margin-top:7px;min-height:44px!important}
+.campaign-locked-note{color:#d2b88e;border:1px dashed #876647;padding:9px}
+/* Keep the zoomed stage wider than its scroll viewport at every resolution. */
+@media(max-width:1100px){.campaign-map{grid-template-columns:minmax(170px,21%) minmax(0,1fr) minmax(175px,21%);gap:6px;padding:6px}.campaign-map-stage{width:max(calc(100% * var(--map-zoom)),calc(670px * var(--map-zoom)))}}
+@media(max-width:900px){.campaign-map{grid-template-areas:'map map' 'location company';grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.campaign-center{min-height:0}.campaign-map-viewport{max-height:72dvh}}
+@media(max-width:560px){.campaign-map{grid-template-areas:'map' 'location' 'company';grid-template-columns:minmax(0,1fr)}.campaign-map-stage{min-height:0}.campaign-map-viewport{min-height:0}.campaign-map-marker{width:max-content!important}}
