@@ -1,6 +1,7 @@
 {
   "version": 1,
   "defaultPack": "folmer-reference-v1",
+  "labPreviewPack": "folmer-starter-male-v1",
   "packs": [
     {
       "id": "folmer-reference-v1",

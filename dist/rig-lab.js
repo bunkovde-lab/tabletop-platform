@@ -5,7 +5,7 @@ const report=x=>$('report').textContent=typeof x==='string'?x:JSON.stringify(x,n
 function download(name,data,type='application/json'){const a=document.createElement('a'),url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function packOptions() {
  const picker = $('pack');
- picker.replaceChildren(...[...library.packs.values()].map(pack => new Option(pack.displayName || pack.id, pack.id)));
+ picker.replaceChildren(...[...library.packs.values()].map(pack => new Option(pack.displayName || (pack.id === library.defaultPack ? 'Классический · эталон' : pack.id), pack.id)));
  picker.value = activePack || library.defaultPack;
 }
 function rig(){return scene?.rigs[0]}
@@ -79,7 +79,19 @@ function setup(){packOptions();$('bone').innerHTML=library.rig.bones.filter(b=>b
  $('export').onclick=()=>{const p=rig().pack,out={};for(const k of ['id','revision','version','standard','kind','anatomyLayout','displayName','starterEquipment','imageBudgetJustification','author','license','rig','parts','equipment','mutationResources','mutations','effects','atlas','frames','resourceCount'])if(p[k]!==undefined)out[k]=p[k];download('manifest.runtime.json',JSON.stringify(out,null,2));report('JSON экспортирован. Pivot и trim сохранены в исходных координатах.')};$('export-atlas').onclick=()=>{const texture=scene.textures.get('anim-pack:'+rig().pack.id),source=texture.getSourceImage(),c=document.createElement('canvas');c.width=source.width;c.height=source.height;c.getContext('2d').drawImage(source,0,0);c.toBlob(blob=>download('atlas.png',blob,'image/png'))};
 }
 function guard(fn){try{fn()}catch(e){report(e.message)}}
-try{await prepareAnimationLibrary();$('animation').innerHTML=Object.values(library.motions).map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('profile').innerHTML=Object.entries(library.profiles).map(([id,p])=>`<option value="${id}" ${id==='shield'?'selected':''}>${p.name}</option>`).join('');const box=$('lab');new Phaser.Game({type:Phaser.AUTO,parent:'lab',width:box.clientWidth,height:box.clientHeight,backgroundColor:'#100c10',scale:{mode:Phaser.Scale.RESIZE},scene:[Lab]})}catch(e){report(e.message)}
+try {
+ await prepareAnimationLibrary();
+ const requested = new URLSearchParams(location.search).get('pack');
+ activePack = [requested, library.labPreviewPack, library.defaultPack].find(id => library.packs.has(id));
+ $('animation').innerHTML = Object.values(library.motions).map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+ $('profile').innerHTML = Object.entries(library.profiles).map(([id,p]) =>
+  `<option value="${id}" ${id === 'shield' ? 'selected' : ''}>${p.name}</option>`).join('');
+ const box = $('lab');
+ new Phaser.Game({type:Phaser.AUTO,parent:'lab',width:box.clientWidth,height:box.clientHeight,
+  backgroundColor:'#100c10',scale:{mode:Phaser.Scale.RESIZE},scene:[Lab]});
+} catch (error) {
+ report(error.message);
+}
 
 window.addEventListener('error',e=>report('Ошибка: '+e.message));
 window.addEventListener('unhandledrejection',e=>report('Ошибка: '+(e.reason?.message||e.reason)));
