@@ -1,5 +1,5 @@
 {
-  "version": "UI-003.1",
+  "version": "UI-004.1",
   "source": "AI-generated artwork, project Folmer",
   "assets": {
     "button-active.webp": "e35a9ee78e729c8c81bfbaa1de708900e1160dc7",
@@ -27,6 +27,7 @@
     "marker-city.webp": "71248c74c5100ccf4995c06056d96662de64be8d",
     "marker-fort.webp": "6c7048035342a9d47a8d70b89e3a0a0c9d811a78",
     "marker-village.webp": "45f7b5333db03befd5cf205c9b1100659bce4053",
-    "portrait-frame.webp": "d83b02252ed7b91d32d09e02806b64dcc1424794"
+    "portrait-frame.webp": "d83b02252ed7b91d32d09e02806b64dcc1424794",
+    "world-map.webp": "09d93de621d1249303ab7eb51b74eba1614d703d"
   }
 }
