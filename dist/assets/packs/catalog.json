@@ -1,10 +1,19 @@
 {
   "version": 1,
   "defaultPack": "folmer-reference-v1",
+  "labPreviewPack": "folmer-starter-male-v1",
   "packs": [
     {
       "id": "folmer-reference-v1",
       "url": "packs/reference/manifest.runtime.json"
+    },
+    {
+      "id": "folmer-starter-male-v1",
+      "url": "packs/folmer-starter-male-v1/manifest.runtime.json"
+    },
+    {
+      "id": "folmer-starter-female-v1",
+      "url": "packs/folmer-starter-female-v1/manifest.runtime.json"
     }
   ]
 }
