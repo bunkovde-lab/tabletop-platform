@@ -55,10 +55,11 @@ export function drawPreview(canvas, fighter) {
  }
 
  const slots = {
+  ...pack.starterEquipment,
   weapon_r: isRetiarius ? 'spear' : 'sword',
   shield: isRetiarius ? null : 'shield',
-  waist_armor: 'waist',
-  chest_armor: fighter.equipment?.armor ? 'chest' : null,
+  waist_armor: pack.starterEquipment ? null : 'waist',
+  chest_armor: fighter.equipment?.armor ? 'chest' : pack.starterEquipment?.chest_armor,
   helmet: fighter.equipment?.helmet ? 'helmet' : null,
   shin_armor_l: fighter.equipment?.legs ? 'greave' : null,
   shin_armor_r: fighter.equipment?.legs ? 'greave' : null

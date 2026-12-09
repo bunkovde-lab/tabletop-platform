@@ -64,10 +64,17 @@ export class PaintedFighter{
  setPack(id) {
   const next = library.packs.get(id);
   if (!next) throw Error('Unknown pack');
+  const previous = this.pack;
   this.pack = next;
   for (const [slot, equipment] of Object.entries(this.equipment)) {
-   const resource = this.resource(equipment.id);
+   const previousStarter = previous.starterEquipment?.[slot];
+   const id = previousStarter === equipment.id || (slot === 'waist_armor' && equipment.id === 'waist')
+    ? next.starterEquipment?.[slot] : equipment.id;
+   const resource = this.resource(id);
    this.equip(slot, resource?.slots?.includes(slot) ? resource.id : null, equipment);
+  }
+  for (const [slot, item] of Object.entries(next.starterEquipment || {waist_armor:'waist'})) {
+   if (!this.equipment[slot]?.id) this.equip(slot, item);
   }
   this.setMutation(this.mutation?.id || 'none');
  }
@@ -75,8 +82,12 @@ export class PaintedFighter{
  setEquipmentState(slot,state){const e=this.equipment[slot];if(e?.id)this.equip(slot,e.id,{...e,...state});}
  setLoadout(v){const mapping={gladius:'sword','curved-sword':'sword',cleaver:'sword',trident:'spear','oval-shield':'shield','round-shield':'buckler','tower-shield':'shield',net:'buckler',armor:'chest',helmet:'helmet','closed-helmet':'helmet',legs:'greave'};
   this.equip('weapon_r',mapping[v.weapon?.shape]||(this.heavy?'sword':'spear'));this.equip('shield',this.heavy?(mapping[v.offhand?.shape]||'shield'):null);
-  for(const [slot,source]of [['chest_armor','armor'],['helmet','helmet'],['shin_armor_l','legs'],['shin_armor_r','legs']])this.equip(slot,mapping[v[source]?.shape]||null);
-  this.equip('waist_armor','waist');if(this.profile.armor){for(const side of ['l','r']){this.equip('shoulder_armor_'+side,'shoulder');this.equip('bracer_'+side,'bracer');this.equip('thigh_armor_'+side,'thigh_guard');this.equip('boot_'+side,'boot');}}
+  const starter = this.pack.starterEquipment;
+  for (const [slot, id] of Object.entries(starter || {waist_armor:'waist'})) this.equip(slot, id);
+  for(const [slot,source]of [['chest_armor','armor'],['helmet','helmet'],['shin_armor_l','legs'],['shin_armor_r','legs']]){
+   this.equip(slot, mapping[v[source]?.shape] || starter?.[slot] || null);
+  }
+  if(this.profile.armor && !starter){for(const side of ['l','r']){this.equip('shoulder_armor_'+side,'shoulder');this.equip('bracer_'+side,'bracer');this.equip('thigh_armor_'+side,'thigh_guard');this.equip('boot_'+side,'boot');}}
   this.setWeaponProfile(this.profile.animationProfile||(this.heavy?'shield':'spear'));
  }
  setWeaponProfile(id){this.controller.setProfile(id);if(id==='unarmed'){this.equip('weapon_r',null);this.equip('shield',null)}else if(id==='spear'){this.equip('weapon_r','spear');this.equip('shield',null)}else if(id==='shield'){this.equip('weapon_r','sword');this.equip('shield','shield')}else{this.equip('weapon_r','sword');this.equip('shield',null)}this.weapon=this.equipment.weapon_r?.image||this.sprites.hand_r;this.offhand=this.equipment.shield?.image||this.sprites.hand_l;}

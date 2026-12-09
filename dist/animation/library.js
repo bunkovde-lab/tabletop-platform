@@ -12,6 +12,11 @@ export function validateManifest(m){
   if(library.rig&&r.slots?.some(slot=>!library.rig.slots[slot]))throw Error('Неизвестный слот '+r.id);
  }
  validateAnatomyLayout(m,library.rig);
+ for (const [slot, id] of Object.entries(m.starterEquipment || {})) {
+  if (!m.equipment?.some(part => part.id === id && part.slots?.includes(slot))) {
+   throw Error('Несовместимая стартовая экипировка ' + slot);
+  }
+ }
  for(const mutation of m.mutations||[]){for(const [bone,id] of Object.entries(mutation.replacements||{})){const b=library.rig?.bones.find(b=>b.id===bone),r=ids.get(id);if(!r||library.rig&&!matchesBone(r,b))throw Error('Несовместимая мутация '+bone);}for(const [bone,o] of Object.entries(mutation.boneOverrides||{})){if(library.rig&&!library.rig.bones.some(b=>b.id===bone)||o.length!==undefined&&(!Number.isFinite(o.length)||o.length<=0||o.length>500)||o.limits&&(!vec(o.limits)||o.limits[0]>o.limits[1]))throw Error('Неверная геометрия мутации '+bone);}}
  return true;
 }

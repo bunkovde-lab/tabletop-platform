@@ -64,6 +64,10 @@ def run(args):
  ids=[r.get('id') for r in entries]
  if len(ids)!=len(set(ids)) or any(not re.fullmatch(r'[a-z0-9][a-z0-9_-]*',x or '') for x in ids):raise ValueError('Duplicate/invalid resource IDs')
  validate_layout(m, bones)
+ equipment = {part['id']: part for part in m.get('equipment', [])}
+ for slot, resource in m.get('starterEquipment', {}).items():
+  if slot not in equipment.get(resource, {}).get('slots', []):
+   raise ValueError('Invalid starter equipment slot: ' + slot)
  if len(entries)>30 and not m.get('imageBudgetJustification'):raise ValueError('More than 30 sprites requires imageBudgetJustification')
  output=Path(args.output).resolve() if args.output else AS/'packs'/m['id'];output.mkdir(parents=True,exist_ok=True)
  sheet=m.get('sheet');sheetImage=Image.open(inside(sheet['image'])) if sheet else None
