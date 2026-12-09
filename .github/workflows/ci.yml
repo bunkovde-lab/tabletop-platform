@@ -19,11 +19,29 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
       - run: npm test
+      - run: |
+          for variant in male female; do
+            pack="dist/assets/packs/folmer-starter-${variant}-v1"
+            python tools/asset-pipeline/import-pack.py --input "$pack/manifest.json" --root dist/assets --output "build/verify-${variant}"
+            python tools/asset-pipeline/check-joints.py --manifest "$pack/manifest.json"
+          done
       - run: python tools/asset-pipeline/build-designer-kit.py
       - uses: actions/upload-artifact@v4
         with:
           name: anim-001-designer-kit
           path: dist/anim-001-designer-kit.zip
+
+      - run: python tools/asset-pipeline/build-designer-kit-v1.1.py
+      - run: |
+          unzip -q dist/anim-001-designer-kit-v1.1.zip -d build/verify-kit
+          cd build/verify-kit
+          python tools/asset-pipeline/import-pack.py --input example/manifest.json --root . --output imported-example
+          cd ../..
+          python tools/asset-pipeline/check-joints.py --manifest build/verify-kit/example/manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anim-001-designer-kit-v1.1
+          path: dist/anim-001-designer-kit-v1.1.zip
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -41,6 +59,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: anim-001-designer-kit-v1.1
+          path: dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

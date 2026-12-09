@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "id": "folmer-starter-male-v1",
+  "standard": "FOLMER_HUMANOID_V1",
+  "resourceCount": 25,
+  "uniqueBaseSprites": 15,
+  "atlasSize": [
+    2048,
+    1244
+  ],
+  "trimPreservesPivots": true,
+  "warnings": []
+}

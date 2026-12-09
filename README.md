@@ -12,7 +12,7 @@
 ## Работа с ассетами
 
 - [Стандарт ANIM-001](docs/anim-001/FOLMER_ASSET_STANDARD_V1.md), [порядок импорта](docs/anim-001/IMPORT.md), [каталог пакетов лаборатории](dist/assets/packs/catalog.json).
-- [Дизайнерский комплект ANIM-001](dist/anim-001-designer-kit.zip) включает шаблоны, манифест и документацию.
+- [ANIM-001.2](docs/anim-001/ANIM-001.2.md) описывает раздельную анатомию и крепления дальних сегментов. Соберите комплект v1.1 командой `python3 tools/asset-pipeline/build-designer-kit-v1.1.py`. Готовый ZIP также доступен в артефактах GitHub Actions.
 - [Описание игровых механик](docs/folmer/LORE_AND_GAMEPLAY.md) и [исходная версия переноса](docs/migration/SOURCE.md).
 
 ## Проверки
