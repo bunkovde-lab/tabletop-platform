@@ -1,0 +1,32 @@
+{
+  "version": "UI-003.1",
+  "source": "AI-generated artwork, project Folmer",
+  "assets": {
+    "button-active.webp": "e35a9ee78e729c8c81bfbaa1de708900e1160dc7",
+    "button.webp": "a993e36d3655ed9649c86b7f5759524a52440cdd",
+    "compass.webp": "d44e4a1d66e8d73a3b058762b51c70e84f9843c3",
+    "icon-arena.webp": "941e99a61c4d1c3ffc3ab9130c4d97c288e46274",
+    "icon-camp.webp": "86a65ccf7316b03e6098bc6bd7190613589f5f4d",
+    "icon-character.webp": "870475c2a5efb4ca44db64189cb387204b87134d",
+    "icon-coins.webp": "d77a12c28182cef52c05ed16a31af736845154e9",
+    "icon-company.webp": "ad04832b4b5b5e87ab0a4b305e2721075b91c24e",
+    "icon-contract.webp": "2e4445ccae3c24a92e8dcdbafbe971e91fa77ab3",
+    "icon-day.webp": "49d56b9c8be5bad1ff6e9b77b338383860d14f96",
+    "icon-health.webp": "b02198d787d47e6f6075051e080b9d5818176f8a",
+    "icon-knowledge.webp": "32e2558b3e20f628bd3b0484139a4b63277c9eec",
+    "icon-map.webp": "685fc01715a42bb12c964412a43b35e3ec852b24",
+    "leather.webp": "b547ba8f29415b33911263e225f5636d5861d812",
+    "location-estara.webp": "136b2a4978174d82fd9d5305e5a57cc82ccd7a33",
+    "location-ferry.webp": "11ef59db5d6c3944288fea6d477473557f12cf47",
+    "location-kard.webp": "dda7c1d2bd240b623580c12830ff0810a0f2c52a",
+    "location-lentor.webp": "f097d80735d82ca5db2098d35054733a891f8c04",
+    "location-mavel.webp": "0524697b2df4bf482318e4376c866057d3e96a86",
+    "location-relm.webp": "ee221b5c4aec67a0614c35f5f0b20b225a776f10",
+    "marker-arena.webp": "9c1a2338873893542c3f9d4868b87678eb698ad4",
+    "marker-bridge.webp": "6fc79a7bdf309379e33b5439b051639cb918681d",
+    "marker-city.webp": "71248c74c5100ccf4995c06056d96662de64be8d",
+    "marker-fort.webp": "6c7048035342a9d47a8d70b89e3a0a0c9d811a78",
+    "marker-village.webp": "45f7b5333db03befd5cf205c9b1100659bce4053",
+    "portrait-frame.webp": "d83b02252ed7b91d32d09e02806b64dcc1424794"
+  }
+}
