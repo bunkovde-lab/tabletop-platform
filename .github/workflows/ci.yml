@@ -25,6 +25,10 @@ jobs:
             python tools/asset-pipeline/import-pack.py --input "$pack/manifest.json" --root dist/assets --output "build/verify-${variant}"
             python tools/asset-pipeline/check-joints.py --manifest "$pack/manifest.json"
           done
+      - run: |
+          pack=dist/assets/packs/classic-refit
+          python tools/asset-pipeline/import-pack.py --input "$pack/manifest.json" --root dist/assets --output build/verify-classic
+          python tools/asset-pipeline/check-joints.py --manifest "$pack/manifest.json"
       - run: python tools/asset-pipeline/build-designer-kit.py
       - uses: actions/upload-artifact@v4
         with:

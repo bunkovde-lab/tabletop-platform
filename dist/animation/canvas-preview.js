@@ -1,6 +1,6 @@
-import {library, prepareAnimationLibrary} from './library.js?v=anim-001.2';
-import {AnimationController} from './controller.js?v=1.1.1-r2';
-import {anatomyResource, findMutation, spriteTransform} from './anatomy.js';
+import {library, prepareAnimationLibrary} from './library.js?v=classic-refit';
+import {AnimationController} from './controller.js?v=classic-refit';
+import {anatomyResource, findMutation, heldItemTransform, spriteTransform} from './anatomy.js';
 
 const images = new Map();
 let loaded;
@@ -26,6 +26,7 @@ export function drawPreview(canvas, fighter) {
  const isRetiarius = fighter.role === 'retiarius';
  const controller = new AnimationController(rig, library.motions, library.profiles, isRetiarius ? 'spear' : 'shield');
  const mutation = findMutation(pack, fallback, fighter.folmer?.mutation);
+ controller.setShoulderLift(pack.shoulderLift);
  controller.setGeometry(mutation?.boneOverrides || {});
  controller.update({moving: 0, attack: 0, duration: 1}, 0, 0, 1);
 
@@ -36,19 +37,19 @@ export function drawPreview(canvas, fighter) {
  ctx.scale(scale, scale);
 
  const resource = id => pack.resources.get(id) || fallback.resources.get(id);
- function draw(part, boneId, weaponSlot = null) {
+ function draw(part, boneId, slot = null) {
   if (!part) return;
   const image = images.get(part.packId);
   if (!image) return;
   const frame = library.packs.get(part.packId).frames[part.id];
   const world = controller.world[boneId];
-  const angle = weaponSlot ? controller.weaponAngle - world.angle : part.angle || 0;
-  const [socketX, socketY] = weaponSlot ? rig.sockets[weaponSlot].position : [0, 0];
-  const t = spriteTransform(part, frame, part.anatomy ? controller.lengths[boneId] : 0, angle);
+  const held = slot?.startsWith('weapon_') || slot === 'shield' && part.upright;
+  const t = held ? heldItemTransform(part, frame, slot, controller)
+   : spriteTransform(part, frame, part.anatomy ? controller.lengths[boneId] : 0);
   ctx.save();
   ctx.translate(world.x, world.y);
   ctx.rotate(world.angle);
-  ctx.translate(socketX + t.x, socketY + t.y);
+  ctx.translate(t.x, t.y);
   ctx.rotate(t.angle);
   ctx.drawImage(image, ...frame.rect, 0, 0, frame.rect[2] * t.scale, frame.rect[3] * t.scale);
   ctx.restore();
@@ -65,19 +66,17 @@ export function drawPreview(canvas, fighter) {
   shin_armor_r: fighter.equipment?.legs ? 'greave' : null
  };
  function visit(bone) {
+  const gear = Object.entries(slots).filter(([slot, id]) =>
+   id && rig.slots[slot] === bone.id && !mutation?.hideSlots?.includes(slot));
   const entries = rig.bones.filter(child => child.parent === bone.id);
-  if (bone.anatomy) entries.unshift(bone);
+  if (bone.anatomy && !gear.some(([, id]) => resource(id)?.coversAnatomy)) entries.unshift(bone);
   entries.sort((a, b) => a.depth - b.depth);
   for (const entry of entries) {
    if (entry === bone) {
     draw(resource(mutation?.replacements?.[bone.id]) || anatomyResource(pack, fallback, bone), bone.id);
    } else visit(entry);
   }
-  for (const [slot, id] of Object.entries(slots)) {
-   if (id && rig.slots[slot] === bone.id && !mutation?.hideSlots?.includes(slot)) {
-    draw(resource(id), bone.id, slot.startsWith('weapon_') ? slot : null);
-   }
-  }
+  for (const [slot, id] of gear) draw(resource(id), bone.id, slot);
  }
 
  visit(rig.bones[0]);

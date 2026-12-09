@@ -1,5 +1,5 @@
-import {library} from './animation/library.js?v=anim-001.2';
-import {preparePreviews,drawPreview} from './animation/canvas-preview.js?v=anim-001.2';
+import {library} from './animation/library.js?v=classic-refit';
+import {preparePreviews,drawPreview} from './animation/canvas-preview.js?v=classic-refit';
 import {mutationParts,MUTATIONS} from './asset-standard.js?v=1.1.1-r2';
 import {equipmentVisuals,RIG_ART} from './visual-loadout.js?v=1.1.1-r2';
 import {installExtras} from './interface-extras.js?v=1.1.1-r2';

@@ -64,6 +64,14 @@ def run(args):
  ids=[r.get('id') for r in entries]
  if len(ids)!=len(set(ids)) or any(not re.fullmatch(r'[a-z0-9][a-z0-9_-]*',x or '') for x in ids):raise ValueError('Duplicate/invalid resource IDs')
  validate_layout(m, bones)
+ lift = m.get('shoulderLift', 0)
+ if type(lift) not in (int, float) or not math.isfinite(lift) or abs(lift) > 24:
+  raise ValueError('Invalid shoulderLift')
+ for item in m.get('equipment', []):
+  if 'upright' in item and (type(item['upright']) is not bool or 'shield' not in item.get('slots', [])):
+   raise ValueError('Only shields can use upright equipment: ' + item['id'])
+  if 'coversAnatomy' in item and type(item['coversAnatomy']) is not bool:
+   raise ValueError('Invalid coversAnatomy: ' + item['id'])
  equipment = {part['id']: part for part in m.get('equipment', [])}
  for slot, resource in m.get('starterEquipment', {}).items():
   if slot not in equipment.get(resource, {}).get('slots', []):

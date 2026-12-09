@@ -12,6 +12,17 @@ export function validateManifest(m){
   if(library.rig&&r.slots?.some(slot=>!library.rig.slots[slot]))throw Error('Неизвестный слот '+r.id);
  }
  validateAnatomyLayout(m,library.rig);
+ if (m.shoulderLift !== undefined && (!Number.isFinite(m.shoulderLift) || Math.abs(m.shoulderLift) > 24)) {
+  throw Error('Недопустимое смещение плеча');
+ }
+ for (const item of m.equipment || []) {
+  if (item.upright !== undefined && (typeof item.upright !== 'boolean' || !item.slots?.includes('shield'))) {
+   throw Error('Вертикальное крепление доступно только щиту: ' + item.id);
+  }
+  if (item.coversAnatomy !== undefined && typeof item.coversAnatomy !== 'boolean') {
+   throw Error('Некорректное перекрытие сегмента: ' + item.id);
+  }
+ }
  for (const [slot, id] of Object.entries(m.starterEquipment || {})) {
   if (!m.equipment?.some(part => part.id === id && part.slots?.includes(slot))) {
    throw Error('Несовместимая стартовая экипировка ' + slot);
