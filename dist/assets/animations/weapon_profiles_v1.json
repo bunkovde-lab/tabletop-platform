@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "profiles": {
+    "sword": {
+      "name": "\u041e\u0434\u043d\u043e\u0440\u0443\u0447\u043d\u044b\u0439 \u043c\u0435\u0447",
+      "mainHand": "r",
+      "twoHanded": false,
+      "motions": [
+        "horizontal",
+        "vertical",
+        "thrust"
+      ],
+      "inertia": 18,
+      "amplitude": 1,
+      "windup": 1,
+      "recovery": 1,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        52
+      ],
+      "contact": [
+        0,
+        -240
+      ]
+    },
+    "dagger": {
+      "name": "\u041a\u0438\u043d\u0436\u0430\u043b",
+      "mainHand": "r",
+      "twoHanded": false,
+      "motions": [
+        "thrust",
+        "horizontal"
+      ],
+      "inertia": 28,
+      "amplitude": 0.75,
+      "windup": 0.8,
+      "recovery": 0.8,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        30
+      ],
+      "contact": [
+        0,
+        -130
+      ]
+    },
+    "axe": {
+      "name": "\u041e\u0434\u043d\u043e\u0440\u0443\u0447\u043d\u044b\u0439 \u0442\u043e\u043f\u043e\u0440",
+      "mainHand": "r",
+      "twoHanded": false,
+      "motions": [
+        "horizontal",
+        "heavy"
+      ],
+      "inertia": 12,
+      "amplitude": 1.1,
+      "windup": 1.2,
+      "recovery": 1.2,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        55
+      ],
+      "contact": [
+        0,
+        -220
+      ]
+    },
+    "mace": {
+      "name": "\u0411\u0443\u043b\u0430\u0432\u0430",
+      "mainHand": "r",
+      "twoHanded": false,
+      "motions": [
+        "vertical",
+        "heavy"
+      ],
+      "inertia": 10,
+      "amplitude": 1,
+      "windup": 1.2,
+      "recovery": 1.3,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        50
+      ],
+      "contact": [
+        0,
+        -190
+      ]
+    },
+    "two_handed": {
+      "name": "\u0414\u0432\u0443\u0440\u0443\u0447\u043d\u043e\u0435 \u043e\u0440\u0443\u0436\u0438\u0435",
+      "mainHand": "r",
+      "twoHanded": true,
+      "motions": [
+        "heavy",
+        "vertical",
+        "thrust"
+      ],
+      "inertia": 9,
+      "amplitude": 1,
+      "windup": 1.3,
+      "recovery": 1.4,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        48
+      ],
+      "contact": [
+        0,
+        -340
+      ]
+    },
+    "spear": {
+      "name": "\u041a\u043e\u043f\u044c\u0451",
+      "mainHand": "r",
+      "twoHanded": true,
+      "motions": [
+        "thrust",
+        "lunge"
+      ],
+      "inertia": 13,
+      "amplitude": 1,
+      "windup": 1.1,
+      "recovery": 1.1,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        -65
+      ],
+      "contact": [
+        0,
+        -420
+      ]
+    },
+    "shield": {
+      "name": "\u041e\u0440\u0443\u0436\u0438\u0435 \u0441\u043e \u0449\u0438\u0442\u043e\u043c",
+      "mainHand": "r",
+      "twoHanded": false,
+      "motions": [
+        "horizontal",
+        "thrust"
+      ],
+      "inertia": 16,
+      "amplitude": 0.9,
+      "windup": 1,
+      "recovery": 1,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        50
+      ],
+      "contact": [
+        0,
+        -240
+      ]
+    },
+    "unarmed": {
+      "name": "\u0411\u0435\u0437\u043e\u0440\u0443\u0436\u043d\u044b\u0439 \u0431\u043e\u0439",
+      "mainHand": "r",
+      "twoHanded": false,
+      "motions": [
+        "unarmed"
+      ],
+      "inertia": 30,
+      "amplitude": 1,
+      "windup": 0.8,
+      "recovery": 0.9,
+      "grip": [
+        0,
+        0
+      ],
+      "secondaryGrip": [
+        0,
+        0
+      ],
+      "contact": [
+        0,
+        -40
+      ]
+    }
+  }
+}

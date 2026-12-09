@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "folmer-baseline-1",
+  "parts": [
+    {
+      "id": "torso",
+      "image": "base-torso.png",
+      "width": 113,
+      "height": 145,
+      "pivot": [
+        0.47,
+        1
+      ]
+    },
+    {
+      "id": "hips",
+      "image": "base-hips.png",
+      "width": 113,
+      "height": 85,
+      "pivot": [
+        0.48,
+        0
+      ]
+    },
+    {
+      "id": "head",
+      "image": "base-head.png",
+      "width": 85,
+      "height": 95,
+      "pivot": [
+        0.43,
+        1
+      ]
+    },
+    {
+      "id": "upperBack",
+      "image": "base-upperBack.png",
+      "width": 46,
+      "height": 91,
+      "pivot": [
+        0.5,
+        0.12
+      ]
+    },
+    {
+      "id": "upperFront",
+      "image": "base-upperFront.png",
+      "width": 42,
+      "height": 91,
+      "pivot": [
+        0.5,
+        0.12
+      ]
+    },
+    {
+      "id": "foreBack",
+      "image": "base-foreBack.png",
+      "width": 36,
+      "height": 77,
+      "pivot": [
+        0.5,
+        0.12
+      ]
+    },
+    {
+      "id": "foreFront",
+      "image": "base-foreFront.png",
+      "width": 36,
+      "height": 77,
+      "pivot": [
+        0.5,
+        0.12
+      ]
+    },
+    {
+      "id": "handBack",
+      "image": "base-handBack.png",
+      "width": 28,
+      "height": 37,
+      "pivot": [
+        0.5,
+        0.22
+      ]
+    },
+    {
+      "id": "handFront",
+      "image": "base-handFront.png",
+      "width": 28,
+      "height": 37,
+      "pivot": [
+        0.5,
+        0.22
+      ]
+    },
+    {
+      "id": "thighBack",
+      "image": "base-thighBack.png",
+      "width": 52,
+      "height": 110,
+      "pivot": [
+        0.5,
+        0.06
+      ]
+    },
+    {
+      "id": "thighFront",
+      "image": "base-thighFront.png",
+      "width": 54,
+      "height": 110,
+      "pivot": [
+        0.5,
+        0.06
+      ]
+    },
+    {
+      "id": "shinBack",
+      "image": "base-shinBack.png",
+      "width": 65,
+      "height": 114,
+      "pivot": [
+        0.5,
+        0.06
+      ]
+    },
+    {
+      "id": "shinFront",
+      "image": "base-shinFront.png",
+      "width": 65,
+      "height": 114,
+      "pivot": [
+        0.5,
+        0.06
+      ]
+    }
+  ]
+}

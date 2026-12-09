@@ -1,0 +1,465 @@
+{
+  "version": 2,
+  "day": 2,
+  "gold": 685,
+  "fame": 0,
+  "wins": 0,
+  "losses": 0,
+  "sequence": 13,
+  "roster": [
+    {
+      "id": "g1",
+      "name": "Кассий",
+      "role": "murmillo",
+      "head": "cassius",
+      "stats": {
+        "strength": 7,
+        "technique": 6,
+        "endurance": 7,
+        "agility": 4
+      },
+      "level": 1,
+      "xp": 0,
+      "hp": 106,
+      "fatigue": 0,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 2,
+      "equipment": {
+        "weapon": "item12",
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "id": "g2",
+      "name": "Луций",
+      "role": "retiarius",
+      "head": "head0",
+      "stats": {
+        "strength": 5,
+        "technique": 8,
+        "endurance": 5,
+        "agility": 7
+      },
+      "level": 1,
+      "xp": 0,
+      "hp": 100,
+      "fatigue": 10,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 0,
+      "equipment": {
+        "weapon": null,
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "id": "g11",
+      "name": "Тит",
+      "role": "murmillo",
+      "head": "head0",
+      "stats": {
+        "strength": 8,
+        "technique": 5,
+        "endurance": 4,
+        "agility": 5
+      },
+      "level": 1,
+      "xp": 0,
+      "hp": 97,
+      "fatigue": 0,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 0,
+      "equipment": {
+        "weapon": null,
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    }
+  ],
+  "inventory": [
+    {
+      "id": "item12",
+      "catalogId": "sword-1",
+      "condition": 100
+    }
+  ],
+  "buildings": {
+    "yard": 1,
+    "clinic": 1,
+    "workshop": 1
+  },
+  "market": {
+    "epoch": 0,
+    "candidates": [
+      {
+        "id": "market-0-1",
+        "name": "Марцелл",
+        "role": "retiarius",
+        "head": "head1",
+        "stats": {
+          "strength": 7,
+          "technique": 6,
+          "endurance": 4,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 97,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 300
+      },
+      {
+        "id": "market-0-2",
+        "name": "Бренн",
+        "role": "murmillo",
+        "head": "head2",
+        "stats": {
+          "strength": 8,
+          "technique": 5,
+          "endurance": 5,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 100,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 305
+      },
+      {
+        "id": "market-0-3",
+        "name": "Север",
+        "role": "retiarius",
+        "head": "head3",
+        "stats": {
+          "strength": 4,
+          "technique": 5,
+          "endurance": 5,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 100,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 285
+      },
+      {
+        "id": "market-0-4",
+        "name": "Феликс",
+        "role": "murmillo",
+        "head": "head0",
+        "stats": {
+          "strength": 6,
+          "technique": 4,
+          "endurance": 5,
+          "agility": 6
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 100,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 285
+      },
+      {
+        "id": "market-0-5",
+        "name": "Дарион",
+        "role": "retiarius",
+        "head": "head1",
+        "stats": {
+          "strength": 7,
+          "technique": 7,
+          "endurance": 5,
+          "agility": 8
+        },
+        "level": 2,
+        "xp": 0,
+        "hp": 104,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 425
+      }
+    ],
+    "bought": [
+      "sword-1"
+    ]
+  },
+  "usedContracts": [
+    "show"
+  ],
+  "pendingBattle": {
+    "id": "battle-2-13",
+    "fighterId": "g1",
+    "contractId": "show",
+    "profiles": [
+      {
+        "id": "g1",
+        "name": "Кассий",
+        "role": "murmillo",
+        "head": "cassius",
+        "heavy": true,
+        "maxHp": 106,
+        "hp": 106,
+        "stamina": 100,
+        "damageScale": 1.2265000000000004,
+        "tempo": 1.025,
+        "blockBonus": 0,
+        "netBonus": 0,
+        "armor": false,
+        "weaponTier": 1,
+        "offhandTier": 0
+      },
+      {
+        "id": "opponent",
+        "name": "Варрон",
+        "role": "retiarius",
+        "head": "head3",
+        "heavy": false,
+        "maxHp": 102,
+        "hp": 102,
+        "stamina": 100,
+        "damageScale": 1.026,
+        "tempo": 0.975,
+        "blockBonus": 0,
+        "netBonus": 0,
+        "armor": false,
+        "weaponTier": 0,
+        "offhandTier": 0
+      }
+    ],
+    "seed": 33312,
+    "checkpoint": {
+      "seed": 33312,
+      "profiles": [
+        {
+          "id": "g1",
+          "name": "Кассий",
+          "role": "murmillo",
+          "head": "cassius",
+          "heavy": true,
+          "maxHp": 106,
+          "hp": 106,
+          "stamina": 100,
+          "damageScale": 1.2265000000000004,
+          "tempo": 1.025,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "armor": false,
+          "weaponTier": 1,
+          "offhandTier": 0
+        },
+        {
+          "id": "opponent",
+          "name": "Варрон",
+          "role": "retiarius",
+          "head": "head3",
+          "heavy": false,
+          "maxHp": 102,
+          "hp": 102,
+          "stamina": 100,
+          "damageScale": 1.026,
+          "tempo": 0.975,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "armor": false,
+          "weaponTier": 0,
+          "offhandTier": 0
+        }
+      ],
+      "rng": 3928329147,
+      "phase": "fighting",
+      "paused": false,
+      "speed": 1,
+      "time": 8.666666666666677,
+      "orders": 1,
+      "favor": 40.800000000000004,
+      "mode": "",
+      "modeLeft": 0,
+      "winner": null,
+      "fighters": [
+        {
+          "id": "g1",
+          "name": "Кассий",
+          "x": 836.0487804878026,
+          "maxHp": 106,
+          "hp": 88.43078452417897,
+          "stamina": 76.3333333333315,
+          "heavy": true,
+          "profile": {
+            "id": "g1",
+            "name": "Кассий",
+            "role": "murmillo",
+            "head": "cassius",
+            "heavy": true,
+            "maxHp": 106,
+            "hp": 106,
+            "stamina": 100,
+            "damageScale": 1.2265000000000004,
+            "tempo": 1.025,
+            "blockBonus": 0,
+            "netBonus": 0,
+            "armor": false,
+            "weaponTier": 1,
+            "offhandTier": 0
+          },
+          "damageScale": 1.2265000000000004,
+          "tempo": 1.025,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "attack": 0,
+          "duration": 1,
+          "attackIndex": 3,
+          "hit": true,
+          "cooldown": 1.3936593258986298,
+          "hurt": 0,
+          "block": 0,
+          "net": 1.4000000000000015,
+          "moving": 0,
+          "hits": 2,
+          "blocks": 1,
+          "damage": 18.199563743083942,
+          "down": false,
+          "victory": false,
+          "action": "idle"
+        },
+        {
+          "id": "opponent",
+          "name": "Варрон",
+          "x": 1035.1444444444498,
+          "maxHp": 102,
+          "hp": 83.80043625691606,
+          "stamina": 61.91666666666485,
+          "heavy": false,
+          "profile": {
+            "id": "opponent",
+            "name": "Варрон",
+            "role": "retiarius",
+            "head": "head3",
+            "heavy": false,
+            "maxHp": 102,
+            "hp": 102,
+            "stamina": 100,
+            "damageScale": 1.026,
+            "tempo": 0.975,
+            "blockBonus": 0,
+            "netBonus": 0,
+            "armor": false,
+            "weaponTier": 0,
+            "offhandTier": 0
+          },
+          "damageScale": 1.026,
+          "tempo": 0.975,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "attack": 0.6799999999999993,
+          "duration": 1.08,
+          "attackIndex": 4,
+          "hit": false,
+          "cooldown": 2.0862505875015644,
+          "hurt": 0,
+          "block": 0,
+          "net": 0,
+          "moving": 0,
+          "hits": 2,
+          "blocks": 1,
+          "damage": 17.56921547582103,
+          "down": false,
+          "victory": false,
+          "action": "attack"
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "day": 2,
+      "text": "Кассий выходит на «Любимец трибун». Взнос 20 ден."
+    },
+    {
+      "day": 2,
+      "text": "Луций: Техника 7 → 8."
+    },
+    {
+      "day": 2,
+      "text": "Содержание школы: −25 ден."
+    },
+    {
+      "day": 1,
+      "text": "Луций: обучение «Техника». Завершение завтра."
+    },
+    {
+      "day": 1,
+      "text": "Кассий: снаряжение обновлено."
+    },
+    {
+      "day": 1,
+      "text": "Закалённый гладиус куплен за 140 ден."
+    },
+    {
+      "day": 1,
+      "text": "Тит принят в школу за 290 ден."
+    },
+    {
+      "day": 1,
+      "text": "Школа открыта. Два бойца и 1 200 денариев в казне."
+    }
+  ],
+  "lastResult": null
+}

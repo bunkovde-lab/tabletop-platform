@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "defaultPack": "folmer-reference-v1",
+  "packs": [
+    {
+      "id": "folmer-reference-v1",
+      "url": "packs/reference/manifest.runtime.json"
+    }
+  ]
+}

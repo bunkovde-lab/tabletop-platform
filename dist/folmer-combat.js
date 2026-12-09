@@ -1,0 +1,33 @@
+import {Duel as LegacyDuel} from './combat.js';
+export const TARGETS={head:{name:'Голова',icon:0,accuracy:.76,damage:1.13},body:{name:'Корпус',icon:1,accuracy:.96,damage:1},arms:{name:'Руки',icon:2,accuracy:.85,damage:.82},legs:{name:'Ноги',icon:3,accuracy:.88,damage:.86}};
+export const STYLES={attack:{name:'Атака',icon:4,interval:.85,damage:1.12,guard:-.08},balance:{name:'Баланс',icon:5,interval:1,damage:1,guard:0},guard:{name:'Защита',icon:6,interval:1.24,damage:.9,guard:.13}};
+export const PACES={slow:{name:'Размеренный',icon:7,interval:1.25,cost:.8,regen:6},normal:{name:'Обычный',icon:8,interval:1,cost:1,regen:4},fast:{name:'Высокий',icon:9,interval:.76,cost:1.35,regen:2.5}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const config=p=>({blood:!!p?.blood,magic:!!p?.magic,mutation:['none','arm','legs','head'].includes(p?.mutation)?p.mutation:'none'});
+export class Duel extends LegacyDuel{
+ reset(){super.reset();this.folmer={version:1,target:'body',style:'balance',pace:'normal'};for(const f of this.fighters){f.zones={head:0,body:0,arms:0,legs:0};f.stun=0;f.stunResist=0;f.parry=0;f.dodge=0;f.blood=0;f.mana=60;f.ward=0;f.skillClock=0;f.skillCooldown={blood:0,magic:0,mutation:0};f.config=config(f.profile.folmer);}}
+ setTactic(kind,value){const choices={target:TARGETS,style:STYLES,pace:PACES};if(!choices[kind]?.[value]||!['ready','fighting'].includes(this.phase))return false;this.folmer[kind]=value;this.emit('tactic',{kind,value});return true;}
+ tick(dt){
+  const originals=this.fighters.map(f=>({tempo:f.tempo,damageScale:f.damageScale,blockBonus:f.blockBonus,regenBonus:f.regenBonus,enraged:f.enraged,x:f.x}));
+  this.fighters.forEach((f,i)=>{const style=STYLES[i===0?this.folmer.style:'balance'],pace=PACES[i===0?this.folmer.pace:'normal'];f.parry=Math.max(0,f.parry-dt*3);f.dodge=Math.max(0,f.dodge-dt*3);f.stun=Math.max(0,f.stun-dt);f.stunResist=Math.max(0,f.stunResist-dt);if(f.stun>0)f.cooldown=Math.max(f.cooldown,f.stun);f.tempo*=style.interval*pace.interval*(1+f.zones.arms*.1+f.zones.legs*.06);f.damageScale*=style.damage*(1-f.zones.arms*.12);f.blockBonus+=style.guard+(f.ward>0?.12:0)-f.zones.arms*.025;f.regenBonus=(f.regenBonus||0)+pace.regen-5-f.zones.body*.7;
+
+   f.mana=clamp(f.mana+dt*1.5,0,60);f.ward=Math.max(0,f.ward-dt);for(const k in f.skillCooldown)f.skillCooldown[k]=Math.max(0,f.skillCooldown[k]-dt);
+  });
+  const index=this.fighters.map(f=>f.attackIndex);super.tick(dt);
+  this.fighters.forEach((f,i)=>{const pace=PACES[i===0?this.folmer.pace:'normal'];if(f.attackIndex>index[i])f.stamina=clamp(f.stamina-17*(pace.cost-1),0,100);const state=originals[i],x=f.stun>0?state.x:state.x+(f.x-state.x)*(1-f.zones.legs*.16),enraged=f.enraged;Object.assign(f,{tempo:state.tempo,damageScale:state.damageScale*(!state.enraged&&enraged?1.18:1),blockBonus:state.blockBonus,regenBonus:state.regenBonus});f.x=x;});
+  if(this.phase==='fighting')this.skills(dt);
+ }
+ skills(dt){this.fighters.forEach((f,i)=>{const e=this.fighters[1-i];f.skillClock+=dt;
+  if(f.config.magic&&f.mana>=20&&f.ward<=0&&f.skillCooldown.magic===0&&f.hp<f.maxHp*.85){f.mana-=20;f.ward=3;f.skillCooldown.magic=10;this.emit('ability',{i,skill:'magic',label:'РУННЫЙ ЗАСЛОН'});}
+  if(f.config.blood&&f.blood>=25&&f.hp<f.maxHp*.75&&f.skillCooldown.blood===0){f.blood-=25;const heal=Math.min(f.maxHp-f.hp,f.maxHp*.08);f.hp+=heal;f.skillCooldown.blood=9;this.emit('ability',{i,skill:'blood',label:'КРОВАВОЕ ВОССТАНОВЛЕНИЕ'});}
+  if(f.config.mutation!=='none'&&f.skillClock>=9&&f.stamina>=18&&f.skillCooldown.mutation===0&&Math.abs(f.x-e.x)<260&&f.stun<=0){f.skillClock=0;f.stamina-=18;f.skillCooldown.mutation=9;const damage=Math.min(e.hp,4*f.damageScale);e.hp-=damage;f.damage+=damage;f.hits++;e.hurt=1;this.emit('ability',{i,skill:'mutation',label:'МУТАЦИЯ'});this.emit('hit',{i,target:1-i,damage,critical:false,zone:'body'});}
+ });if(this.fighters.some(f=>f.hp<=0))this.finish(this.fighters[0].hp>0?0:1,'submission');}
+ resolve(i,inRange){const f=this.fighters[i],e=this.fighters[1-i],zone=i===0?this.folmer.target:['head','body','arms','legs'][Math.floor(this.rng.next()*4)],target=TARGETS[zone];
+  if(!inRange||f.stun>0||this.rng.next()>clamp(target.accuracy+e.zones.legs*.025-f.zones.arms*.025,.45,.99)){e.dodge=1;this.emit('miss',{i,target:1-i,zone});return;}
+  const before=this.events.length,damageScale=f.damageScale;f.damageScale*=target.damage;super.resolve(i,true);f.damageScale=damageScale;
+  const event=this.events.slice(before).find(x=>x.type==='hit');if(!event){if(e.block>0&&this.rng.next()<.45){e.parry=1;this.emit('parry',{i,target:1-i});}return;}
+  event.zone=zone;e.zones[zone]=clamp(e.zones[zone]+event.damage/e.maxHp*7,0,3);if(zone==='head'&&e.stunResist===0&&this.rng.next()<.22*(e.profile.helmet?.5:1)){e.stun=.65;e.stunResist=4;this.emit('injury',{i:1-i,zone,label:'ОГЛУШЕНИЕ'});}if(zone==='body')e.stamina=clamp(e.stamina-event.damage*.8,0,100);if(f.config.blood)f.blood=clamp(f.blood+event.damage*.65,0,100);this.emit('zone',{i:1-i,zone,level:e.zones[zone]});
+ }
+ snapshot(){return {...super.snapshot(),folmer:structuredClone(this.folmer)};}
+ static restore(data){const old=LegacyDuel.restore(data),d=new Duel(data.seed,data.profiles);Object.assign(d,old);d.folmer={version:1,target:'body',style:'balance',pace:'normal',...(data.folmer||{})};if(!TARGETS[d.folmer.target]||!STYLES[d.folmer.style]||!PACES[d.folmer.pace])throw Error('Повреждены боевые настройки');d.fighters=d.fighters.map((f,i)=>({...new Duel(data.seed,data.profiles).fighters[i],...f,config:config(f.config||f.profile.folmer)}));for(const f of d.fighters){if(!Object.values(f.zones).every(n=>Number.isFinite(n)&&n>=0&&n<=3)||!['blood','mana','ward','stun','stunResist','parry','dodge','skillClock'].every(k=>Number.isFinite(f[k])&&f[k]>=0)||!Object.values(f.skillCooldown).every(n=>Number.isFinite(n)&&n>=0))throw Error('Повреждено состояние способностей');}return d;}
+}

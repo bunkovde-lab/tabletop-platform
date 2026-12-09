@@ -1,0 +1,672 @@
+{
+  "version": 6,
+  "day": 2,
+  "gold": 1001,
+  "fame": 50,
+  "wins": 0,
+  "losses": 0,
+  "sequence": 12,
+  "roster": [
+    {
+      "id": "g1",
+      "name": "Кассий",
+      "role": "murmillo",
+      "head": "cassius",
+      "trait": "quick",
+      "talents": [
+        "power"
+      ],
+      "stats": {
+        "strength": 9,
+        "technique": 6,
+        "endurance": 9,
+        "agility": 4
+      },
+      "level": 3,
+      "xp": 0,
+      "hp": 120,
+      "fatigue": 0,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 0,
+      "equipment": {
+        "weapon": "item11",
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "id": "g2",
+      "name": "Луций",
+      "role": "retiarius",
+      "head": "head0",
+      "trait": "careful",
+      "talents": [],
+      "stats": {
+        "strength": 5,
+        "technique": 7,
+        "endurance": 5,
+        "agility": 7
+      },
+      "level": 1,
+      "xp": 0,
+      "hp": 100,
+      "fatigue": 0,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 2,
+      "equipment": {
+        "weapon": null,
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    }
+  ],
+  "inventory": [
+    {
+      "id": "item11",
+      "catalogId": "sword-1",
+      "condition": 100
+    }
+  ],
+  "buildings": {
+    "yard": 1,
+    "clinic": 1,
+    "workshop": 1
+  },
+  "market": {
+    "epoch": 0,
+    "candidates": [
+      {
+        "id": "market-0-0",
+        "name": "Тит",
+        "role": "murmillo",
+        "head": "head0",
+        "trait": "quick",
+        "talents": [],
+        "stats": {
+          "strength": 8,
+          "technique": 5,
+          "endurance": 4,
+          "agility": 5
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 97,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 290
+      },
+      {
+        "id": "market-0-1",
+        "name": "Марцелл",
+        "role": "retiarius",
+        "head": "head1",
+        "trait": "careful",
+        "talents": [],
+        "stats": {
+          "strength": 7,
+          "technique": 6,
+          "endurance": 4,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 97,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 300
+      },
+      {
+        "id": "market-0-2",
+        "name": "Бренн",
+        "role": "murmillo",
+        "head": "head2",
+        "trait": "beloved",
+        "talents": [],
+        "stats": {
+          "strength": 8,
+          "technique": 5,
+          "endurance": 5,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 100,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 305
+      },
+      {
+        "id": "market-0-3",
+        "name": "Север",
+        "role": "retiarius",
+        "head": "head3",
+        "trait": "tireless",
+        "talents": [],
+        "stats": {
+          "strength": 4,
+          "technique": 5,
+          "endurance": 5,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 100,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 285
+      },
+      {
+        "id": "market-0-4",
+        "name": "Феликс",
+        "role": "murmillo",
+        "head": "head0",
+        "trait": "sturdy",
+        "talents": [],
+        "stats": {
+          "strength": 6,
+          "technique": 4,
+          "endurance": 5,
+          "agility": 6
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 108,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 285
+      },
+      {
+        "id": "market-0-5",
+        "name": "Дарион",
+        "role": "retiarius",
+        "head": "head1",
+        "trait": "fierce",
+        "talents": [],
+        "stats": {
+          "strength": 7,
+          "technique": 7,
+          "endurance": 5,
+          "agility": 8
+        },
+        "level": 2,
+        "xp": 0,
+        "hp": 104,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 425
+      }
+    ],
+    "bought": [
+      "sword-1"
+    ]
+  },
+  "usedContracts": [
+    "duel"
+  ],
+  "pendingBattle": {
+    "id": "battle-2-12",
+    "fighterId": "g2",
+    "contractId": "duel",
+    "profiles": [
+      {
+        "id": "g2",
+        "name": "Луций",
+        "role": "retiarius",
+        "head": "head0",
+        "heavy": false,
+        "maxHp": 100,
+        "hp": 100,
+        "stamina": 100,
+        "favorBonus": 0,
+        "regenBonus": 0,
+        "trait": "careful",
+        "talents": [],
+        "damageScale": 1.06,
+        "tempo": 0.95,
+        "blockBonus": 0.09,
+        "netBonus": 0.8,
+        "armor": false,
+        "weaponTier": 0,
+        "offhandTier": 0,
+        "arenaId": "lyssa"
+      },
+      {
+        "id": "opponent",
+        "name": "Максим",
+        "role": "retiarius",
+        "head": "head3",
+        "heavy": false,
+        "maxHp": 108,
+        "hp": 108,
+        "stamina": 100,
+        "favorBonus": 0,
+        "regenBonus": 1,
+        "trait": "tireless",
+        "talents": [],
+        "damageScale": 1.1340000000000001,
+        "tempo": 0.975,
+        "blockBonus": 0,
+        "netBonus": 0.8,
+        "armor": false,
+        "weaponTier": 0,
+        "offhandTier": 0,
+        "schoolName": "Дом Валерия",
+        "arenaId": "lyssa"
+      }
+    ],
+    "terms": {
+      "id": "duel",
+      "name": "Провинциальная дуэль",
+      "tag": "РЕЙТИНГОВЫЙ БОЙ",
+      "description": "Полноценный поединок местных школ. Хороший баланс награды, опыта и риска.",
+      "fee": 0,
+      "appearance": 72,
+      "prize": 156,
+      "fame": 11,
+      "xp": 30,
+      "danger": 1,
+      "scale": 1,
+      "requiredFame": 0,
+      "rivalId": "valerius",
+      "rivalSchool": "Дом Валерия",
+      "opponent": {
+        "id": "opponent",
+        "name": "Максим",
+        "role": "retiarius",
+        "head": "head3",
+        "trait": "tireless",
+        "talents": [],
+        "stats": {
+          "strength": 6,
+          "technique": 6,
+          "endurance": 6,
+          "agility": 6
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 103,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0
+      },
+      "profile": {
+        "id": "opponent",
+        "name": "Максим",
+        "role": "retiarius",
+        "head": "head3",
+        "heavy": false,
+        "maxHp": 108,
+        "hp": 108,
+        "stamina": 100,
+        "favorBonus": 0,
+        "regenBonus": 1,
+        "trait": "tireless",
+        "talents": [],
+        "damageScale": 1.1340000000000001,
+        "tempo": 0.975,
+        "blockBonus": 0,
+        "netBonus": 0,
+        "armor": false,
+        "weaponTier": 0,
+        "offhandTier": 0,
+        "schoolName": "Дом Валерия"
+      },
+      "used": false,
+      "locked": false,
+      "arenaId": "lyssa",
+      "arenaName": "Порт Лисса",
+      "arenaCondition": "Вязкий прибрежный песок"
+    },
+    "arenaId": "lyssa",
+    "schoolPolicy": {
+      "id": "iron",
+      "rank": 1,
+      "changedDay": 1
+    },
+    "leagueSeason": 1,
+    "cupRound": null,
+    "seed": 31544,
+    "checkpoint": {
+      "seed": 31544,
+      "profiles": [
+        {
+          "id": "g2",
+          "name": "Луций",
+          "role": "retiarius",
+          "head": "head0",
+          "heavy": false,
+          "maxHp": 100,
+          "hp": 100,
+          "stamina": 100,
+          "favorBonus": 0,
+          "regenBonus": 0,
+          "trait": "careful",
+          "talents": [],
+          "damageScale": 1.06,
+          "tempo": 0.95,
+          "blockBonus": 0.09,
+          "netBonus": 0.8,
+          "armor": false,
+          "weaponTier": 0,
+          "offhandTier": 0,
+          "arenaId": "lyssa"
+        },
+        {
+          "id": "opponent",
+          "name": "Максим",
+          "role": "retiarius",
+          "head": "head3",
+          "heavy": false,
+          "maxHp": 108,
+          "hp": 108,
+          "stamina": 100,
+          "favorBonus": 0,
+          "regenBonus": 1,
+          "trait": "tireless",
+          "talents": [],
+          "damageScale": 1.1340000000000001,
+          "tempo": 0.975,
+          "blockBonus": 0,
+          "netBonus": 0.8,
+          "armor": false,
+          "weaponTier": 0,
+          "offhandTier": 0,
+          "schoolName": "Дом Валерия",
+          "arenaId": "lyssa"
+        }
+      ],
+      "rng": 2179445422,
+      "phase": "fighting",
+      "paused": false,
+      "speed": 1,
+      "time": 10.000000000000076,
+      "orders": 2,
+      "favor": 43,
+      "mode": "",
+      "modeLeft": 0,
+      "winner": null,
+      "fighters": [
+        {
+          "id": "g2",
+          "name": "Луций",
+          "x": 659.1228070175443,
+          "maxHp": 100,
+          "hp": 66.4073265708639,
+          "stamina": 67.16666666666438,
+          "heavy": false,
+          "profile": {
+            "id": "g2",
+            "name": "Луций",
+            "role": "retiarius",
+            "head": "head0",
+            "heavy": false,
+            "maxHp": 100,
+            "hp": 100,
+            "stamina": 100,
+            "favorBonus": 0,
+            "regenBonus": 0,
+            "trait": "careful",
+            "talents": [],
+            "damageScale": 1.06,
+            "tempo": 0.95,
+            "blockBonus": 0.09,
+            "netBonus": 0.8,
+            "armor": false,
+            "weaponTier": 0,
+            "offhandTier": 0,
+            "arenaId": "lyssa"
+          },
+          "damageScale": 1.06,
+          "tempo": 0.95,
+          "blockBonus": 0.09,
+          "netBonus": 0.8,
+          "favorBonus": 0,
+          "regenBonus": 0,
+          "boss": null,
+          "enraged": false,
+          "attack": 0,
+          "duration": 1.08,
+          "attackIndex": 4,
+          "hit": true,
+          "cooldown": 1.180884777915979,
+          "hurt": 0,
+          "block": 0,
+          "net": 1.4500000000000042,
+          "moving": 0,
+          "hits": 4,
+          "blocks": 1,
+          "damage": 31.42566189257428,
+          "down": false,
+          "victory": false,
+          "action": "idle"
+        },
+        {
+          "id": "opponent",
+          "name": "Максим",
+          "x": 943.3333333333364,
+          "maxHp": 108,
+          "hp": 76.57433810742573,
+          "stamina": 80.29999999999725,
+          "heavy": false,
+          "profile": {
+            "id": "opponent",
+            "name": "Максим",
+            "role": "retiarius",
+            "head": "head3",
+            "heavy": false,
+            "maxHp": 108,
+            "hp": 108,
+            "stamina": 100,
+            "favorBonus": 0,
+            "regenBonus": 1,
+            "trait": "tireless",
+            "talents": [],
+            "damageScale": 1.1340000000000001,
+            "tempo": 0.975,
+            "blockBonus": 0,
+            "netBonus": 0.8,
+            "armor": false,
+            "weaponTier": 0,
+            "offhandTier": 0,
+            "schoolName": "Дом Валерия",
+            "arenaId": "lyssa"
+          },
+          "damageScale": 1.1340000000000001,
+          "tempo": 0.975,
+          "blockBonus": 0,
+          "netBonus": 0.8,
+          "favorBonus": 0,
+          "regenBonus": 1,
+          "boss": null,
+          "enraged": false,
+          "attack": 0,
+          "duration": 1.08,
+          "attackIndex": 4,
+          "hit": true,
+          "cooldown": 1.0483791962234967,
+          "hurt": 0,
+          "block": 0,
+          "net": 1.1833333333333385,
+          "moving": 0,
+          "hits": 3,
+          "blocks": 0,
+          "damage": 33.5926734291361,
+          "down": false,
+          "victory": false,
+          "action": "idle"
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "day": 2,
+      "text": "Луций выходит на «Провинциальная дуэль». Взнос 0 ден."
+    },
+    {
+      "day": 2,
+      "text": "Гастроли: Порт Лисса. Дорога −40 ден., прошёл один день."
+    },
+    {
+      "day": 2,
+      "text": "Содержание школы: −19 ден."
+    },
+    {
+      "day": 1,
+      "text": "Кассий: изучен талант «Сильная рука»."
+    },
+    {
+      "day": 1,
+      "text": "Кассий: снаряжение обновлено."
+    },
+    {
+      "day": 1,
+      "text": "Закалённый гладиус куплен за 140 ден."
+    },
+    {
+      "day": 1,
+      "text": "Выбран путь школы: Железная дисциплина."
+    },
+    {
+      "day": 1,
+      "text": "Школа открыта. Два бойца и 1 200 денариев в казне."
+    }
+  ],
+  "lastResult": null,
+  "cup": null,
+  "cupsWon": 0,
+  "event": {
+    "id": "event-0-1",
+    "type": "patron",
+    "day": 1
+  },
+  "eventCount": 0,
+  "nextEventDay": 1,
+  "legacy": {
+    "doctrine": {
+      "id": "iron",
+      "rank": 1,
+      "changedDay": 1
+    },
+    "patronage": {
+      "active": null,
+      "history": [],
+      "taken": {},
+      "completed": 0
+    },
+    "claimed": [],
+    "metrics": {
+      "training": 0,
+      "recovery": 0
+    }
+  },
+  "circuit": {
+    "location": "lyssa",
+    "visited": [
+      "aurelia",
+      "lyssa"
+    ],
+    "records": {
+      "aurelia": {
+        "wins": 0,
+        "bouts": 0,
+        "medal": false
+      },
+      "lyssa": {
+        "wins": 0,
+        "bouts": 0,
+        "medal": false
+      },
+      "vesper": {
+        "wins": 0,
+        "bouts": 0,
+        "medal": false
+      }
+    }
+  },
+  "league": {
+    "season": 1,
+    "startDay": 1,
+    "points": 0,
+    "bouts": 0,
+    "wins": 0,
+    "scoredDay": 2,
+    "dailyBouts": 0,
+    "rivals": {
+      "eagle": 4,
+      "valerius": 5,
+      "tide": 2,
+      "north": 1
+    },
+    "history": [],
+    "titles": 0
+  }
+}

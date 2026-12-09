@@ -1,0 +1,879 @@
+{
+  "matrix": [
+    {
+      "view": "battle",
+      "size": "1024x768",
+      "scale": "100",
+      "buttons": [
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 243.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 243.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 243.59375
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "▶",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "×1",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 99.21875
+        }
+      ],
+      "height": 768,
+      "overflow": false,
+      "panelHeight": 116,
+      "panelTop": 644,
+      "timer": "00:04",
+      "width": 1024
+    },
+    {
+      "view": "battle",
+      "size": "1024x768",
+      "scale": "130",
+      "buttons": [
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 227.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 227.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 227.078125
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "▶",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "×1",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 119.96875
+        }
+      ],
+      "height": 768,
+      "overflow": false,
+      "panelHeight": 141.796875,
+      "panelTop": 618.203125,
+      "timer": "00:04",
+      "width": 1024
+    },
+    {
+      "view": "battle",
+      "size": "1280x800",
+      "scale": "100",
+      "buttons": [
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 325.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 325.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 325.59375
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "▶",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "×1",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 99.21875
+        }
+      ],
+      "height": 800,
+      "overflow": false,
+      "panelHeight": 116,
+      "panelTop": 676,
+      "timer": "00:04",
+      "width": 1280
+    },
+    {
+      "view": "battle",
+      "size": "1280x800",
+      "scale": "130",
+      "buttons": [
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 309.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 309.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 309.09375
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "▶",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "×1",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 119.96875
+        }
+      ],
+      "height": 800,
+      "overflow": false,
+      "panelHeight": 141.796875,
+      "panelTop": 650.203125,
+      "timer": "00:04",
+      "width": 1280
+    },
+    {
+      "view": "battle",
+      "size": "1280x720",
+      "scale": "100",
+      "buttons": [
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 325.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 325.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 325.59375
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "▶",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "×1",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 99.21875
+        }
+      ],
+      "height": 720,
+      "overflow": false,
+      "panelHeight": 116,
+      "panelTop": 596,
+      "timer": "00:04",
+      "width": 1280
+    },
+    {
+      "view": "battle",
+      "size": "1280x720",
+      "scale": "130",
+      "buttons": [
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 309.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 309.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 309.09375
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "▶",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "×1",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 119.96875
+        }
+      ],
+      "height": 720,
+      "overflow": false,
+      "panelHeight": 141.796875,
+      "panelTop": 570.203125,
+      "timer": "00:04",
+      "width": 1280
+    },
+    {
+      "view": "battle",
+      "size": "960x600",
+      "scale": "100",
+      "buttons": [
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 223.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 223.59375
+        },
+        {
+          "h": 60,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 223.59375
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "▶",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "×1",
+          "w": 48
+        },
+        {
+          "h": 48,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 99.21875
+        }
+      ],
+      "height": 600,
+      "overflow": false,
+      "panelHeight": 112,
+      "panelTop": 480,
+      "timer": "00:04",
+      "width": 960
+    },
+    {
+      "view": "battle",
+      "size": "960x600",
+      "scale": "130",
+      "buttons": [
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Дави!Жди1",
+          "w": 207.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Осторожно!Идёт2",
+          "w": 207.078125
+        },
+        {
+          "h": 78,
+          "inside": true,
+          "text": "Для публики!Жди3",
+          "w": 207.078125
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "▶",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "×1",
+          "w": 62.390625
+        },
+        {
+          "h": 62.390625,
+          "inside": true,
+          "text": "Сдаться",
+          "w": 119.96875
+        }
+      ],
+      "height": 600,
+      "overflow": false,
+      "panelHeight": 137.796875,
+      "panelTop": 454.203125,
+      "timer": "00:04",
+      "width": 960
+    },
+    {
+      "view": "school",
+      "size": "1024x768",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 768,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1024
+    },
+    {
+      "view": "school",
+      "size": "1024x768",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 768,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1024
+    },
+    {
+      "view": "school",
+      "size": "1280x800",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 800,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "school",
+      "size": "1280x800",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 800,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "school",
+      "size": "1280x720",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 720,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "school",
+      "size": "1280x720",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 720,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "school",
+      "size": "960x600",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 600,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 960
+    },
+    {
+      "view": "school",
+      "size": "960x600",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 600,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 960
+    },
+    {
+      "view": "shop",
+      "size": "1024x768",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 768,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1024
+    },
+    {
+      "view": "shop",
+      "size": "1024x768",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 768,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1024
+    },
+    {
+      "view": "shop",
+      "size": "1280x800",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 800,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "shop",
+      "size": "1280x800",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 800,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "shop",
+      "size": "1280x720",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 720,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "shop",
+      "size": "1280x720",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 720,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "shop",
+      "size": "960x600",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 600,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 960
+    },
+    {
+      "view": "shop",
+      "size": "960x600",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 600,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 960
+    },
+    {
+      "view": "perks",
+      "size": "1024x768",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 768,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1024
+    },
+    {
+      "view": "perks",
+      "size": "1024x768",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 768,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1024
+    },
+    {
+      "view": "perks",
+      "size": "1280x800",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 800,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "perks",
+      "size": "1280x800",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 800,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "perks",
+      "size": "1280x720",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 720,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "perks",
+      "size": "1280x720",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 720,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 1280
+    },
+    {
+      "view": "perks",
+      "size": "960x600",
+      "scale": "100",
+      "contentOverflow": false,
+      "height": 600,
+      "minTarget": 48,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 960
+    },
+    {
+      "view": "perks",
+      "size": "960x600",
+      "scale": "130",
+      "contentOverflow": false,
+      "height": 600,
+      "minTarget": 62.390625,
+      "navigationInside": true,
+      "pageOverflow": false,
+      "width": 960
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "Приказ окончен: панель",
+      "height": 137.796875
+    },
+    {
+      "scenario": "Последний заряд активен: панель",
+      "height": 137.796875
+    },
+    {
+      "scenario": "Карточка на паузе",
+      "phase": "ПАУЗА"
+    },
+    {
+      "scenario": "Карточка из идущего боя",
+      "phase": "ДУЭЛЬ НАЧАЛАСЬ"
+    },
+    {
+      "scenario": "Фактический blur",
+      "event": "Событие blur: игра потеряла фокус"
+    },
+    {
+      "scenario": "Закрытие после blur",
+      "phase": "ПАУЗА"
+    },
+    {
+      "scenario": "Resize без потери состояния",
+      "before": {
+        "active": "Натиск · 8 сек.",
+        "clock": "00:08",
+        "health": [
+          "103 / 106",
+          "91 / 99"
+        ],
+        "phase": "ПАУЗА",
+        "resultTitle": "Слава победителю",
+        "used": 2
+      },
+      "after": {
+        "active": "Натиск · 8 сек.",
+        "clock": "00:08",
+        "health": [
+          "103 / 106",
+          "91 / 99"
+        ],
+        "phase": "ПАУЗА",
+        "resultTitle": "Слава победителю",
+        "used": 2
+      }
+    },
+    {
+      "scenario": "Заряды исчерпаны: панель",
+      "height": 137.796875
+    },
+    {
+      "scenario": "Итог после resize",
+      "before": "+0 ден.\n+0 славы\n+0 опыта\n\nПри добровольной сдаче награда, опыт и слава не начисляются. Уплаченный взнос не возвращается. Повреждения и ограничения дня сохранены.\n\nГонорар 0 · премия 0 · публика 0\n\nКассий: 4 попаданий · 3 блоков. Нерей: 4 попаданий · 5 блоков.",
+      "after": "+0 ден.\n+0 славы\n+0 опыта\n\nПри добровольной сдаче награда, опыт и слава не начисляются. Уплаченный взнос не возвращается. Повреждения и ограничения дня сохранены.\n\nГонорар 0 · премия 0 · публика 0\n\nКассий: 4 попаданий · 3 блоков. Нерей: 4 попаданий · 5 блоков."
+    },
+    {
+      "scenario": "Обучение: занят",
+      "reason": "Боец занят. Обучение доступно после завершения задания",
+      "enabled": false
+    },
+    {
+      "scenario": "Задание закончено: обучение",
+      "reason": "Обучение доступно. Завершится завтра.",
+      "enabled": true
+    },
+    {
+      "scenario": "Обучение: Травма",
+      "reason": "Сначала вылечите травму",
+      "enabled": false
+    },
+    {
+      "scenario": "Отдых: Травма",
+      "reason": "Обучение доступно. Завершится завтра.",
+      "enabled": true
+    },
+    {
+      "scenario": "Обучение: усталость 80%",
+      "reason": "Для обучения усталость должна быть ниже 80%",
+      "enabled": false
+    },
+    {
+      "scenario": "Отдых: усталость",
+      "reason": "Обучение доступно. Завершится завтра.",
+      "enabled": true
+    },
+    {
+      "scenario": "Обучение: деньги",
+      "reason": "Не хватает 30 ден.",
+      "enabled": false
+    },
+    {
+      "scenario": "Обучение: максимум",
+      "reason": "Достигнут максимум: 30",
+      "enabled": false
+    },
+    {
+      "scenario": "Смена достигшей предела характеристики",
+      "reason": "Обучение доступно. Завершится завтра.",
+      "enabled": true
+    },
+    {
+      "scenario": "Снятие: weapon",
+      "label": "Базовый гладий"
+    },
+    {
+      "scenario": "Снятие: offhand",
+      "label": "Базовый щит"
+    },
+    {
+      "scenario": "Снятие: armor",
+      "label": "Не надето"
+    },
+    {
+      "scenario": "Снятие: helmet",
+      "label": "Не надето"
+    },
+    {
+      "scenario": "Снятие: legs",
+      "label": "Не надето"
+    },
+    {
+      "scenario": "Пустой слот: окно",
+      "text": "Не надето: предмета из кладовой нет. Пустой слот не даёт бонусов предмета."
+    },
+    {
+      "scenario": "Покупка: контекст",
+      "before": {
+        "category": "Оружие",
+        "quality": "Грубое",
+        "scroll": 922,
+        "selected": "g2"
+      },
+      "after": {
+        "category": "Оружие",
+        "quality": "Грубое",
+        "scroll": 922,
+        "selected": "g2"
+      }
+    },
+    {
+      "scenario": "Возврат после экипировки",
+      "before": {
+        "category": "Оружие",
+        "quality": "Грубое",
+        "scroll": 922,
+        "selected": "g2"
+      },
+      "after": {
+        "category": "Оружие",
+        "quality": "Грубое",
+        "scroll": 922,
+        "selected": "g2"
+      }
+    },
+    {
+      "scenario": "Окно: фокус не уходит на фон",
+      "focus": "ПОНЯТНО"
+    },
+    {
+      "scenario": "Деньги получены: обучение снова доступно",
+      "reason": "Обучение доступно. Завершится завтра.",
+      "enabled": true
+    },
+    {
+      "scenario": "Фон не принимает нажатие следующего дня",
+      "dayBefore": "1",
+      "dayAfter": "1",
+      "modalVisible": true,
+      "unchanged": true
+    },
+    {
+      "scenario": "Длинное окно: реальная прокрутка",
+      "scroll": 1290,
+      "backgroundScroll": 466,
+      "inert": ""
+    },
+    {
+      "scenario": "Старый начатый бой v2 восстановлен",
+      "state": {
+        "active": "Нет активного приказа",
+        "clock": "00:08",
+        "health": [
+          "89 / 106",
+          "84 / 102"
+        ],
+        "phase": "ПАУЗА",
+        "resultTitle": "Слава победителю",
+        "used": 1
+      }
+    },
+    {
+      "scenario": "Старое сохранение: школа после старого боя",
+      "day": "2",
+      "gold": "789",
+      "fighters": [
+        "Кассий",
+        "Луций",
+        "Тит"
+      ]
+    },
+    {
+      "scenario": "Старое сохранение: магазин доступен",
+      "visible": true
+    },
+    {
+      "scenario": "Старое сохранение: развитие доступно",
+      "visible": true
+    },
+    {
+      "scenario": "Прокрутка окна не двигает фон",
+      "backgroundBefore": 0,
+      "backgroundAfter": 0,
+      "contentScroll": 283
+    }
+  ]
+}

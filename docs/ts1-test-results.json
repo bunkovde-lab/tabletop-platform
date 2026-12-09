@@ -1,0 +1,57 @@
+{
+  "suite": "TZ #1",
+  "checks": [
+    {
+      "scenario": "Immediate surrender: zero rewards, paid fee retained, no extra fine, day limits retained",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Surrender after 3–4 seconds with zero own hits: zero rewards",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Surrender after own hits: zero rewards, damage and equipment wear retained",
+      "result": "PASS"
+    },
+    {
+      "scenario": "High audience surrender: no audience premium, fame, sponsor, arena or victory progress",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Ordinary defeat: previous payments and XP preserved",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Fast legal victory below 3 seconds: full contract payments and XP",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Double order and alternate order while active: only one charge, no timer extension",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Order on pause: timer waits for resume, duplicates rejected",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Checkpoint during active order: charges, mode, exact remainder and deterministic continuation",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Cancel surrender: running resumes, paused remains paused; confirmation works only once",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Destitute school: all injured, exhausted, low HP, no money — rest then free practice restores income",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Existing 0.8.0 pending fight: frozen legacy surrender rules, no double payout after loading",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Cup surrender: used round, loss, no cup completion or positive rewards",
+      "result": "PASS"
+    }
+  ]
+}

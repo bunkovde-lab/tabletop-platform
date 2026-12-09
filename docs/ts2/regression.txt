@@ -1,0 +1,71 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> lanista-painted-arena@0.9.0 test
+> node tests/combat.test.mjs && node tests/school.test.mjs && node tests/progression.test.mjs && node tests/legacy.test.mjs && node tests/journey.test.mjs && node tests/league.test.mjs && node tests/craft.test.mjs && node tests/ts1.test.mjs && node tests/tablet.test.mjs
+
+{"passed":true,"duels":60,"wins":[49,11],"maxDuration":57.49999999999802,"checks":["finish","orders","pause","speed","surrender","bounds","seed replay"]}
+30-day campaign: 32 bouts, 5 wins, 3267 denarii, 45 fame.
+School: recruitment, equipment, calendar, recovery, economy, persistence and resume passed.
+Progression: old saves, talents, persistent choices, tournament win/loss, daily locks, single payouts, boss phase and resume passed.
+Legacy: doctrine isolation and bonuses, costs/cooldowns, milestone claims, sponsor deadlines, exclusions, single rewards, tournament integration, restore and v3 migration passed.
+Journey: travel, calendar, expiry, venue rules, home-only practice/cup, restore, medal uniqueness, surrender exclusions and old saves passed.
+League: season boundaries, deterministic rivals, daily quota, scoring, exclusions, frozen checkpoint, regional parity, unique prizes, migration and validation passed.
+Craft: backgrounds, stars, manual growth, saved rolls, veterans, 18 perks, tier/role/exclusive gates, 120 shop variants, stock, comparisons, weight, new slots, unique sales, second-wind replay, damage reduction and v6 migration passed.
+{
+  "suite": "TZ #1",
+  "checks": [
+    {
+      "scenario": "Immediate surrender: zero rewards, paid fee retained, no extra fine, day limits retained",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Surrender after 3–4 seconds with zero own hits: zero rewards",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Surrender after own hits: zero rewards, damage and equipment wear retained",
+      "result": "PASS"
+    },
+    {
+      "scenario": "High audience surrender: no audience premium, fame, sponsor, arena or victory progress",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Ordinary defeat: previous payments and XP preserved",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Fast legal victory below 3 seconds: full contract payments and XP",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Double order and alternate order while active: only one charge, no timer extension",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Order on pause: timer waits for resume, duplicates rejected",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Checkpoint during active order: charges, mode, exact remainder and deterministic continuation",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Cancel surrender: running resumes, paused remains paused; confirmation works only once",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Destitute school: all injured, exhausted, low HP, no money — rest then free practice restores income",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Existing 0.8.0 pending fight: frozen legacy surrender rules, no double payout after loading",
+      "result": "PASS"
+    },
+    {
+      "scenario": "Cup surrender: used round, loss, no cup completion or positive rewards",
+      "result": "PASS"
+    }
+  ]
+}
+Tablet: preferences, proportional cover (10 combinations), pause/focus policy, statuses, 6 contrast pairs PASS

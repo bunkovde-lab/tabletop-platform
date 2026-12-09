@@ -1,3 +1,6 @@
-.godot/
+
 build/
-*.apk
+__pycache__/
+*.pyc
+
+/dist/folmer-design-kit.zip

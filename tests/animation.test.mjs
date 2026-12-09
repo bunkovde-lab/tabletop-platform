@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {solveTwoBone,softReach} from '../dist/animation/math.js';
+import {AnimationController,profilePhase,sampleMotion} from '../dist/animation/controller.js';
+import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=1.1.1-r2';
+import {PaintedFighter} from '../dist/folmer-rig.js';
+const json=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
+const rig=json('assets/rigs/humanoid_v1.json'),motions=json('assets/animations/humanoid_motions_v1.json').motions,profiles=json('assets/animations/weapon_profiles_v1.json').profiles,manifest=json('assets/packs/reference/manifest.runtime.json');
+assert.equal(rig.bones.filter(b=>b.anatomy).length,15);assert.equal(manifest.parts.length,9);assert.equal(Object.keys(motions).length,16);assert.equal(Object.keys(profiles).length,8);
+for(let i=0;i<360;i+=3)for(const bend of [-1,1]){const a=i*Math.PI/180,x=Math.cos(a)*150,y=Math.sin(a)*150,r=solveTwoBone(x,y,100,80,bend);assert(r.error<.00001);assert.equal(Math.sign(r.lower),bend);}
+for(const target of [[0,0],[10000,5000],[-10000,-9000]]){const r=solveTwoBone(...target,100,80,1,{upper:[-1,1],lower:[.02,2.4]});assert(Number.isFinite(r.upper));assert(r.upper>=-1&&r.upper<=1);assert(r.lower>=.02&&r.lower<=2.4);assert(Math.hypot(r.x,r.y)<=180.00001);}
+assert.throws(()=>solveTwoBone(0,0,0,12));
+let samples=0,maxGrip=0;
+for(const profile of Object.keys(profiles))for(const id of Object.keys(motions)){
+ const c=new AnimationController(rig,motions,profiles,profile);
+ for(let frame=0;frame<100;frame++){
+  c.update({animOverride:id,animPhase:frame/99,moving:id.startsWith('walk')?1:0},1/60,0,1);
+  for(const side of ['r','l'])assert(Math.abs(c.local['hand_'+side].angle)<=.28,'wrist stays anatomical');
+  for(const b of rig.bones){const w=c.world[b.id];assert([w.x,w.y,w.angle].every(Number.isFinite));if(b.parent&&c.lengths[b.parent]){const p=c.world[b.parent];assert(Math.abs(Math.hypot(w.x-p.x,w.y-p.y)-c.lengths[b.parent])<1e-6,'constant bone length');}}
+  for(const [bone,result] of Object.entries(c.ik)){const child=rig.bones.find(b=>b.parent===bone);assert(result.lower>=child.limits[0]-1e-8&&result.lower<=child.limits[1]+1e-8);}
+  if(profiles[profile].twoHanded&&profiles[profile].motions.includes(id))maxGrip=Math.max(maxGrip,c.gripError);samples++;
+ }
+ assert.equal(profilePhase(.48,profiles[profile]),.48,'combat contact phase remains .48');
+}
+assert(maxGrip<1,'two handed grip attack residual '+maxGrip);
+const c=new AnimationController(rig,motions,profiles);for(let n=0;n<100;n++){c.update({},1/60,0,1);assert(Math.abs(c.world.foot_r.x-62)<.01,'idle foot fixed');assert(Math.abs(c.world.foot_r.y-rig.ankleY)<.01);}
+c.setGeometry({arm_r_lower:{length:146}});assert.equal(c.local.hand_r.y,146);c.setGeometry({});assert.equal(c.local.hand_r.y,126);assert.throws(()=>c.setGeometry({arm_r_lower:{length:NaN}}));c.setGeometry({});
+c.update({animOverride:'heavy',animPhase:.3},1/60);const before={...c.current};c.eventSignal('hit');c.update({},0);assert.deepEqual(c.current,before,'interrupt at zero delta preserves pose');
+const frozen=JSON.stringify(c.world);for(let i=0;i<10;i++)c.update({},0);assert.equal(JSON.stringify(c.world),frozen,'pause freezes rig');
+const bad=structuredClone(manifest);bad.parts[0].pivot=[NaN,0];assert.throws(()=>validateManifest(bad));
+// Renderer contract: persistent hierarchy, no graphical allocations during frames or equip swaps.
+globalThis.location={href:'https://example.test/'};Object.assign(library,{ready:true,rig,motions,profiles,defaultPack:manifest.id});registerPack(manifest,'https://example.test/manifest.json');let allocations=0;
+class Obj{constructor(){allocations++;this.list=[];this.visible=true}add(o){this.list.push(o);o.parentContainer=this;return this}sort(){return this}setDepth(){return this}setOrigin(){return this}setTexture(){return this}setPosition(x,y){this.x=x;this.y=y;return this}setRotation(a){this.rotation=a;return this}setScale(){return this}setVisible(v){this.visible=v;return this}setAlpha(){return this}setTint(){return this}clearTint(){return this}destroy(){this.destroyed=true}}
+const scene={add:{container:()=>new Obj(),image:()=>new Obj(),ellipse:()=>new Obj()}};const f=new PaintedFighter(scene,'test',true);f.pose({x:530,moving:0,attack:0,duration:1},0);assert(Math.abs(f.controller.world.foot_r.x-62)<.01,'initial arena placement does not drag planted feet');assert(Math.abs(f.controller.world.foot_r.y-rig.ankleY)<.01);f.equip('helmet','helmet');const root=f.root,nodes={...f.nodes},count=allocations;for(let i=0;i<300;i++){f.pose({x:800,attack:.8,duration:1},1/60);f.equip('helmet',i%2?'helmet':null);f.setMutation(i%2?'hand':'none');}assert.equal(allocations,count);assert.equal(f.root,root);for(const id in nodes)assert.equal(nodes[id],f.nodes[id]);assert.throws(()=>f.replacePart('head','claw_hand'));f.setMutation('forearm');assert.equal(f.controller.lengths.arm_r_lower,146);assert.equal(f.controller.lengths.arm_l_lower,126);f.setMutation('none');assert.equal(f.controller.lengths.arm_r_lower,126);f.setEquipmentState('helmet',{destroyed:true});assert.equal(f.equipment.helmet.image.visible,false);
+
+
+// Regressions for the producer's screenshot: neutral wrist, visible extension at contact,
+// and continuous velocities through an internal interpolation key.
+for(const id of ['horizontal','vertical','thrust','heavy','unarmed']){const c=new AnimationController(rig,motions,profiles,id==='unarmed'?'unarmed':'sword');for(let i=0;i<30;i++)c.update({animOverride:id,animPhase:.48},1/60);assert(Math.abs(c.local.arm_r_lower.angle)<.65,id+' must extend the elbow on contact');assert.equal(c.local.hand_r.angle,0);}
+assert(softReach(300,0,286,4).x<286);assert.equal(softReach(120,0,286,4).x,120);
+
+const eps=1e-5,key=.43,channel='rightX',clip=motions.vertical;
+const left=(sampleMotion(clip,key)[channel]-sampleMotion(clip,key-eps)[channel])/eps,right=(sampleMotion(clip,key+eps)[channel]-sampleMotion(clip,key)[channel])/eps;assert(Math.abs(left-right)<1,'velocity continuous through interpolation key');
+const walking=new AnimationController(rig,motions,profiles);let prior={};for(let n=0;n<150;n++){walking.update({moving:1},1/60,n*2,1);for(const side of ['r','l']){const foot=walking.feet[side],wx=walking.world['foot_'+side].x+walking.travel;if(prior[side]?.stance&&foot.stance)assert(Math.abs(wx-prior[side].x)<.05,'planted foot stays fixed while body moves');prior[side]={stance:foot.stance,x:wx};}}
+console.log(`ANIM-001: ${samples} poses, IK reach/limits/length, ${maxGrip.toFixed(5)} px attack grip error, foot lock, pause, transitions, asymmetric mutation, persistent renderer PASS`);
