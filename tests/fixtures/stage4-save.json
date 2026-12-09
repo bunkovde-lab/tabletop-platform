@@ -1,0 +1,621 @@
+{
+  "version": 4,
+  "day": 1,
+  "gold": 595,
+  "fame": 25,
+  "wins": 2,
+  "losses": 0,
+  "sequence": 13,
+  "roster": [
+    {
+      "id": "g1",
+      "name": "Кассий",
+      "role": "murmillo",
+      "head": "cassius",
+      "trait": "quick",
+      "talents": [],
+      "stats": {
+        "strength": 7,
+        "technique": 6,
+        "endurance": 7,
+        "agility": 4
+      },
+      "level": 1,
+      "xp": 0,
+      "hp": 106,
+      "fatigue": 0,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 1,
+      "equipment": {
+        "weapon": null,
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "id": "g2",
+      "name": "Луций",
+      "role": "retiarius",
+      "head": "head0",
+      "trait": "careful",
+      "talents": [],
+      "stats": {
+        "strength": 5,
+        "technique": 7,
+        "endurance": 5,
+        "agility": 7
+      },
+      "level": 1,
+      "xp": 0,
+      "hp": 100,
+      "fatigue": 0,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 0,
+      "equipment": {
+        "weapon": null,
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    },
+    {
+      "id": "g11",
+      "name": "Дарион",
+      "role": "retiarius",
+      "head": "head1",
+      "trait": "fierce",
+      "talents": [],
+      "stats": {
+        "strength": 7,
+        "technique": 7,
+        "endurance": 5,
+        "agility": 8
+      },
+      "level": 2,
+      "xp": 0,
+      "hp": 104,
+      "fatigue": 0,
+      "injuryDays": 0,
+      "task": null,
+      "actedDay": 0,
+      "equipment": {
+        "weapon": null,
+        "offhand": null,
+        "armor": null
+      },
+      "wins": 0,
+      "losses": 0
+    }
+  ],
+  "inventory": [],
+  "buildings": {
+    "yard": 1,
+    "clinic": 1,
+    "workshop": 1
+  },
+  "market": {
+    "epoch": 0,
+    "candidates": [
+      {
+        "id": "market-0-0",
+        "name": "Тит",
+        "role": "murmillo",
+        "head": "head0",
+        "trait": "quick",
+        "talents": [],
+        "stats": {
+          "strength": 8,
+          "technique": 5,
+          "endurance": 4,
+          "agility": 5
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 97,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 290
+      },
+      {
+        "id": "market-0-1",
+        "name": "Марцелл",
+        "role": "retiarius",
+        "head": "head1",
+        "trait": "careful",
+        "talents": [],
+        "stats": {
+          "strength": 7,
+          "technique": 6,
+          "endurance": 4,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 97,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 300
+      },
+      {
+        "id": "market-0-2",
+        "name": "Бренн",
+        "role": "murmillo",
+        "head": "head2",
+        "trait": "beloved",
+        "talents": [],
+        "stats": {
+          "strength": 8,
+          "technique": 5,
+          "endurance": 5,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 100,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 305
+      },
+      {
+        "id": "market-0-3",
+        "name": "Север",
+        "role": "retiarius",
+        "head": "head3",
+        "trait": "tireless",
+        "talents": [],
+        "stats": {
+          "strength": 4,
+          "technique": 5,
+          "endurance": 5,
+          "agility": 7
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 100,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 285
+      },
+      {
+        "id": "market-0-4",
+        "name": "Феликс",
+        "role": "murmillo",
+        "head": "head0",
+        "trait": "sturdy",
+        "talents": [],
+        "stats": {
+          "strength": 6,
+          "technique": 4,
+          "endurance": 5,
+          "agility": 6
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 108,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0,
+        "price": 285
+      }
+    ],
+    "bought": []
+  },
+  "usedContracts": [
+    "duel"
+  ],
+  "pendingBattle": {
+    "id": "battle-1-13",
+    "fighterId": "g1",
+    "contractId": "duel",
+    "profiles": [
+      {
+        "id": "g1",
+        "name": "Кассий",
+        "role": "murmillo",
+        "head": "cassius",
+        "heavy": true,
+        "maxHp": 106,
+        "hp": 106,
+        "stamina": 100,
+        "favorBonus": 0,
+        "regenBonus": 0,
+        "trait": "quick",
+        "talents": [],
+        "damageScale": 1.1150000000000002,
+        "tempo": 0.9737499999999999,
+        "blockBonus": 0,
+        "netBonus": 0,
+        "armor": false,
+        "weaponTier": 0,
+        "offhandTier": 0
+      },
+      {
+        "id": "opponent",
+        "name": "Север",
+        "role": "murmillo",
+        "head": "head1",
+        "heavy": true,
+        "maxHp": 103,
+        "hp": 103,
+        "stamina": 100,
+        "favorBonus": 0,
+        "regenBonus": 1,
+        "trait": "tireless",
+        "talents": [],
+        "damageScale": 1.08,
+        "tempo": 0.975,
+        "blockBonus": 0,
+        "netBonus": 0,
+        "armor": false,
+        "weaponTier": 0,
+        "offhandTier": 0
+      }
+    ],
+    "terms": {
+      "id": "duel",
+      "name": "Провинциальная дуэль",
+      "tag": "РЕЙТИНГОВЫЙ БОЙ",
+      "description": "Полноценный поединок местных школ. Хороший баланс награды, опыта и риска.",
+      "fee": 0,
+      "appearance": 60,
+      "prize": 130,
+      "fame": 10,
+      "xp": 30,
+      "danger": 1,
+      "scale": 1,
+      "requiredFame": 0,
+      "opponent": {
+        "id": "opponent",
+        "name": "Север",
+        "role": "murmillo",
+        "head": "head1",
+        "trait": "tireless",
+        "talents": [],
+        "stats": {
+          "strength": 6,
+          "technique": 6,
+          "endurance": 6,
+          "agility": 6
+        },
+        "level": 1,
+        "xp": 0,
+        "hp": 103,
+        "fatigue": 0,
+        "injuryDays": 0,
+        "task": null,
+        "actedDay": 0,
+        "equipment": {
+          "weapon": null,
+          "offhand": null,
+          "armor": null
+        },
+        "wins": 0,
+        "losses": 0
+      },
+      "profile": {
+        "id": "opponent",
+        "name": "Север",
+        "role": "murmillo",
+        "head": "head1",
+        "heavy": true,
+        "maxHp": 103,
+        "hp": 103,
+        "stamina": 100,
+        "favorBonus": 0,
+        "regenBonus": 1,
+        "trait": "tireless",
+        "talents": [],
+        "damageScale": 1.08,
+        "tempo": 0.975,
+        "blockBonus": 0,
+        "netBonus": 0,
+        "armor": false,
+        "weaponTier": 0,
+        "offhandTier": 0
+      },
+      "used": false,
+      "locked": false
+    },
+    "schoolPolicy": {
+      "id": "academy",
+      "rank": 2,
+      "changedDay": 1
+    },
+    "cupRound": null,
+    "seed": 21318,
+    "checkpoint": {
+      "seed": 21318,
+      "profiles": [
+        {
+          "id": "g1",
+          "name": "Кассий",
+          "role": "murmillo",
+          "head": "cassius",
+          "heavy": true,
+          "maxHp": 106,
+          "hp": 106,
+          "stamina": 100,
+          "favorBonus": 0,
+          "regenBonus": 0,
+          "trait": "quick",
+          "talents": [],
+          "damageScale": 1.1150000000000002,
+          "tempo": 0.9737499999999999,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "armor": false,
+          "weaponTier": 0,
+          "offhandTier": 0
+        },
+        {
+          "id": "opponent",
+          "name": "Север",
+          "role": "murmillo",
+          "head": "head1",
+          "heavy": true,
+          "maxHp": 103,
+          "hp": 103,
+          "stamina": 100,
+          "favorBonus": 0,
+          "regenBonus": 1,
+          "trait": "tireless",
+          "talents": [],
+          "damageScale": 1.08,
+          "tempo": 0.975,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "armor": false,
+          "weaponTier": 0,
+          "offhandTier": 0
+        }
+      ],
+      "rng": 3495918108,
+      "phase": "fighting",
+      "paused": false,
+      "speed": 1,
+      "time": 8.333333333333327,
+      "orders": 1,
+      "favor": 38.2,
+      "mode": "",
+      "modeLeft": 0,
+      "winner": null,
+      "fighters": [
+        {
+          "id": "g1",
+          "name": "Кассий",
+          "x": 699.871630295247,
+          "maxHp": 106,
+          "hp": 89.95345746906195,
+          "stamina": 76.49999999999815,
+          "heavy": true,
+          "profile": {
+            "id": "g1",
+            "name": "Кассий",
+            "role": "murmillo",
+            "head": "cassius",
+            "heavy": true,
+            "maxHp": 106,
+            "hp": 106,
+            "stamina": 100,
+            "favorBonus": 0,
+            "regenBonus": 0,
+            "trait": "quick",
+            "talents": [],
+            "damageScale": 1.1150000000000002,
+            "tempo": 0.9737499999999999,
+            "blockBonus": 0,
+            "netBonus": 0,
+            "armor": false,
+            "weaponTier": 0,
+            "offhandTier": 0
+          },
+          "damageScale": 1.1150000000000002,
+          "tempo": 0.9737499999999999,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "favorBonus": 0,
+          "regenBonus": 0,
+          "boss": null,
+          "enraged": false,
+          "attack": 0,
+          "duration": 1,
+          "attackIndex": 3,
+          "hit": true,
+          "cooldown": 1.2029991696323323,
+          "hurt": 0,
+          "block": 0,
+          "net": 0,
+          "moving": 0,
+          "hits": 1,
+          "blocks": 1,
+          "damage": 7.474648834208377,
+          "down": false,
+          "victory": false,
+          "action": "idle"
+        },
+        {
+          "id": "opponent",
+          "name": "Север",
+          "x": 898.7692307692331,
+          "maxHp": 103,
+          "hp": 95.52535116579162,
+          "stamina": 77.89999999999779,
+          "heavy": true,
+          "profile": {
+            "id": "opponent",
+            "name": "Север",
+            "role": "murmillo",
+            "head": "head1",
+            "heavy": true,
+            "maxHp": 103,
+            "hp": 103,
+            "stamina": 100,
+            "favorBonus": 0,
+            "regenBonus": 1,
+            "trait": "tireless",
+            "talents": [],
+            "damageScale": 1.08,
+            "tempo": 0.975,
+            "blockBonus": 0,
+            "netBonus": 0,
+            "armor": false,
+            "weaponTier": 0,
+            "offhandTier": 0
+          },
+          "damageScale": 1.08,
+          "tempo": 0.975,
+          "blockBonus": 0,
+          "netBonus": 0,
+          "favorBonus": 0,
+          "regenBonus": 1,
+          "boss": null,
+          "enraged": false,
+          "attack": 0,
+          "duration": 1,
+          "attackIndex": 3,
+          "hit": true,
+          "cooldown": 0.976845233719801,
+          "hurt": 0,
+          "block": 0,
+          "net": 0,
+          "moving": 0,
+          "hits": 2,
+          "blocks": 2,
+          "damage": 16.04654253093805,
+          "down": false,
+          "victory": false,
+          "action": "idle"
+        }
+      ]
+    }
+  },
+  "history": [
+    {
+      "day": 1,
+      "text": "Кассий выходит на «Провинциальная дуэль». Взнос 0 ден."
+    },
+    {
+      "day": 1,
+      "text": "Школа вступает в Кубок Аврелии. Взнос 80 ден."
+    },
+    {
+      "day": 1,
+      "text": "Кузнечная гильдия: принято задание «Испытание на песке» до дня 5 включительно."
+    },
+    {
+      "day": 1,
+      "text": "Цель «Первый венок»: получено 100 ден."
+    },
+    {
+      "day": 1,
+      "text": "Путь школы улучшен до ранга 2."
+    },
+    {
+      "day": 1,
+      "text": "Выбран путь школы: Школа мастерства."
+    },
+    {
+      "day": 1,
+      "text": "Дарион принят в школу за 425 ден."
+    },
+    {
+      "day": 1,
+      "text": "Школа открыта. Два бойца и 1 200 денариев в казне."
+    }
+  ],
+  "lastResult": null,
+  "cup": {
+    "status": "active",
+    "round": 0,
+    "attempt": 1,
+    "startedDay": 1,
+    "endedDay": null,
+    "results": []
+  },
+  "cupsWon": 0,
+  "event": {
+    "id": "event-0-1",
+    "type": "patron",
+    "day": 1
+  },
+  "eventCount": 0,
+  "nextEventDay": 1,
+  "legacy": {
+    "doctrine": {
+      "id": "academy",
+      "rank": 2,
+      "changedDay": 1
+    },
+    "patronage": {
+      "active": {
+        "id": "sponsor-12",
+        "type": "guild",
+        "status": "active",
+        "startedDay": 1,
+        "deadline": 5,
+        "progress": 0
+      },
+      "history": [],
+      "taken": {
+        "guild": 1
+      },
+      "completed": 0
+    },
+    "claimed": [
+      "first-win"
+    ],
+    "metrics": {
+      "training": 0,
+      "recovery": 0
+    }
+  }
+}

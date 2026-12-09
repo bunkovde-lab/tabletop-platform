@@ -1,0 +1,1180 @@
+{
+  "revision": 4,
+  "id": "folmer-reference-v1",
+  "version": 1,
+  "standard": "FOLMER_HUMANOID_V1",
+  "author": "Folmer project / generated reference",
+  "license": "Project-owned generated art",
+  "rig": "../../rigs/humanoid_v1.json",
+  "parts": [
+    {
+      "id": "head",
+      "anatomy": "head",
+      "image": "../../characters/bodies/reference/head.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "distal": null,
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "torso",
+      "anatomy": "torso",
+      "image": "../../characters/bodies/reference/torso.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        256,
+        380
+      ],
+      "proximal": [
+        256,
+        380
+      ],
+      "distal": null,
+      "scale": 0.64,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "pelvis",
+      "anatomy": "pelvis",
+      "image": "../../characters/bodies/reference/pelvis.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        256,
+        174
+      ],
+      "proximal": [
+        256,
+        174
+      ],
+      "distal": null,
+      "scale": 0.4,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "upper_arm",
+      "anatomy": "upper_arm",
+      "image": "../../characters/bodies/reference/upper_arm.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        256,
+        80
+      ],
+      "proximal": [
+        256,
+        80
+      ],
+      "distal": [
+        256,
+        386
+      ],
+      "scale": 0.46405228758169936,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "forearm",
+      "anatomy": "forearm",
+      "image": "../../characters/bodies/reference/forearm.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        256,
+        80
+      ],
+      "proximal": [
+        256,
+        80
+      ],
+      "distal": [
+        256,
+        386
+      ],
+      "scale": 0.4117647058823529,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "hand",
+      "anatomy": "hand",
+      "image": "../../characters/bodies/reference/hand.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        256,
+        65
+      ],
+      "proximal": [
+        256,
+        65
+      ],
+      "distal": [
+        256,
+        210
+      ],
+      "scale": 0.25,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "thigh",
+      "anatomy": "thigh",
+      "image": "../../characters/bodies/reference/thigh.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        256,
+        80
+      ],
+      "proximal": [
+        256,
+        80
+      ],
+      "distal": [
+        256,
+        386
+      ],
+      "scale": 0.6078431372549019,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "shin",
+      "anatomy": "shin",
+      "image": "../../characters/bodies/reference/shin.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        256,
+        80
+      ],
+      "proximal": [
+        256,
+        80
+      ],
+      "distal": [
+        256,
+        386
+      ],
+      "scale": 0.5947712418300654,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    },
+    {
+      "id": "foot",
+      "anatomy": "foot",
+      "image": "../../characters/bodies/reference/foot.png",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        146,
+        222
+      ],
+      "proximal": [
+        146,
+        222
+      ],
+      "distal": [
+        390,
+        315
+      ],
+      "scale": 0.27,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {},
+      "pack": "folmer-reference-v1",
+      "standard": "FOLMER_HUMANOID_V1"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "chest",
+      "image": "../../equipment/armor/reference/chest.png",
+      "slots": [
+        "chest_armor"
+      ],
+      "pivot": [
+        95,
+        275
+      ],
+      "sourceSize": [
+        203,
+        289
+      ],
+      "scale": 0.92,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 6.5,
+      "sockets": {}
+    },
+    {
+      "id": "waist",
+      "image": "../../equipment/armor/reference/waist.png",
+      "slots": [
+        "waist_armor"
+      ],
+      "pivot": [
+        101,
+        27
+      ],
+      "sourceSize": [
+        211,
+        226
+      ],
+      "scale": 0.8,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "shoulder",
+      "image": "../../equipment/armor/reference/shoulder.png",
+      "slots": [
+        "shoulder_armor_l",
+        "shoulder_armor_r"
+      ],
+      "pivot": [
+        61,
+        28
+      ],
+      "sourceSize": [
+        122,
+        285
+      ],
+      "scale": 0.62,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "bracer",
+      "image": "../../equipment/armor/reference/bracer.png",
+      "slots": [
+        "bracer_l",
+        "bracer_r"
+      ],
+      "pivot": [
+        52,
+        20
+      ],
+      "sourceSize": [
+        105,
+        254
+      ],
+      "scale": 0.53,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "glove",
+      "image": "../../equipment/armor/reference/glove.png",
+      "slots": [
+        "glove_l",
+        "glove_r"
+      ],
+      "pivot": [
+        66,
+        31
+      ],
+      "sourceSize": [
+        132,
+        206
+      ],
+      "scale": 0.4,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "thigh_guard",
+      "image": "../../equipment/armor/reference/thigh_guard.png",
+      "slots": [
+        "thigh_armor_l",
+        "thigh_armor_r"
+      ],
+      "pivot": [
+        66,
+        17
+      ],
+      "sourceSize": [
+        131,
+        281
+      ],
+      "scale": 0.6,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "greave",
+      "image": "../../equipment/armor/reference/greave.png",
+      "slots": [
+        "shin_armor_l",
+        "shin_armor_r"
+      ],
+      "pivot": [
+        58,
+        11
+      ],
+      "sourceSize": [
+        171,
+        185
+      ],
+      "scale": 0.48,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "helmet",
+      "image": "../../equipment/armor/reference/helmet.png",
+      "slots": [
+        "helmet"
+      ],
+      "pivot": [
+        139,
+        320
+      ],
+      "sourceSize": [
+        278,
+        377
+      ],
+      "scale": 0.42,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "sword",
+      "image": "../../equipment/armor/reference/sword.png",
+      "slots": [
+        "weapon_r",
+        "weapon_l"
+      ],
+      "pivot": [
+        44,
+        251
+      ],
+      "sourceSize": [
+        88,
+        303
+      ],
+      "scale": 0.95,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {
+        "grip": [
+          44,
+          251
+        ]
+      }
+    },
+    {
+      "id": "shield",
+      "image": "../../equipment/armor/reference/shield.png",
+      "slots": [
+        "shield"
+      ],
+      "pivot": [
+        96,
+        112
+      ],
+      "sourceSize": [
+        193,
+        295
+      ],
+      "scale": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "spear",
+      "image": "../../equipment/armor/reference/spear.png",
+      "slots": [
+        "weapon_r",
+        "weapon_l"
+      ],
+      "pivot": [
+        50,
+        482
+      ],
+      "sourceSize": [
+        100,
+        602
+      ],
+      "scale": 1.3,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {
+        "grip": [
+          50,
+          482
+        ]
+      }
+    },
+    {
+      "id": "buckler",
+      "image": "../../equipment/armor/reference/buckler.png",
+      "slots": [
+        "shield"
+      ],
+      "pivot": [
+        146,
+        160
+      ],
+      "sourceSize": [
+        291,
+        320
+      ],
+      "scale": 0.4,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    },
+    {
+      "id": "boot",
+      "image": "../../equipment/armor/reference/boot.png",
+      "slots": [
+        "boot_l",
+        "boot_r"
+      ],
+      "sourceSize": [
+        170,
+        119
+      ],
+      "pivot": [
+        51,
+        14
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {}
+    }
+  ],
+  "mutations": [
+    {
+      "id": "arm",
+      "name": "\u041a\u043e\u0441\u0442\u044f\u043d\u043e\u0439 \u0445\u0432\u0430\u0442",
+      "replacements": {
+        "arm_r_lower": "chitin_forearm",
+        "hand_r": "claw_hand"
+      }
+    },
+    {
+      "id": "hand",
+      "name": "\u0422\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0430\u0432\u0430\u044f \u043a\u0438\u0441\u0442\u044c",
+      "replacements": {
+        "hand_r": "claw_hand"
+      }
+    },
+    {
+      "id": "forearm",
+      "name": "\u0422\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0430\u0432\u043e\u0435 \u043f\u0440\u0435\u0434\u043f\u043b\u0435\u0447\u044c\u0435",
+      "replacements": {
+        "arm_r_lower": "chitin_forearm"
+      },
+      "boneOverrides": {
+        "arm_r_lower": {
+          "length": 146
+        }
+      }
+    },
+    {
+      "id": "legs",
+      "name": "\u0416\u0438\u043b\u044c\u043d\u044b\u0435 \u043d\u043e\u0433\u0438",
+      "replacements": {
+        "leg_l_lower": "chitin_shin",
+        "leg_r_lower": "chitin_shin"
+      }
+    },
+    {
+      "id": "head",
+      "name": "\u041a\u043e\u0441\u0442\u044f\u043d\u043e\u0439 \u0432\u0435\u043d\u0435\u0446",
+      "replacements": {
+        "head": "crown_head"
+      },
+      "hideSlots": [
+        "helmet"
+      ]
+    }
+  ],
+  "effects": [],
+  "mutationResources": [
+    {
+      "id": "chitin_forearm",
+      "image": "../../folmer/foreFront.png",
+      "anatomy": "forearm",
+      "sourceSize": [
+        162,
+        530
+      ],
+      "pivot": [
+        81.0,
+        63.599999999999994
+      ],
+      "proximal": [
+        81.0,
+        63.599999999999994
+      ],
+      "distal": [
+        81.0,
+        482.3
+      ],
+      "scale": 0.4117647058823529,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {}
+    },
+    {
+      "id": "claw_hand",
+      "image": "../../folmer/handFront.png",
+      "anatomy": "hand",
+      "sourceSize": [
+        252,
+        511
+      ],
+      "pivot": [
+        126.0,
+        102.2
+      ],
+      "proximal": [
+        126.0,
+        102.2
+      ],
+      "distal": null,
+      "scale": 0.10763209393346379,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {}
+    },
+    {
+      "id": "chitin_shin",
+      "image": "../../folmer/shinFront.png",
+      "anatomy": "shin",
+      "sourceSize": [
+        273,
+        604
+      ],
+      "pivot": [
+        136.5,
+        72.48
+      ],
+      "proximal": [
+        136.5,
+        72.48
+      ],
+      "distal": [
+        136.5,
+        549.64
+      ],
+      "scale": 0.5947712418300654,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {}
+    },
+    {
+      "id": "crown_head",
+      "image": "../../folmer/head.png",
+      "anatomy": "head",
+      "sourceSize": [
+        302,
+        419
+      ],
+      "pivot": [
+        151.0,
+        393.85999999999996
+      ],
+      "proximal": [
+        151.0,
+        393.85999999999996
+      ],
+      "distal": null,
+      "scale": 0.2863961813842482,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 0,
+      "sockets": {}
+    }
+  ],
+  "atlas": "atlas.png",
+  "frames": {
+    "chitin_shin": {
+      "rect": [
+        4,
+        4,
+        273,
+        604
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        273,
+        604
+      ]
+    },
+    "spear": {
+      "rect": [
+        285,
+        4,
+        82,
+        602
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        100,
+        602
+      ]
+    },
+    "chitin_forearm": {
+      "rect": [
+        375,
+        4,
+        162,
+        530
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        162,
+        530
+      ]
+    },
+    "claw_hand": {
+      "rect": [
+        545,
+        4,
+        252,
+        511
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        252,
+        511
+      ]
+    },
+    "torso": {
+      "rect": [
+        805,
+        4,
+        252,
+        448
+      ],
+      "trim": [
+        130,
+        34
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "crown_head": {
+      "rect": [
+        1065,
+        4,
+        302,
+        419
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        302,
+        419
+      ]
+    },
+    "upper_arm": {
+      "rect": [
+        1375,
+        4,
+        163,
+        404
+      ],
+      "trim": [
+        174,
+        24
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "forearm": {
+      "rect": [
+        1546,
+        4,
+        118,
+        404
+      ],
+      "trim": [
+        197,
+        24
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "thigh": {
+      "rect": [
+        1672,
+        4,
+        181,
+        404
+      ],
+      "trim": [
+        165,
+        24
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "shin": {
+      "rect": [
+        1861,
+        4,
+        135,
+        404
+      ],
+      "trim": [
+        188,
+        24
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "helmet": {
+      "rect": [
+        4,
+        616,
+        278,
+        377
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        278,
+        377
+      ]
+    },
+    "head": {
+      "rect": [
+        290,
+        616,
+        252,
+        340
+      ],
+      "trim": [
+        130,
+        40
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "buckler": {
+      "rect": [
+        550,
+        616,
+        291,
+        320
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        291,
+        320
+      ]
+    },
+    "sword": {
+      "rect": [
+        849,
+        616,
+        88,
+        303
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        88,
+        303
+      ]
+    },
+    "shield": {
+      "rect": [
+        945,
+        616,
+        193,
+        295
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        193,
+        295
+      ]
+    },
+    "chest": {
+      "rect": [
+        1146,
+        616,
+        203,
+        289
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        203,
+        289
+      ]
+    },
+    "shoulder": {
+      "rect": [
+        1357,
+        616,
+        122,
+        285
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        122,
+        285
+      ]
+    },
+    "thigh_guard": {
+      "rect": [
+        1487,
+        616,
+        131,
+        281
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        131,
+        281
+      ]
+    },
+    "bracer": {
+      "rect": [
+        1626,
+        616,
+        105,
+        254
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        105,
+        254
+      ]
+    },
+    "pelvis": {
+      "rect": [
+        1739,
+        616,
+        260,
+        240
+      ],
+      "trim": [
+        126,
+        140
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "waist": {
+      "rect": [
+        4,
+        1001,
+        211,
+        226
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        211,
+        226
+      ]
+    },
+    "hand": {
+      "rect": [
+        223,
+        1001,
+        148,
+        220
+      ],
+      "trim": [
+        182,
+        30
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "glove": {
+      "rect": [
+        379,
+        1001,
+        132,
+        206
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        132,
+        206
+      ]
+    },
+    "foot": {
+      "rect": [
+        519,
+        1001,
+        273,
+        190
+      ],
+      "trim": [
+        94,
+        180
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "greave": {
+      "rect": [
+        800,
+        1001,
+        171,
+        185
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        171,
+        185
+      ]
+    },
+    "boot": {
+      "rect": [
+        979,
+        1001,
+        170,
+        119
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        170,
+        119
+      ]
+    }
+  },
+  "resourceCount": 26
+}

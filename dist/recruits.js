@@ -1,0 +1,26 @@
+import {TRAITS,TALENTS,innate} from './progression.js';
+import {Random} from './combat.js';
+export const STATS={strength:'Сила',technique:'Техника',endurance:'Стойкость',agility:'Ловкость',will:'Хладнокровие',breath:'Дыхание'};
+export const STAT_CAP=30;
+export const BACKGROUNDS=[
+ {id:'farmer',name:'Земледелец',story:'Годы тяжёлой работы под солнцем дали крепкое тело и привычку терпеть усталость.',bonus:{endurance:2,breath:2,will:-1},price:-40},
+ {id:'fisher',name:'Рыбак',story:'Умеет читать движение, держать равновесие и управляться с сковываниею. Арена для него — новое море.',bonus:{technique:1,agility:2,strength:-1},price:0},
+ {id:'soldier',name:'Бывший легионер',story:'Знает строй, оружие и цену спокойствию. Привычный щит надёжнее быстрых ног.',bonus:{technique:2,will:2,agility:-1},price:80},
+ {id:'pit',name:'Подпольный боец',story:'Выжил в тесных ямах без правил. Сильный удар для него привычнее красивого жеста.',bonus:{strength:2,endurance:1,will:1},price:50},
+ {id:'runner',name:'Гонец',story:'Дороги научили его двигаться легко и не терять дыхание. Силу ещё предстоит нарастить.',bonus:{agility:3,breath:1,endurance:-1},price:20},
+ {id:'servant',name:'Домашний слуга',story:'Терпелив, наблюдателен, привык слушать приказы. Техника оружия пока оставляет желать лучшего.',bonus:{will:1,breath:1,technique:-1},price:-60}
+];
+export function hash(text){let n=2166136261;for(const c of text)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
+export function starMap(id){const rng=new Random(hash('stars:'+id)),keys=Object.keys(STATS),out=Object.fromEntries(keys.map(k=>[k,0]));for(let i=0;i<3;i++){const key=keys.splice(Math.floor(rng.next()*keys.length),1)[0],r=rng.next();out[key]=r<.6?1:r<.9?2:3;}return out;}
+export function growthRolls(f,level){const rng=new Random(hash('growth:'+f.id+':'+level));return Object.fromEntries(Object.keys(STATS).map(k=>{const stars=f.stars[k];return [k,level>11?1:stars===3?3:stars===2?2+Math.floor(rng.next()*2):stars===1?2:1+Math.floor(rng.next()*2)];}));}
+export function enrichFighter(f,legacy=false){const bg=BACKGROUNDS.find(b=>b.id===(f.id==='g1'?'soldier':f.id==='g2'?'fisher':BACKGROUNDS[hash('origin:'+f.id)%BACKGROUNDS.length].id));f.background=bg.id;f.stats={...f.stats,will:f.stats.will??5,breath:f.stats.breath??5};if(!legacy)for(const [k,v] of Object.entries(bg.bonus))f.stats[k]=Math.max(1,Math.min(STAT_CAP,f.stats[k]+v));f.stars=starMap(f.id);const extra=['sturdy','fierce','careful','beloved','tireless','brittle','rash','slow','nervous','diligent'];f.quirk=legacy?null:hash('quirk:'+f.id)%3===0?extra[hash('other:'+f.id)%extra.length]:null;if(f.quirk===f.trait||[['quick','slow'],['sturdy','brittle'],['careful','rash']].some(pair=>pair.includes(f.trait)&&pair.includes(f.quirk)))f.quirk=null;f.growth=legacy?[]:Array.from({length:Math.max(0,f.level-1)},(_,i)=>({level:i+2,rolls:growthRolls(f,i+2)}));f.equipment={...f.equipment,helmet:null,legs:null};return f;}
+const check=(ok,msg)=>{if(!ok)throw new Error(msg);};
+export function validateRecruit(f){check(BACKGROUNDS.some(b=>b.id===f.background)&&(!f.quirk||TRAITS[f.quirk])&&f.quirk!==f.trait&&f.stars&&Object.keys(STATS).every(k=>Number.isInteger(f.stars[k])&&f.stars[k]>=0&&f.stars[k]<=3)&&Object.values(f.stars).filter(x=>x>0).length===3,'Неверное происхождение или потенциал бойца.');check(Array.isArray(f.growth)&&f.growth.length<=29&&f.growth.every((g,i)=>Number.isInteger(g.level)&&g.level>=2&&g.level<=f.level&&(!i||f.growth[i-1].level<g.level)&&g.rolls&&Object.keys(STATS).every(k=>Number.isInteger(g.rolls[k])&&g.rolls[k]>=1&&g.rolls[k]<=3)),'Неверные повышения характеристик.');}
+export const RecruitMethods={
+ traitBonus(f,key){return [f.trait,f.quirk].reduce((n,id)=>n+(TRAITS[id]?.[key]||0),0);},
+ perkBonus(f,key){return TALENTS.filter(t=>f.talents.includes(t.id)&&(!t.role||t.role===f.role)).reduce((n,t)=>n+(t[key]||0),0);},
+ talentPoints(f){return Math.max(0,Math.min(10,f.level-1)-f.talents.length);},
+ learnTalent(id,talentId){this.assertIdle();const f=this.fighter(id),t=TALENTS.find(t=>t.id===talentId);check(t,'Перк не найден.');check(this.talentPoints(f)>0,'Нужно свободное очко перка.');check(!f.talents.includes(talentId),'Этот перк уже изучен.');check(!t.role||t.role===f.role,'Этот перк относится к другому классу.');check(!t.exclusive||!f.talents.includes(t.exclusive),'Этот перк несовместим с уже выбранным.');check(f.talents.length>=t.tier-1,`Сначала потрать ${t.tier-1} очк. на доступные перки.`);f.talents.push(talentId);this.log(`${f.name}: изучен перк «${t.name}».`);return f;},
+ applyGrowth(id,keys){this.assertIdle();const f=this.fighter(id),g=f.growth[0];check(g,'Нет ожидающих повышений.');const available=Object.keys(STATS).filter(k=>f.stats[k]<STAT_CAP),count=Math.min(3,available.length);check(Array.isArray(keys)&&keys.length===count&&new Set(keys).size===count&&keys.every(k=>available.includes(k)),`Нужно выбрать разных характеристик: ${count}.`);for(const k of keys)f.stats[k]=Math.min(STAT_CAP,f.stats[k]+g.rolls[k]);f.growth.shift();this.log(`${f.name}: характеристики уровня ${g.level} распределены.`);return f;},
+ addXp(f,amount){f.xp+=amount;let leveled=false;while(f.level<30&&f.xp>=this.xpGoal(f)){f.xp-=this.xpGoal(f);f.level++;f.growth.push({level:f.level,rolls:growthRolls(f,f.level)});leveled=true;}return leveled;}
+};

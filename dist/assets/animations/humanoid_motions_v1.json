@@ -1,0 +1,1464 @@
+{
+  "version": 1,
+  "standard": "FOLMER_HUMANOID_V1",
+  "motions": {
+    "idle": {
+      "id": "idle",
+      "name": "\u0421\u0442\u043e\u0439\u043a\u0430 \u0438 \u0434\u044b\u0445\u0430\u043d\u0438\u0435",
+      "duration": 3.2,
+      "loop": true,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.25,
+          "pelvisX": 0,
+          "pelvisY": -1.5,
+          "lean": -0.008,
+          "rightX": 120,
+          "rightY": -532,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.5,
+          "pelvisX": 0,
+          "pelvisY": -2.5,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -534,
+          "leftX": 84,
+          "leftY": -528,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.75,
+          "pelvisX": 0,
+          "pelvisY": -1,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "walk_forward": {
+      "id": "walk_forward",
+      "name": "\u0428\u0430\u0433 \u0432\u043f\u0435\u0440\u0451\u0434",
+      "duration": 0.88,
+      "loop": true,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.18,
+          "pelvisX": 0,
+          "pelvisY": 3,
+          "lean": 0.025,
+          "rightX": 111,
+          "rightY": -526,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.5,
+          "pelvisX": 0,
+          "pelvisY": -2,
+          "lean": 0.02,
+          "rightX": 126,
+          "rightY": -535,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.68,
+          "pelvisX": 0,
+          "pelvisY": 3,
+          "lean": 0.025,
+          "rightX": 123,
+          "rightY": -527,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "walk_back": {
+      "id": "walk_back",
+      "name": "\u0428\u0430\u0433 \u043d\u0430\u0437\u0430\u0434",
+      "duration": 1.0,
+      "loop": true,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.2,
+          "pelvisX": 0,
+          "pelvisY": 2,
+          "lean": -0.035,
+          "rightX": 112,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.5,
+          "pelvisX": 0,
+          "pelvisY": -1,
+          "lean": -0.02,
+          "rightX": 119,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.7,
+          "pelvisX": 0,
+          "pelvisY": 3,
+          "lean": -0.035,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "lunge": {
+      "id": "lunge",
+      "name": "\u0412\u044b\u043f\u0430\u0434 \u0438 \u0441\u0431\u043b\u0438\u0436\u0435\u043d\u0438\u0435",
+      "duration": 1.0,
+      "loop": false,
+      "blend": 0.1,
+      "attack": true,
+      "phases": {
+        "windup": [
+          0,
+          0.36
+        ],
+        "active": [
+          0.36,
+          0.6
+        ],
+        "recovery": [
+          0.6,
+          1
+        ]
+      },
+      "contact": 0.48,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.18,
+          "pelvisX": -9,
+          "pelvisY": 7,
+          "lean": -0.05,
+          "rightX": 88,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.85,
+          "headTilt": 0
+        },
+        {
+          "t": 0.34,
+          "pelvisX": -13,
+          "pelvisY": 10,
+          "lean": -0.07,
+          "rightX": 68,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.5,
+          "headTilt": 0
+        },
+        {
+          "t": 0.48,
+          "pelvisX": 28,
+          "pelvisY": 11,
+          "lean": 0.14,
+          "rightX": 318,
+          "rightY": -564,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.55,
+          "headTilt": 0
+        },
+        {
+          "t": 0.57,
+          "pelvisX": 29,
+          "pelvisY": 13,
+          "lean": 0.16,
+          "rightX": 298,
+          "rightY": -556,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.55,
+          "headTilt": 0
+        },
+        {
+          "t": 0.78,
+          "pelvisX": 10,
+          "pelvisY": 7,
+          "lean": 0.05,
+          "rightX": 190,
+          "rightY": -529,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.9,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "horizontal": {
+      "id": "horizontal",
+      "name": "\u0413\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0443\u0434\u0430\u0440",
+      "duration": 1.05,
+      "loop": false,
+      "blend": 0.1,
+      "attack": true,
+      "phases": {
+        "windup": [
+          0,
+          0.36
+        ],
+        "active": [
+          0.36,
+          0.6
+        ],
+        "recovery": [
+          0.6,
+          1
+        ]
+      },
+      "contact": 0.48,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.18,
+          "pelvisX": -6,
+          "pelvisY": 4,
+          "lean": -0.06,
+          "rightX": 78,
+          "rightY": -566,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": -0.2,
+          "headTilt": 0
+        },
+        {
+          "t": 0.34,
+          "pelvisX": -12,
+          "pelvisY": 8,
+          "lean": -0.13,
+          "rightX": -12,
+          "rightY": -581,
+          "leftX": 78,
+          "leftY": -551,
+          "weaponAngle": -0.8,
+          "headTilt": 0
+        },
+        {
+          "t": 0.43,
+          "pelvisX": 5,
+          "pelvisY": 9,
+          "lean": 0.03,
+          "rightX": 197,
+          "rightY": -576,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.4,
+          "headTilt": 0
+        },
+        {
+          "t": 0.48,
+          "pelvisX": 22,
+          "pelvisY": 10,
+          "lean": 0.12,
+          "rightX": 310,
+          "rightY": -536,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.4,
+          "headTilt": 0
+        },
+        {
+          "t": 0.59,
+          "pelvisX": 25,
+          "pelvisY": 14,
+          "lean": 0.16,
+          "rightX": 298,
+          "rightY": -456,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 2.2,
+          "headTilt": 0
+        },
+        {
+          "t": 0.78,
+          "pelvisX": 8,
+          "pelvisY": 8,
+          "lean": 0.04,
+          "rightX": 165,
+          "rightY": -494,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.1,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "vertical": {
+      "id": "vertical",
+      "name": "\u0412\u0435\u0440\u0442\u0438\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0443\u0434\u0430\u0440",
+      "duration": 1.1,
+      "loop": false,
+      "blend": 0.1,
+      "attack": true,
+      "phases": {
+        "windup": [
+          0,
+          0.36
+        ],
+        "active": [
+          0.36,
+          0.6
+        ],
+        "recovery": [
+          0.6,
+          1
+        ]
+      },
+      "contact": 0.48,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.16,
+          "pelvisX": -4,
+          "pelvisY": 5,
+          "lean": -0.03,
+          "rightX": 96,
+          "rightY": -596,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.1,
+          "headTilt": 0
+        },
+        {
+          "t": 0.33,
+          "pelvisX": -8,
+          "pelvisY": 11,
+          "lean": -0.09,
+          "rightX": 65,
+          "rightY": -846,
+          "leftX": 62,
+          "leftY": -561,
+          "weaponAngle": -0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.43,
+          "pelvisX": 4,
+          "pelvisY": 10,
+          "lean": 0.04,
+          "rightX": 215,
+          "rightY": -736,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.6,
+          "headTilt": 0
+        },
+        {
+          "t": 0.48,
+          "pelvisX": 21,
+          "pelvisY": 15,
+          "lean": 0.16,
+          "rightX": 312,
+          "rightY": -516,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.95,
+          "headTilt": 0
+        },
+        {
+          "t": 0.59,
+          "pelvisX": 25,
+          "pelvisY": 20,
+          "lean": 0.2,
+          "rightX": 292,
+          "rightY": -421,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 2.5,
+          "headTilt": 0
+        },
+        {
+          "t": 0.8,
+          "pelvisX": 8,
+          "pelvisY": 9,
+          "lean": 0.04,
+          "rightX": 165,
+          "rightY": -481,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.15,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "thrust": {
+      "id": "thrust",
+      "name": "\u041a\u043e\u043b\u044e\u0449\u0438\u0439 \u0443\u0434\u0430\u0440",
+      "duration": 0.95,
+      "loop": false,
+      "blend": 0.1,
+      "attack": true,
+      "phases": {
+        "windup": [
+          0,
+          0.36
+        ],
+        "active": [
+          0.36,
+          0.6
+        ],
+        "recovery": [
+          0.6,
+          1
+        ]
+      },
+      "contact": 0.48,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.17,
+          "pelvisX": -7,
+          "pelvisY": 0,
+          "lean": -0.03,
+          "rightX": 91,
+          "rightY": -546,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.3,
+          "headTilt": 0
+        },
+        {
+          "t": 0.35,
+          "pelvisX": -15,
+          "pelvisY": 6,
+          "lean": -0.07,
+          "rightX": 64,
+          "rightY": -551,
+          "leftX": 75,
+          "leftY": -550,
+          "weaponAngle": 1.55,
+          "headTilt": 0
+        },
+        {
+          "t": 0.48,
+          "pelvisX": 20,
+          "pelvisY": 9,
+          "lean": 0.1,
+          "rightX": 310,
+          "rightY": -574,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.55,
+          "headTilt": 0
+        },
+        {
+          "t": 0.56,
+          "pelvisX": 22,
+          "pelvisY": 10,
+          "lean": 0.11,
+          "rightX": 301,
+          "rightY": -573,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.55,
+          "headTilt": 0
+        },
+        {
+          "t": 0.72,
+          "pelvisX": 10,
+          "pelvisY": 6,
+          "lean": 0.03,
+          "rightX": 197,
+          "rightY": -550,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.25,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "heavy": {
+      "id": "heavy",
+      "name": "\u0422\u044f\u0436\u0451\u043b\u044b\u0439 \u0443\u0434\u0430\u0440",
+      "duration": 1.4,
+      "loop": false,
+      "blend": 0.1,
+      "attack": true,
+      "phases": {
+        "windup": [
+          0,
+          0.36
+        ],
+        "active": [
+          0.36,
+          0.6
+        ],
+        "recovery": [
+          0.6,
+          1
+        ]
+      },
+      "contact": 0.48,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.12,
+          "pelvisX": -3,
+          "pelvisY": 6,
+          "lean": -0.03,
+          "rightX": 110,
+          "rightY": -576,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.05,
+          "headTilt": 0
+        },
+        {
+          "t": 0.28,
+          "pelvisX": -14,
+          "pelvisY": 17,
+          "lean": -0.13,
+          "rightX": 28,
+          "rightY": -822,
+          "leftX": 50,
+          "leftY": -577,
+          "weaponAngle": -0.75,
+          "headTilt": 0
+        },
+        {
+          "t": 0.38,
+          "pelvisX": -10,
+          "pelvisY": 20,
+          "lean": -0.12,
+          "rightX": 55,
+          "rightY": -847,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": -0.6,
+          "headTilt": 0
+        },
+        {
+          "t": 0.44,
+          "pelvisX": 7,
+          "pelvisY": 11,
+          "lean": 0.03,
+          "rightX": 203,
+          "rightY": -716,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.65,
+          "headTilt": 0
+        },
+        {
+          "t": 0.48,
+          "pelvisX": 26,
+          "pelvisY": 18,
+          "lean": 0.18,
+          "rightX": 322,
+          "rightY": -504,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 2.0,
+          "headTilt": 0
+        },
+        {
+          "t": 0.6,
+          "pelvisX": 30,
+          "pelvisY": 28,
+          "lean": 0.24,
+          "rightX": 307,
+          "rightY": -408,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 2.65,
+          "headTilt": 0
+        },
+        {
+          "t": 0.78,
+          "pelvisX": 14,
+          "pelvisY": 16,
+          "lean": 0.1,
+          "rightX": 189,
+          "rightY": -465,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.35,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "unarmed": {
+      "id": "unarmed",
+      "name": "\u0411\u0435\u0437\u043e\u0440\u0443\u0436\u043d\u0430\u044f \u0430\u0442\u0430\u043a\u0430",
+      "duration": 0.78,
+      "loop": false,
+      "blend": 0.1,
+      "attack": true,
+      "phases": {
+        "windup": [
+          0,
+          0.36
+        ],
+        "active": [
+          0.36,
+          0.6
+        ],
+        "recovery": [
+          0.6,
+          1
+        ]
+      },
+      "contact": 0.48,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 140,
+          "rightY": -589,
+          "leftX": 110,
+          "leftY": -589,
+          "weaponAngle": 0,
+          "headTilt": 0
+        },
+        {
+          "t": 0.17,
+          "pelvisX": -5,
+          "pelvisY": 4,
+          "lean": -0.04,
+          "rightX": 92,
+          "rightY": -584,
+          "leftX": 111,
+          "leftY": -600,
+          "weaponAngle": 0,
+          "headTilt": 0
+        },
+        {
+          "t": 0.34,
+          "pelvisX": -10,
+          "pelvisY": 6,
+          "lean": -0.07,
+          "rightX": 73,
+          "rightY": -589,
+          "leftX": 108,
+          "leftY": -598,
+          "weaponAngle": 0,
+          "headTilt": 0
+        },
+        {
+          "t": 0.48,
+          "pelvisX": 18,
+          "pelvisY": 7,
+          "lean": 0.1,
+          "rightX": 308,
+          "rightY": -591,
+          "leftX": 100,
+          "leftY": -596,
+          "weaponAngle": 0,
+          "headTilt": 0
+        },
+        {
+          "t": 0.57,
+          "pelvisX": 19,
+          "pelvisY": 9,
+          "lean": 0.1,
+          "rightX": 290,
+          "rightY": -586,
+          "leftX": 105,
+          "leftY": -601,
+          "weaponAngle": 0,
+          "headTilt": 0
+        },
+        {
+          "t": 0.75,
+          "pelvisX": 6,
+          "pelvisY": 3,
+          "lean": 0,
+          "rightX": 188,
+          "rightY": -586,
+          "leftX": 108,
+          "leftY": -595,
+          "weaponAngle": 0,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 140,
+          "rightY": -589,
+          "leftX": 110,
+          "leftY": -589,
+          "weaponAngle": 0,
+          "headTilt": 0
+        }
+      ]
+    },
+    "weapon_block": {
+      "id": "weapon_block",
+      "name": "\u0411\u043b\u043e\u043a \u043e\u0440\u0443\u0436\u0438\u0435\u043c",
+      "duration": 0.65,
+      "loop": false,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.2,
+          "pelvisX": -4,
+          "pelvisY": 5,
+          "lean": -0.04,
+          "rightX": 154,
+          "rightY": -631,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.1,
+          "headTilt": 0
+        },
+        {
+          "t": 0.43,
+          "pelvisX": -12,
+          "pelvisY": 12,
+          "lean": -0.12,
+          "rightX": 135,
+          "rightY": -615,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.18,
+          "headTilt": 0
+        },
+        {
+          "t": 0.65,
+          "pelvisX": -8,
+          "pelvisY": 9,
+          "lean": -0.07,
+          "rightX": 140,
+          "rightY": -606,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.25,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "shield_block": {
+      "id": "shield_block",
+      "name": "\u0411\u043b\u043e\u043a \u0449\u0438\u0442\u043e\u043c",
+      "duration": 0.65,
+      "loop": false,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.18,
+          "pelvisX": -3,
+          "pelvisY": 6,
+          "lean": -0.03,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 167,
+          "leftY": -568,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.42,
+          "pelvisX": -13,
+          "pelvisY": 14,
+          "lean": -0.1,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 145,
+          "leftY": -553,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.67,
+          "pelvisX": -8,
+          "pelvisY": 10,
+          "lean": -0.05,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 147,
+          "leftY": -560,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "parry": {
+      "id": "parry",
+      "name": "\u041f\u0430\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
+      "duration": 0.6,
+      "loop": false,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.18,
+          "pelvisX": 0,
+          "pelvisY": 4,
+          "lean": 0,
+          "rightX": 148,
+          "rightY": -631,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": -0.05,
+          "headTilt": 0
+        },
+        {
+          "t": 0.4,
+          "pelvisX": 7,
+          "pelvisY": 7,
+          "lean": -0.04,
+          "rightX": 244,
+          "rightY": -607,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.8,
+          "headTilt": 0
+        },
+        {
+          "t": 0.6,
+          "pelvisX": 9,
+          "pelvisY": 5,
+          "lean": 0.04,
+          "rightX": 243,
+          "rightY": -543,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 1.5,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "dodge": {
+      "id": "dodge",
+      "name": "\u0423\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435",
+      "duration": 0.72,
+      "loop": false,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.16,
+          "pelvisX": -5,
+          "pelvisY": 9,
+          "lean": -0.07,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.4,
+          "pelvisX": -22,
+          "pelvisY": 38,
+          "lean": -0.26,
+          "rightX": 88,
+          "rightY": -516,
+          "leftX": 90,
+          "leftY": -514,
+          "weaponAngle": 0.45,
+          "headTilt": 0.04
+        },
+        {
+          "t": 0.58,
+          "pelvisX": -20,
+          "pelvisY": 31,
+          "lean": -0.23,
+          "rightX": 89,
+          "rightY": -521,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0.03
+        },
+        {
+          "t": 0.8,
+          "pelvisX": -8,
+          "pelvisY": 13,
+          "lean": -0.1,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "hurt": {
+      "id": "hurt",
+      "name": "\u0420\u0435\u0430\u043a\u0446\u0438\u044f \u043d\u0430 \u043f\u043e\u043f\u0430\u0434\u0430\u043d\u0438\u0435",
+      "duration": 0.6,
+      "loop": false,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.12,
+          "pelvisX": -13,
+          "pelvisY": 9,
+          "lean": -0.19,
+          "rightX": 94,
+          "rightY": -516,
+          "leftX": 79,
+          "leftY": -519,
+          "weaponAngle": 0.45,
+          "headTilt": 0.06
+        },
+        {
+          "t": 0.25,
+          "pelvisX": -18,
+          "pelvisY": 15,
+          "lean": -0.23,
+          "rightX": 86,
+          "rightY": -509,
+          "leftX": 77,
+          "leftY": -515,
+          "weaponAngle": 0.45,
+          "headTilt": 0.07
+        },
+        {
+          "t": 0.55,
+          "pelvisX": -10,
+          "pelvisY": 10,
+          "lean": -0.1,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.8,
+          "pelvisX": -3,
+          "pelvisY": 3,
+          "lean": -0.02,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "stagger": {
+      "id": "stagger",
+      "name": "\u041f\u043e\u0442\u0435\u0440\u044f \u0440\u0430\u0432\u043d\u043e\u0432\u0435\u0441\u0438\u044f",
+      "duration": 1.15,
+      "loop": false,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.16,
+          "pelvisX": -14,
+          "pelvisY": 13,
+          "lean": -0.12,
+          "rightX": 74,
+          "rightY": -496,
+          "leftX": 55,
+          "leftY": -506,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.36,
+          "pelvisX": -28,
+          "pelvisY": 35,
+          "lean": -0.3,
+          "rightX": 41,
+          "rightY": -480,
+          "leftX": 45,
+          "leftY": -486,
+          "weaponAngle": 0.45,
+          "headTilt": 0.1
+        },
+        {
+          "t": 0.6,
+          "pelvisX": -18,
+          "pelvisY": 26,
+          "lean": -0.17,
+          "rightX": 82,
+          "rightY": -502,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.82,
+          "pelvisX": -6,
+          "pelvisY": 10,
+          "lean": -0.06,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    },
+    "fall": {
+      "id": "fall",
+      "name": "\u041f\u0430\u0434\u0435\u043d\u0438\u0435 \u0438 \u043f\u043e\u0440\u0430\u0436\u0435\u043d\u0438\u0435",
+      "duration": 1.45,
+      "loop": false,
+      "blend": 0.14,
+      "attack": false,
+      "phases": {},
+      "contact": null,
+      "keys": [
+        {
+          "t": 0,
+          "pelvisX": 0,
+          "pelvisY": 0,
+          "lean": 0,
+          "rightX": 120,
+          "rightY": -531,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.17,
+          "pelvisX": -13,
+          "pelvisY": 14,
+          "lean": -0.1,
+          "rightX": 83,
+          "rightY": -503,
+          "leftX": 84,
+          "leftY": -526,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.36,
+          "pelvisX": -22,
+          "pelvisY": 35,
+          "lean": -0.24,
+          "rightX": 50,
+          "rightY": -474,
+          "leftX": 41,
+          "leftY": -482,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 0.62,
+          "pelvisX": -12,
+          "pelvisY": 26,
+          "lean": -0.2,
+          "rightX": 46,
+          "rightY": -447,
+          "leftX": 35,
+          "leftY": -461,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        },
+        {
+          "t": 1,
+          "pelvisX": -6,
+          "pelvisY": 8,
+          "lean": -0.15,
+          "rightX": 30,
+          "rightY": -416,
+          "leftX": 15,
+          "leftY": -426,
+          "weaponAngle": 0.45,
+          "headTilt": 0
+        }
+      ]
+    }
+  }
+}

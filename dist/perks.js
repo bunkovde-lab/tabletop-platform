@@ -1,0 +1,20 @@
+export const PERKS=[
+ {id:'power',tier:1,name:'Сильная рука',description:'+8% к урону.',attack:.08},
+ {id:'defender',tier:1,name:'Несгибаемый',description:'+8 здоровья и +3 п.п. к блоку.',hp:8,block:.03},
+ {id:'performer',tier:1,name:'Звезда арены',description:'+1,5 любви публики за своё попадание.',favor:1.5},
+ {id:'student',tier:2,name:'Прилежный ученик',description:'+20% опыта за бои.',xp:.2},
+ {id:'breathing',tier:2,name:'Ровное дыхание',description:'+0,8 силы в секунду.',regen:.8},
+ {id:'vigilant',tier:2,name:'Холодная голова',description:'Вероятность критического удара врага −6 п.п.',critResist:.06},
+ {id:'swordmaster',tier:3,name:'Мастер клинка',description:'Щитоносец: ещё +10% урона и атаки на 5% чаще.',role:'murmillo',attack:.1,tempo:.95},
+ {id:'netmaster',tier:3,name:'Ловчий арены',description:'Копейщик: сковывание держит на 0,8 сек. дольше, +4 п.п. к блоку.',role:'retiarius',net:.8,block:.04},
+ {id:'brawny',tier:3,name:'Привычка к броне',description:'Вес экипировки для расчёта штрафов меньше на 40%.',weightScale:.6},
+ {id:'colossus',tier:4,name:'Крепкое тело',description:'+15% к максимальному здоровью, без мгновенного лечения.',hpScale:.15},
+ {id:'duelist',tier:4,name:'Чувство дистанции',description:'+6 п.п. к блоку и атаки на 4% чаще.',block:.06,tempo:.96},
+ {id:'showman',tier:4,name:'Любимец города',description:'+1 любви публики за попадание и +10% опыта.',favor:1,xp:.1},
+ {id:'nimble',tier:5,name:'Лёгкий на ногах',description:'При фактическом весе снаряжения до 8: на 12% меньше входящего урона. Не сочетается с «Живой крепостью».',exclusive:'forged',lightWard:.12},
+ {id:'forged',tier:5,name:'Живая крепость',description:'При фактическом весе от 18: на 12% меньше входящего урона. Не сочетается с «Лёгким на ногах».',exclusive:'nimble',heavyWard:.12},
+ {id:'secondwind',tier:5,name:'Второе дыхание',description:'Один раз за бой, когда здоровье падает до 50%: +30 сил.',secondWind:true},
+ {id:'relentless',tier:6,name:'Неукротимый',description:'При здоровье не выше 50% собственный урон выше на 15%.',clutchAttack:.15},
+ {id:'champion',tier:6,name:'Убежище чемпиона',description:'+10% урона и +5 п.п. к блоку.',attack:.1,block:.05},
+ {id:'enduring',tier:6,name:'Последний рубеж',description:'+1,2 силы в секунду и +10 здоровья.',regen:1.2,hp:10}
+];
