@@ -95,7 +95,7 @@ body:has(#screen) .campaign-map .campaign-map-marker{transform:translate(-50%,ca
 .campaign-map-crop{background-image:url(assets/campaign-ui/world-map.webp);background-repeat:no-repeat;background-size:400% auto}
 .campaign-route-bar .campaign-travel{margin-top:7px;min-height:44px!important}
 .campaign-locked-note{color:#d2b88e;border:1px dashed #876647;padding:9px}
-@media(min-width:1450px){.campaign-map-viewport{display:flex;align-items:flex-start}}
+/* Keep the zoomed stage wider than its scroll viewport at every resolution. */
 @media(max-width:1100px){.campaign-map{grid-template-columns:minmax(170px,21%) minmax(0,1fr) minmax(175px,21%);gap:6px;padding:6px}.campaign-map-stage{width:max(calc(100% * var(--map-zoom)),calc(670px * var(--map-zoom)))}}
 @media(max-width:900px){.campaign-map{grid-template-areas:'map map' 'location company';grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.campaign-center{min-height:0}.campaign-map-viewport{max-height:72dvh}}
 @media(max-width:560px){.campaign-map{grid-template-areas:'map' 'location' 'company';grid-template-columns:minmax(0,1fr)}.campaign-map-stage{min-height:0}.campaign-map-viewport{min-height:0}.campaign-map-marker{width:max-content!important}}
