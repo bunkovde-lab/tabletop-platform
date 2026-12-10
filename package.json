@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/combat.test.mjs && node tests/school.test.mjs && node tests/progression.test.mjs && node tests/legacy.test.mjs && node tests/journey.test.mjs && node tests/league.test.mjs && node tests/craft.test.mjs && node tests/ts1.test.mjs && node tests/tablet.test.mjs && node tests/ts21.test.mjs && node tests/interface.test.mjs && node tests/folmer.test.mjs && node tests/animation.test.mjs && python3 tests/asset-pipeline.test.py && python3 tools/asset-pipeline/check-joints.py && node tests/campaign-map.test.mjs && node tests/settlement.test.mjs && node tests/company.test.mjs && node tests/expedition.test.mjs && node tests/arena-opponents.test.mjs && node tests/camp-hub.test.mjs"
+    "test": "node tests/combat.test.mjs && node tests/school.test.mjs && node tests/progression.test.mjs && node tests/legacy.test.mjs && node tests/journey.test.mjs && node tests/league.test.mjs && node tests/craft.test.mjs && node tests/ts1.test.mjs && node tests/tablet.test.mjs && node tests/ts21.test.mjs && node tests/interface.test.mjs && node tests/folmer.test.mjs && node tests/animation.test.mjs && python3 tests/asset-pipeline.test.py && python3 tools/asset-pipeline/check-joints.py && node tests/campaign-map.test.mjs && node tests/settlement.test.mjs && node tests/company.test.mjs && node tests/expedition.test.mjs && node tests/arena-opponents.test.mjs && node tests/camp-hub.test.mjs && node tests/combat-techniques.test.mjs"
   }
 }

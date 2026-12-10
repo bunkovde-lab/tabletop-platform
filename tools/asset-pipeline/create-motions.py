@@ -22,6 +22,13 @@ add('dodge','Уклонение',.72,[(0,base),(.16,pose(px=-5,py=9,lean=-.07)),
 add('hurt','Реакция на попадание',.6,[(0,base),(.12,pose(px=-13,py=9,lean=-.19,rx=94,ry=-480,lx=79,ly=-483,head=.06)),(.25,pose(px=-18,py=15,lean=-.23,rx=86,ry=-473,lx=77,ly=-479,head=.07)),(.55,pose(px=-10,py=10,lean=-.1)),(.8,pose(px=-3,py=3,lean=-.02)),(1,base)])
 add('stagger','Потеря равновесия',1.15,[(0,base),(.16,pose(px=-14,py=13,lean=-.12,rx=74,ry=-460,lx=55,ly=-470)),(.36,pose(px=-28,py=35,lean=-.3,rx=41,ry=-444,lx=45,ly=-450,head=.1)),(.6,pose(px=-18,py=26,lean=-.17,rx=82,ry=-466)),(.82,pose(px=-6,py=10,lean=-.06)),(1,base)])
 add('fall','Падение и поражение',1.45,[(0,base),(.17,pose(px=-13,py=14,lean=-.1,rx=83,ry=-467)),(.36,pose(px=-22,py=35,lean=-.24,rx=50,ry=-438,lx=41,ly=-446)),(.62,pose(px=-12,py=26,lean=-.2,rx=46,ry=-411,lx=35,ly=-425)),(1,pose(px=-6,py=8,lean=-.15,rx=30,ry=-380,lx=15,ly=-390))])
+add('shield_bash','Удар щитом',.8,[(0,base),(.25,pose(px=-14,py=9,lx=36,ly=-460)),(.48,pose(px=30,py=12,lean=.12,rx=96,lx=240,ly=-487)),(.65,pose(px=18,py=10,lx=187)),(1,base)],attack=True)
+add('mace_crush','Дробящий удар',1.25,[(0,base),(.30,pose(px=-16,py=12,lean=-.14,rx=35,ry=-650,wa=-.8)),(.48,pose(px=27,py=13,lean=.16,rx=270,ry=-468,wa=1.28)),(.65,pose(py=22,rx=180,ry=-427,wa=1.9)),(1,base)],attack=True)
+add('spear_drive','Толчок копьём',1.06,[(0,base),(.25,pose(px=-17,py=10,rx=64,wa=1.2)),(.48,pose(px=37,py=20,lean=.16,rx=302,ry=-485,wa=1.55)),(.62,pose(px=24,py=24,rx=246,ry=-473,wa=1.52)),(1,base)],attack=True)
+add('stun_buckle','Оглушение и восстановление',.8,[(0,base),(.18,pose(px=-18,lean=-.21,head=-.23,rx=80)),(.43,pose(px=-27,py=33,lean=-.24,head=.16,rx=61,ry=-443,lx=44,ly=-450)),(.75,pose(py=18,head=.1)),(1,base)])
+add('push_recoil','Отталкивание',.55,[(0,base),(.24,pose(px=-21,py=15,lean=-.23,rx=90,lx=57)),(.56,pose(px=-28,py=24,lean=-.12,rx=81,lx=54)),(1,base)])
+add('trip_recover','Падение и подъём',1.15,[(0,base),(.25,pose(px=-15,py=22,lean=-.26,rx=65,lx=44)),(.5,pose(px=-5,py=35,lean=-.25,ry=-421,ly=-428)),(.8,pose(py=34,lean=.12,rx=95)),(1,base)])
+
 profiles={
  'sword':{'name':'Одноручный меч','mainHand':'r','twoHanded':False,'motions':['horizontal','vertical','thrust'],'inertia':18,'amplitude':1,'windup':1,'recovery':1,'grip':[0,0],'secondaryGrip':[0,52],'contact':[0,-240]},
  'dagger':{'name':'Кинжал','mainHand':'r','twoHanded':False,'motions':['thrust','horizontal'],'inertia':28,'amplitude':.75,'windup':.8,'recovery':.8,'grip':[0,0],'secondaryGrip':[0,30],'contact':[0,-130]},

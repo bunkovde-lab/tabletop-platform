@@ -27,7 +27,7 @@ export function applyBattleWear(school, fighter, combatant, {fought, danger, wor
     if (!id) continue;
     const item = school.item(id);
     const before = item.condition;
-    item.condition = Math.max(0, before - baseWear - (localized ? (zoneWear[slot] || 0) : 0));
+    item.condition = Math.max(0, before - (slot==='offhand'?(combatant.shieldDamage||0):0) - baseWear - (localized ? (zoneWear[slot] || 0) : 0));
     if (item.condition < before) {
       changes.push({name: itemSpec(item).name, loss: before - item.condition, condition: item.condition});
     }

@@ -33,7 +33,7 @@ export function equipmentParts(slot, role, item) {
   const style = item?.style || STYLES[item?.id];
   if(slot==='weapon') {
     const weapon = role==='retiarius' ? {pike:'armory-pike',fork:'armory-fork'}[style] || 'spear'
-      : {sica:'armory-sica',falx:'armory-falx'}[style] || 'sword';
+      : {sica:'armory-sica',falx:'armory-falx',mace:'armory-mace'}[style] || 'sword';
     return [['weapon_r',weapon]];
   }
   if(slot==='offhand') {

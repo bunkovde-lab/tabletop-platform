@@ -1,3 +1,4 @@
+import {TECHNIQUES} from './combat-techniques.js';
 import {CATALOG,SLOTS} from './shop.js?v=expedition1';
 import {JOB_BY_ID} from './expedition-data.js';
 import {drawPortrait} from './animation/canvas-preview.js?v=arena-season';
@@ -7,7 +8,7 @@ import {INJURY_LABELS} from './battle-consequences.js?v=expedition1';
 import {escapeText} from './company-ui.js?v=expedition1';
 import {EffectPool} from './animation/effect-pool.js?v=1.1.1-r2';
 import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=classic-armory';
-import {PaintedFighter} from './folmer-rig.js?v=classic-armory';
+import {PaintedFighter} from './folmer-rig.js?v=techniques1';
 import {mutationParts} from './asset-standard.js?v=1.1.1-r2';
 import {installBattleUI} from './folmer-ui.js?v=mobile2';
 import {RIG_ART} from './visual-loadout.js?v=classic-armory';
@@ -15,7 +16,7 @@ import {coverFrame,lockOverlay,mayResume} from './tablet-ui.js?v=1.1.1-r2';
 import {SurrenderConfirmation} from './surrender.js?v=1.1.1-r2';
 import { ARENAS,BATTLE_SITES,battleSite } from './journey.js?v=arena-season';
 import { TRAITS,TALENTS,CUP_ROUNDS,CUP_BONUS } from './progression.js?v=expedition1';
-import { Duel } from './folmer-combat.js?v=arena-season';
+import { Duel } from './folmer-combat.js?v=techniques1';
 import { Campaign } from './campaign.js?v=arena-season';
 import { ROLES,CONTRACTS } from './school.js?v=arena-season';
 const campaign=new Campaign();
@@ -103,7 +104,7 @@ class ArenaScene extends Phaser.Scene {
     const [first,second]=duel.fighters;
     const left=Math.min(first.x,second.x),right=Math.max(first.x,second.x);
     const margin=Math.min(w*.045,35);
-    const reach=first.down||second.down?460:220;
+    const reach=first.down||second.down||first.trip||second.trip?460:220;
     // Reserve space for the silhouette beyond each simulation position.
     this.fit=Math.min(this.stageFit,(w-2*margin)/(right-left+2*reach));
     const available=(w/2-margin)/this.fit-reach;
@@ -157,7 +158,14 @@ function handleEvent(e){
     case 'parry':scene.text(e.target,'ПАРИРОВАНИЕ','#d7d0bc');break;
     case 'injury':scene.text(e.i,e.label,'#f1a2a2');break;
     case 'start':notice(battleArena().name+' · '+battleArena().condition);break;
-    case 'swing':scene.audio('swing');break;
+    case 'swing':{
+      scene.audio('swing');
+      const move=TECHNIQUES[duel.fighters[e.i].technique];
+      if(move)scene.text(e.i,move.label,'#ebce91');
+      break;
+    }
+    case 'shieldDamage':scene.text(e.target,e.broken?'ЩИТ СЛОМАН':'ЩИТ ТРЕСНУЛ','#e6bc83');scene.dust(e.target,6,true);break;
+    case 'impactTechnique':scene.text(e.target,e.trip?'СБИТ С НОГ':'ОТТОЛКНУТ','#ebce91');break;
     case 'miss':scene.text(e.target,'УКЛОНЕНИЕ','#a9d3cd');break;
     case 'block':scene.text(e.target,'БЛОК','#e1c78f');scene.dust(e.target,9,true);scene.audio('block');break;
     case 'hit':scene.text(e.target,`${e.critical?'КРИТ! ': '−'}${Math.round(e.damage)}`,e.critical?'#ffb49b':'#ffedc4');scene.dust(e.target,7,true);scene.strike(e.target);scene.audio('impact');if(e.critical){notice(names[e.i]+': точное попадание!');if(!reduced)scene.cameras.main.shake(110,.0014);}break;
