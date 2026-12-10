@@ -20,6 +20,53 @@ export async function preparePreviews() {
  return loaded;
 }
 
+function drawFrame(ctx, part, frame, image, scale, equipment) {
+  const [x,y,w,h] = frame.rect;
+  if (equipment?.condition < 30) ctx.globalAlpha *= .7;
+  const tint = equipment?.tint;
+  if (tint && tint.some(channel=>channel!==255)) {
+   const key = [part.packId,part.id,...tint].join(':');
+   if (!tintedFrames.has(key)) {
+    const layer = document.createElement('canvas');
+    layer.width = w;
+    layer.height = h;
+    const ink = layer.getContext('2d');
+    ink.drawImage(image,x,y,w,h,0,0,w,h);
+    ink.globalCompositeOperation = 'multiply';
+    ink.fillStyle = 'rgb('+tint.join(',')+')';
+    ink.fillRect(0,0,w,h);
+    ink.globalCompositeOperation = 'destination-in';
+    ink.drawImage(image,x,y,w,h,0,0,w,h);
+    tintedFrames.set(key,layer);
+   }
+   ctx.drawImage(tintedFrames.get(key),0,0,w*scale,h*scale);
+  } else ctx.drawImage(image,x,y,w,h,0,0,w*scale,h*scale);
+}
+
+export function drawPortrait(canvas, fighter) {
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+ const pack = library.packs.get(CLASSIC_BODY) || library.packs.get(library.defaultPack);
+ const helmet = classicEquipment(fighter).helmet;
+ const helmetPart = helmet && (pack.resources.get(helmet.id) || library.sharedResources.get(helmet.id));
+ const head = library.heads.get(fighter.headVariant) || pack.byAnatomy.get('head');
+ const layers = helmetPart?.coversAnatomy ? [[helmetPart,helmet]] : [[head], [helmetPart,helmet]];
+ // The neck socket gives every atlas face the same framing, including equipped helmets.
+ const scale = canvas.height / 176;
+ ctx.setTransform(scale, 0, 0, scale, canvas.width * .39, canvas.height * .85);
+ for (const [part, equipment] of layers) {
+  if (!part) continue;
+  const frame = library.packs.get(part.packId).frames[part.id];
+  const t = spriteTransform(part, frame);
+  ctx.save();
+  ctx.translate(t.x, t.y);
+  ctx.rotate(t.angle);
+  drawFrame(ctx, part, frame, images.get(part.packId), t.scale, equipment);
+  ctx.restore();
+ }
+ ctx.resetTransform();
+}
+
 export function drawPreview(canvas, fighter) {
  const ctx = canvas.getContext('2d');
  const fallback = library.packs.get(library.defaultPack);
@@ -56,26 +103,7 @@ export function drawPreview(canvas, fighter) {
   }
   ctx.translate(t.x, t.y);
   ctx.rotate(t.angle);
-  const [x,y,w,h] = frame.rect;
-  if (equipment?.condition < 30) ctx.globalAlpha *= .7;
-  const tint = equipment?.tint;
-  if (tint && tint.some(channel=>channel!==255)) {
-   const key = [part.packId,part.id,...tint].join(':');
-   if (!tintedFrames.has(key)) {
-    const layer = document.createElement('canvas');
-    layer.width = w;
-    layer.height = h;
-    const ink = layer.getContext('2d');
-    ink.drawImage(image,x,y,w,h,0,0,w,h);
-    ink.globalCompositeOperation = 'multiply';
-    ink.fillStyle = 'rgb('+tint.join(',')+')';
-    ink.fillRect(0,0,w,h);
-    ink.globalCompositeOperation = 'destination-in';
-    ink.drawImage(image,x,y,w,h,0,0,w,h);
-    tintedFrames.set(key,layer);
-   }
-   ctx.drawImage(tintedFrames.get(key),0,0,w*t.scale,h*t.scale);
-  } else ctx.drawImage(image,x,y,w,h,0,0,w*t.scale,h*t.scale);
+  drawFrame(ctx, part, frame, image, t.scale, equipment);
   ctx.restore();
  }
 

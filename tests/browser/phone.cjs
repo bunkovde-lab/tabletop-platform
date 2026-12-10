@@ -47,7 +47,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=interaction1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=portraits1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -81,7 +81,26 @@ async function run() {
       await capture('council');
       await close();
 
-      await navigate('gear');
+      await navigate('company');
+      const roster = screen('company').locator('.roster-choice');
+      assert.equal(await roster.count(),2);
+      assert.equal(await screen('company').locator('canvas:not(.fighter-portrait)').count(),0);
+      assert.equal(await screen('company').locator('.company-member').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(40, 34, 30)');
+      const contrast = await roster.first().locator('canvas').evaluate(node=>
+        node.getContext('2d').getImageData(0,0,node.width,node.height).data.some((value,index)=>index%4===3&&value>200));
+      assert.equal(contrast,true);
+      await roster.last().tap();
+      assert.equal(await roster.last().getAttribute('aria-pressed'),'true');
+      assert.equal(await screen('company').locator('.company-member h2').textContent(),'Корен');
+      await capture('roster');
+      await screen('company').locator('[data-do=gear]').tap();
+      await screen('gear').waitFor();
+      assert.equal(await screen('gear').locator('h1').textContent(),'Корен');
+      assert.equal(await screen('gear').locator('select#fighter-select, canvas:not(.fighter-portrait)').count(),0);
+      await screen('gear').locator('.roster-choice').first().tap();
+      assert.equal(await screen('gear').locator('h1').textContent(),'Бренн');
+      assert.equal(await page.evaluate(()=>localStorage.getItem('sample-selected')),'g1');
+      await capture('hero-portraits');
       assert.equal(await page.getByRole('progressbar',{name:'Здоровье',exact:true}).count(),1);
       assert.equal(await page.getByRole('progressbar',{name:'Выносливость на старте боя',exact:true}).getAttribute('value'),'100');
       if (width===320) {
@@ -104,7 +123,10 @@ async function run() {
       await close();
       await screen('gear').evaluate(node=>node.scrollTop=0);
       await capture('skills');
-      await page.locator('[data-hero-tab=overview]').tap();
+      assert.equal(await screen('gear').locator('canvas:not(.fighter-portrait)').count(),0);
+      await page.locator('[data-hero-tab=items]').tap();
+      assert.equal(await screen('gear').locator('.hero-look canvas:not(.fighter-portrait)').count(),1);
+      assert.equal(await screen('gear').locator('#fighter-face').count(),0);
       await inFrame(page.locator('[data-slot=offhand]'));
       await page.locator('[data-slot=offhand]').tap();
       await close();

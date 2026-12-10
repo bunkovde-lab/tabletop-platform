@@ -181,6 +181,7 @@ async function main() {
       }
       await game.goto(base+'/index.html');
       await game.getByRole('button',{name:'Новая игра'}).click();
+      await game.locator('select[name=headVariant]').selectOption('face_merek',{force:true});
       await game.getByRole('button',{name:'Основать компанию'}).click();
       await game.locator('#screen[data-view=map]').waitFor();
       await game.goto(base+'/index.html#school');
@@ -190,7 +191,8 @@ async function main() {
       await game.locator('.campaign-map-stage img').first().evaluate(img=>img.decode());
       await game.locator('footer [data-view=gear]').click();
       await game.locator('#screen[data-view=gear] canvas').first().waitFor();
-      await game.locator('#fighter-face').selectOption('face_merek',{force:true});
+      await game.locator('[data-hero-tab=items]').click();
+      assert.equal(await game.locator('#fighter-face').count(),0);
       await game.reload();
       await game.locator('#screen[data-view=gear] canvas').first().waitFor();
       assert.equal(await game.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')).roster[0].headVariant),'face_merek');
@@ -208,7 +210,8 @@ async function main() {
       await game.locator('.settlement-screen').waitFor();
       assert.equal(await game.locator('.settlement-service').count(),9);
       await game.locator('.settlement-service[data-do=settlement-market]').click();
-      assert.equal(await game.locator('#fighter-face').inputValue(),'face_merek');
+      assert.equal(await game.locator('#fighter-face').count(),0);
+      assert.equal(await game.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')).roster[0].headVariant),'face_merek');
       await settlement.click();
       await game.locator('.settlement-service[data-do=arena]').click();
       await game.locator('button[data-contract=practice]').click();
