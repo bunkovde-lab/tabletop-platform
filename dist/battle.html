@@ -2,18 +2,27 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#161916"><meta name="description" content="Фольмер: Арена пепла — рисованная арена, автоматические дуэли и тактика. Убежище бойцов: найм, экипировка, обучение, лечение и бои на арене.">
+<meta name="theme-color" content="#17120e"><meta name="description" content="Фольмер: Арена пепла — рисованная арена, автоматические дуэли и тактика. Убежище бойцов: найм, экипировка, обучение, лечение и бои на арене.">
 <title>Фольмер — Арена пепла</title>
-<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./campaign.css"><link rel="stylesheet" href="./progression.css"><link rel="stylesheet" href="./legacy.css"><link rel="stylesheet" href="./journey.css"><link rel="stylesheet" href="./league.css"><link rel="stylesheet" href="./craft.css"><link rel="stylesheet" href="./tablet.css">
-<script defer src="./vendor/phaser.min.js"></script><script type="module" src="./game.js?v=alpha1"></script>
-<link rel="stylesheet" href="folmer.css"></head>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg"><link rel="stylesheet" href="./style.css?v=mobile2"><link rel="stylesheet" href="./campaign.css?v=mobile2"><link rel="stylesheet" href="./progression.css?v=mobile2"><link rel="stylesheet" href="./legacy.css?v=mobile2"><link rel="stylesheet" href="./journey.css?v=mobile2"><link rel="stylesheet" href="./league.css?v=mobile2"><link rel="stylesheet" href="./craft.css?v=mobile2"><link rel="stylesheet" href="./tablet.css?v=mobile2">
+<script defer src="./vendor/phaser.min.js"></script><script type="module" src="./game.js?v=mobile2"></script>
+<link rel="stylesheet" href="folmer.css"><link rel="stylesheet" href="arrival.css?v=mobile2"><link rel="stylesheet" href="phone.css?v=mobile2"></head>
 <body>
 <main id="app" data-phase="loading">
 <div id="stage" role="img" aria-label="Рисованная арена с двумя анимированными бойцами"></div>
 <div class="vignette" aria-hidden="true"></div>
-<div id="loader" class="loader"><div class="loader-crest">L</div><span class="eyebrow">АРЕНА ПЕПЛА</span><h1>Фольмер</h1><p id="load-text">Открываем ворота арены…</p><div class="load-track"><i id="load-progress"></i></div><button id="reload" class="subtle" hidden>Попробовать снова</button></div>
+<section id="loader" class="arrival" aria-labelledby="arrival-title">
+  <div class="arrival-panel">
+    <img class="arrival-emblem" src="assets/campaign-ui/icon-arena.webp" alt="">
+    <h1 class="arrival-title" id="arrival-title">Фольмер — Арена</h1>
+    <p id="load-text" class="arrival-status" role="status">Открываем ворота арены…</p>
+    <progress id="load-progress" class="arrival-progress" max="1" aria-label="Загрузка арены"></progress>
+    <button id="reload" class="subtle" data-retry hidden>Повторить загрузку</button>
+    <noscript>Для игры нужно включить JavaScript.</noscript>
+  </div>
+</section>
 <header class="topbar">
-<div class="brand"><span class="brand-mark" aria-hidden="true">L</span><div><div class="brand-name">ФОЛЬМЕР</div><div class="brand-sub">АРЕНА ПЕПЛА</div></div></div>
+<div class="brand"><img class="brand-mark" src="assets/campaign-ui/icon-arena.webp" alt=""><div><div class="brand-name">ФОЛЬМЕР</div><div class="brand-sub">АРЕНА ПЕПЛА</div></div></div>
 <nav class="main-nav" aria-label="Разделы игры"><button data-view="school" class="active">Убежище</button><button data-view="market">Рынок</button><button data-view="offers">Выступления</button><button data-view="cup">Турнир</button><button data-view="development">Развитие <i id="development-badge" hidden></i></button><button data-view="arena" id="arena-nav" hidden>Арена</button></nav><div class="arena-title"><span class="eyebrow">ПРОВИНЦИЯ ПЕПЕЛЬНЫЙ ДВОР</span><h1>Первый выход на песок</h1></div>
 <div class="top-actions"><label class="scale-picker"><span class="scale-label">Интерфейс</span> <select id="ui-scale" aria-label="Масштаб интерфейса"><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option></select></label><details class="utility-menu"><summary aria-label="Меню игры">Меню</summary><div class="utility-items"><label>Масштаб интерфейса<select id="ui-scale-menu" aria-label="Масштаб интерфейса в меню"><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option></select></label><button id="backup" class="icon-button" aria-label="Скачать сохранение" title="Скачать сохранение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button><button id="help" class="icon-button" aria-label="Как играть" title="Как играть">?</button><button id="sound" class="icon-button" aria-label="Выключить звук" title="Звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 8c2 2 2 6 0 8M20 5c4 4 4 10 0 14"/></svg></button><button id="fullscreen" class="icon-button" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div></details></div>
 </header>
@@ -42,6 +51,6 @@
 <section id="info-dialog" class="dialog info-dialog" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden><button id="close-info" class="dialog-close" aria-label="Закрыть">×</button><span id="info-kicker" class="eyebrow"></span><h2 id="info-title"></h2><div id="info-content" tabindex="0" aria-label="Содержимое карточки"></div><button id="info-done" class="primary">ПОНЯТНО</button></section>
 </div>
 <button id="show-result" class="show-result primary" hidden>Итоги дуэли ↗</button>
-<noscript>Для запуска игры включите JavaScript в браузере.</noscript>
+
 </main>
 </body></html>

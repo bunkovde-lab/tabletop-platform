@@ -6,43 +6,59 @@
   <meta name="theme-color" content="#151716">
   <title>Фольмер — Арена · Альфа</title>
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="sample.css">
+  <link rel="stylesheet" href="sample.css?v=mobile2">
   <link rel="stylesheet" href="folmer.css">
   <link rel="stylesheet" href="campaign-map.css?v=ui005">
   <link rel="stylesheet" href="settlement.css?v=ui005">
-  <link rel="stylesheet" href="alpha.css?v=alpha1">
+  <link rel="stylesheet" href="alpha.css?v=mobile2">
+  <link rel="stylesheet" href="arrival.css?v=mobile2">
+  <link rel="stylesheet" href="phone.css?v=mobile2">
 </head>
 <body>
   <header>
     <strong class="campaign-brand">Фольмер — Арена</strong>
     <span id="resources"></span>
     <span id="save-warning" role="status" hidden></span>
-    <button id="system">Меню</button>
+    <button id="system" aria-label="Меню"><span aria-hidden="true">☰</span><span class="menu-caption">Меню</span></button>
   </header>
   <main id="screen" tabindex="0">
-    <p class="loading">Загружаем «Фольмер»…</p>
+    <section class="arrival" id="campaign-loader" aria-labelledby="arrival-title">
+      <div class="arrival-panel">
+        <img class="arrival-emblem" src="assets/campaign-ui/icon-arena.webp" alt="">
+        <h1 class="arrival-title" id="arrival-title">Фольмер — Арена</h1>
+        <p class="arrival-status" id="arrival-message" role="status">Загружаем кампанию…</p>
+        <progress class="arrival-progress" id="arrival-progress" aria-label="Загрузка кампании"></progress>
+        <button id="arrival-retry" data-retry hidden>Повторить загрузку</button>
+        <noscript>Для игры нужно включить JavaScript.</noscript>
+      </div>
+    </section>
   </main>
   <footer aria-label="Разделы кампании">
     <button data-view="map"><img class="campaign-icon" src="assets/campaign-ui/icon-map.webp" alt="">Карта</button>
-    <button data-view="settlement"><img class="campaign-icon" src="assets/campaign-ui/marker-city.webp" alt="">Поселение</button>
     <button data-view="company"><img class="campaign-icon" src="assets/campaign-ui/icon-company.webp" alt="">Отряд</button>
     <button data-view="gear"><img class="campaign-icon" src="assets/campaign-ui/icon-character.webp" alt="">Вещи</button>
-    <button data-view="school"><img class="campaign-icon" src="assets/campaign-ui/icon-camp.webp" alt="">Лагерь</button>
     <button data-view="arena"><img class="campaign-icon" src="assets/campaign-ui/icon-arena.webp" alt="">Арена</button>
-    <button data-view="journal"><img class="campaign-icon" src="assets/campaign-ui/icon-contract.webp" alt="">Журнал</button>
-    <button data-view="skills"><img class="campaign-icon" src="assets/campaign-ui/icon-knowledge.webp" alt="">Развитие</button>
-    <button id="day">Следующий день</button>
+    <button id="sections-toggle" aria-expanded="false" aria-controls="secondary-sections"><span aria-hidden="true">···</span>Ещё</button>
+    <div id="secondary-sections">
+      <button data-view="settlement"><img class="campaign-icon" src="assets/campaign-ui/marker-city.webp" alt="">Поселение</button>
+      <button data-view="school"><img class="campaign-icon" src="assets/campaign-ui/icon-camp.webp" alt="">Лагерь</button>
+      <button data-view="skills"><img class="campaign-icon" src="assets/campaign-ui/icon-knowledge.webp" alt="">Развитие</button>
+      <button data-view="journal"><img class="campaign-icon" src="assets/campaign-ui/icon-contract.webp" alt="">Журнал</button>
+      <button id="day">Следующий день</button>
+    </div>
   </footer>
   <dialog id="modal" aria-labelledby="title">
-    <button id="close">Закрыть</button>
-    <h2 id="title"></h2>
+    <div class="dialog-heading"><h2 id="title"></h2><button id="close" aria-label="Закрыть">×</button></div>
     <div id="content"></div>
     <div id="actions"></div>
   </dialog>
   <script type="module">
-    import('./sample.js?v=free-company-alpha1').catch(error => {
-      document.getElementById('screen').innerHTML =
-        '<p class="loading">Не удалось загрузить кампанию. Обнови страницу и проверь соединение.</p>';
+    const retry = document.getElementById('arrival-retry');
+    retry.onclick = () => location.reload();
+    import('./sample.js?v=mobile2').catch(error => {
+      document.getElementById('arrival-message').textContent = 'Не удалось загрузить кампанию. Проверь соединение.';
+      document.getElementById('arrival-progress').hidden = true;
+      retry.hidden = false;
       console.error(error);
     });
   </script>

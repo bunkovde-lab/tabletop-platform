@@ -1,0 +1,12 @@
+@media (max-width: 600px) and (orientation: portrait) {
+  body.rig-lab {
+    grid-template: minmax(140px,42dvh) minmax(0,1fr) / minmax(0,1fr);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .rig-lab main { grid-row: 1; min-width: 0; background: #1c1714; }
+  .rig-lab aside { grid-row: 2; min-width: 0; border: 0; border-top: 1px solid #72614e; overscroll-behavior: contain; }
+  .rig-lab :is(button,select,input) { font-size: 16px; min-height: 44px; }
+  .rig-lab input[type=checkbox] { min-height: 24px; }
+  .rig-lab .pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .rig-lab #metrics { max-height: 4em; overflow: auto; }
+}
