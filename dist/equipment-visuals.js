@@ -1,4 +1,4 @@
-import {CATALOG,itemSpec} from './shop.js?v=classic-armory';
+import {CATALOG,itemSpec} from './shop.js?v=expedition1';
 // Presentation only. Unknown visual IDs always fall back to the actual item type.
 export const EQUIPMENT_VISUALS=Object.fromEntries(CATALOG.map(item=>[item.id,{slot:item.slot,shape:item.slot==='weapon'?(item.role==='retiarius'?'trident':item.id==='sica'?'curved-sword':item.id==='cleaver'?'cleaver':'gladius'):item.slot==='offhand'?(item.role==='retiarius'?'net':item.id==='buckler'?'round-shield':item.id==='tower'?'tower-shield':'oval-shield'):item.slot,material:'worn-metal'}]));
 export function visualLoadout(school,f){

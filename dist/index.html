@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="arrival.css?v=mobile2">
   <link rel="stylesheet" href="phone.css?v=mobile2">
   <link rel="stylesheet" href="hero.css?v=armory">
+  <link rel="stylesheet" href="expedition.css?v=1">
 </head>
 <body>
   <header>
@@ -44,6 +45,8 @@
       <button data-view="settlement"><img class="campaign-icon" src="assets/campaign-ui/marker-city.webp" alt="">Поселение</button>
       <button data-view="school"><img class="campaign-icon" src="assets/campaign-ui/icon-camp.webp" alt="">Лагерь</button>
       <button data-view="journal"><img class="campaign-icon" src="assets/campaign-ui/icon-contract.webp" alt="">Журнал</button>
+      <button id="road-event" hidden>Дорожная встреча</button>
+      <button data-view="contracts"><img class="campaign-icon" src="assets/campaign-ui/icon-contract.webp" alt="">Поручения</button>
       <button id="day">Следующий день</button>
     </div>
   </footer>
@@ -55,7 +58,7 @@
   <script type="module">
     const retry = document.getElementById('arrival-retry');
     retry.onclick = () => location.reload();
-    import('./sample.js?v=armory').catch(error => {
+    import('./sample.js?v=expedition1').catch(error => {
       document.getElementById('arrival-message').textContent = 'Не удалось загрузить кампанию. Проверь соединение.';
       document.getElementById('arrival-progress').hidden = true;
       retry.hidden = false;

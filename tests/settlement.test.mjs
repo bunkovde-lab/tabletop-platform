@@ -12,7 +12,7 @@ for(const a of ARENAS){
  assert.equal(info.arena.id,a.id);
  assert(existsSync(new URL('../dist/'+info.art,import.meta.url)));
  assert(html.includes(info.point.name));
- assert.equal(services.length,8);
+ assert.equal(services.length,9);
  for(const service of services)assert(html.includes(service.attr));
  assert.equal((html.match(/data-select=/g)||[]).length,s.state.roster.length);
  assert(html.includes('data-do="settlement-map"'));
@@ -23,4 +23,4 @@ for(const a of ARENAS){
 }
 const old=s.export();assert(!settlementView({school:{state:{circuit:{location:'kard'}}},selected:'',canvas:()=>''}).includes('data-extra="recruit"'));assert.deepEqual(s.export(),old);
 s.state.roster[0].name='<img src=x onerror=alert(1)>';assert(!render().includes('<img src=x'));
-console.log('Settlement: 3 real destinations, 8 existing service actions, asset paths, save roundtrip, no side effects, escaped roster names PASS');
+console.log('Settlement: 3 arena destinations, 9 existing service actions, asset paths, save roundtrip, no side effects, escaped roster names PASS');

@@ -1,8 +1,8 @@
-import {CATALOG,SLOTS} from './shop.js?v=classic-armory';
+import {CATALOG,SLOTS} from './shop.js?v=expedition1';
 import {CLASSIC_BODY} from './classic-loadout.js';
 import {armoryIcon} from './armory-icons.js';
-import {INJURY_LABELS} from './battle-consequences.js?v=classic-armory';
-import {escapeText} from './company-ui.js?v=classic-armory';
+import {INJURY_LABELS} from './battle-consequences.js?v=expedition1';
+import {escapeText} from './company-ui.js?v=expedition1';
 import {EffectPool} from './animation/effect-pool.js?v=1.1.1-r2';
 import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=classic-armory';
 import {PaintedFighter} from './folmer-rig.js?v=classic-armory';
@@ -11,11 +11,11 @@ import {installBattleUI} from './folmer-ui.js?v=mobile2';
 import {RIG_ART} from './visual-loadout.js?v=classic-armory';
 import {coverFrame,lockOverlay,mayResume} from './tablet-ui.js?v=1.1.1-r2';
 import {SurrenderConfirmation} from './surrender.js?v=1.1.1-r2';
-import { ARENAS } from './journey.js?v=1.1.1-r2';
-import { TRAITS,TALENTS,CUP_ROUNDS,CUP_BONUS } from './progression.js?v=1.1.1-r2';
+import { ARENAS } from './journey.js?v=expedition1';
+import { TRAITS,TALENTS,CUP_ROUNDS,CUP_BONUS } from './progression.js?v=expedition1';
 import { Duel } from './folmer-combat.js?v=1.1.1-r2';
-import { Campaign } from './campaign.js?v=classic-armory';
-import { ROLES,CONTRACTS } from './school.js?v=classic-armory';
+import { Campaign } from './campaign.js?v=expedition1';
+import { ROLES,CONTRACTS } from './school.js?v=expedition1';
 const campaign=new Campaign();
 const $=id=>document.getElementById(id);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -206,7 +206,7 @@ function finish(e){
   const a=duel.fighters[0],b=duel.fighters[1];$('result-detail').innerHTML=`<div class="reward-row"><strong>+${result.income} ден.</strong><strong>+${result.fame} славы</strong><strong>+${result.xp} опыта</strong></div>${result.rewardSuppressed?'<p class="surrender-result">При добровольной сдаче награда, опыт и слава не начисляются. Уплаченный взнос не возвращается. Повреждения и ограничения дня сохранены.</p>':result.surrendered?'<p class="surrender-result">Этот бой начат до обновления и рассчитан по прежним условиям. В новых боях сдача не оплачивается.</p>':''}<p>Гонорар ${result.appearance} · премия ${result.prize} · публика ${result.spectacle}</p>${result.stake?`<p>Ставка ${result.stake} ден. · выплата ${result.stakePayout} ден.</p>`:''}<p>${escapeText(names[0])}: ${a.hits} попаданий · ${a.blocks} блоков. ${escapeText(names[1])}: ${b.hits} попаданий · ${b.blocks} блоков.</p>${result.wear.length?'<p>Износ: '+result.wear.map(item=>escapeText(item.name)+' −'+item.loss+'% ('+item.condition+'%)').join(' · ')+'</p>':''}${result.leveled?'<p class="ready-badge">Новый уровень: '+result.level+'! В убежище можно выбрать характеристики и доступные перки.</p>':''}${result.arenaTrophy?'<p class="cup-result">ЗНАК АРЕНЫ «'+result.arenaTrophy.name+'»: ещё +'+result.arenaTrophy.gold+' ден. и +'+result.arenaTrophy.fame+' славы!</p>':''}${result.leagueUpdate?'<p class="league-result">Лига школ · сезон '+result.leagueUpdate.season+': '+(result.leagueUpdate.limited?'дневной лимит достигнут': '+'+result.leagueUpdate.points+' очк. · всего '+result.leagueUpdate.total+(result.leagueUpdate.rivalChange?' · '+result.leagueUpdate.rivalName+': '+(result.leagueUpdate.rivalChange>0?'+':'')+result.leagueUpdate.rivalChange+' очк.':''))+'</p>':''}${result.sponsorUpdate?'<p class="sponsor-result">Спонсор: '+result.sponsorUpdate.title+' · '+result.sponsorUpdate.progress+' / '+result.sponsorUpdate.target+(result.sponsorUpdate.ready?' · задание выполнено!':'')+'</p>':''}${result.tournament?'<p class="cup-result">'+(result.tournament.champion?'КУБОК ЗАВОЁВАН! Ещё +'+CUP_BONUS.gold+' ден. и +'+CUP_BONUS.fame+' славы.':result.tournament.status==='lost'?'Попытка завершена. Новая запись — завтра.':'Раунд пройден. Следующий — со следующего дня.')+'</p>':''}`;
   $('app').classList.add('has-result');if(cinema)toggleCinema();openModal('result');
 }
-function leaveResult(offers=false){if(location.pathname.endsWith('/battle.html')){closeModal();campaign.afterBattle();location.href=offers?'index.html#arena':'index.html';return;}const cup=campaign.school.state.lastResult?.tournament;closeModal();campaign.afterBattle();if(offers)campaign.show(cup?'cup':'offers');}
+function leaveResult(offers=false){if(location.pathname.endsWith('/battle.html')){closeModal();campaign.afterBattle();location.href=campaign.school.state.lastResult?.expeditionId?'index.html#contracts':offers?'index.html#arena':'index.html';return;}const cup=campaign.school.state.lastResult?.tournament;closeModal();campaign.afterBattle();if(offers)campaign.show(cup?'cup':'offers');}
 function requestSurrender(){if(modal||campaign.view!=='arena'||duel.phase!=='fighting')return;const prompt=new SurrenderConfirmation(duel);if(!prompt.open())return;surrenderPrompt=prompt;scene.sound.pauseAll();openModal('surrender');campaign.checkpoint(duel);}
 function confirmSurrender(){if(modal!=='surrender'||!surrenderPrompt)return;const prompt=surrenderPrompt;surrenderPrompt=null;const confirmed=prompt.confirm();closeModal();if(confirmed)campaign.checkpoint(duel);}
 function openModal(kind){modalEpoch=focusEpoch;if(modal==='surrender'&&kind!=='surrender')return;if(duel.phase==='fighting'&&!duel.paused){duel.togglePause();modalPaused=true;scene.sound.pauseAll();}else modalPaused=false;modal=kind;lockOverlay('dialog-backdrop');$('dialog-backdrop').hidden=false;$('result-dialog').hidden=kind!=='result';$('info-dialog').hidden=kind!=='info';$('surrender-dialog').hidden=kind!=='surrender';const focus=kind==='result'?'rematch':kind==='surrender'?'cancel-surrender':'close-info';setTimeout(()=>{if(modal===kind)$(focus).focus();},30);syncUI();}

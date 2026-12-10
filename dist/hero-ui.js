@@ -1,9 +1,10 @@
-import {STAT_NAMES,ROLES} from './school.js?v=classic-armory';
-import {BACKGROUNDS} from './recruits.js';
-import {TRAITS,TALENTS} from './progression.js';
-import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=classic-armory';
-import {perkStatus} from './interface-extras.js?v=classic-armory';
-import {escapeText as e} from './company-ui.js?v=classic-armory';
+import {BRANCH_TALENTS,PERK_PATHS} from './perk-branches.js';
+import {STAT_NAMES,ROLES} from './school.js?v=expedition1';
+import {BACKGROUNDS} from './recruits.js?v=expedition1';
+import {TRAITS,TALENTS,ALL_TALENTS} from './progression.js?v=expedition1';
+import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=expedition1';
+import {perkStatus} from './interface-extras.js?v=expedition1';
+import {escapeText as e} from './company-ui.js?v=expedition1';
 import {armoryIcon,slotIcon} from './armory-icons.js';
 
 const labelSlot = (fighter,slot) => slot==='offhand' ?
@@ -24,16 +25,17 @@ function silhouette(school,fighter,canvas,headPicker) {
 }
 
 function inventory(school,{trader,category,quality,availableOnly,compatibleOnly,fighter}) {
-  const offers=trader?CATALOG.flatMap(item=>QUALITIES.map(q=>school.shopOffer(item.id,q.id))):
+  const offers=trader?CATALOG.flatMap(item=>QUALITIES.map(q=>school.shopOffer(item.id,q.id,true))):
     school.state.inventory.map(item=>({...itemSpec(item),item}));
   const visible=offers.filter(item=>(category==='all'||item.slot===category)&&
     (quality==='all'||item.quality===quality)&&
-    (!trader||!availableOnly||(!item.sold&&!item.locked))&&
+    (!trader||item.listed&&(!availableOnly||(!item.sold&&!item.locked)))&&
     (!compatibleOnly||item.role==='all'||item.role===fighter.role));
   const options=(entries,current)=>entries.map(([id,label])=>
     `<option value="${id}"${id===current?' selected':''}>${label}</option>`).join('');
+  const market=school.worldMarket();
   return `<section class="alpha-panel hero-inventory"><div class="alpha-heading">
-    <h2>${trader?'Торговец':'Кладовая компании'}</h2>
+    <h2>${trader?e(market?.market||'Полевой лагерь'):'Кладовая компании'}</h2>
     <button data-do="toggle-trader">${trader?'К кладовой':'К торговцу'}</button>
     </div><div class="hero-filters">
       <label>Категория<select id="category">${options([['all','Все'],...Object.entries(SLOTS)],category)}</select></label>
@@ -41,7 +43,7 @@ function inventory(school,{trader,category,quality,availableOnly,compatibleOnly,
       <label class="hero-check"><input id="compatible-only" type="checkbox"${compatibleOnly?' checked':''}> Подходит герою</label>
       ${trader?`<label class="hero-check"><input id="available-only" type="checkbox"${availableOnly?' checked':''}> В продаже</label>`:''}
     </div>
-    <p class="alpha-muted">${visible.length} / ${offers.length} · ${trader?'Казна '+school.state.gold+' ден.':'Общий инвентарь'}</p>
+    <p class="alpha-muted">${visible.length} / ${offers.length} · ${trader?(market?'Казна '+school.state.gold+' ден. · поставка через '+(3-(school.state.day-1)%3)+' дн.':'В этой точке нет торговли.'):'Общий инвентарь'}</p>
     <div class="hero-items">${visible.map(item=>{
       const owner=item.item&&school.state.roster.find(member=>Object.values(member.equipment).includes(item.item.id));
       const status=item.sold?'Продано':item.locked?'Слава '+item.fame:owner?'Надето · '+owner.name:'';
@@ -56,7 +58,7 @@ function overview(school,fighter){
   const profile=school.profile(fighter);
   const origin=BACKGROUNDS.find(background=>background.id===fighter.background);
   const traitNames=[fighter.trait,fighter.quirk].filter(Boolean).map(id=>e(TRAITS[id]?.name));
-  const learned=TALENTS.filter(perk=>fighter.talents.includes(perk.id));
+  const learned=ALL_TALENTS.filter(perk=>fighter.talents.includes(perk.id));
   const stats=Object.entries(STAT_NAMES).map(([id,label])=>[label,fighter.stats[id]]);
   const effects=[
     ['Урон','×'+profile.damageScale.toFixed(2)],['Темп','×'+(1/profile.tempo).toFixed(2)],
@@ -74,17 +76,18 @@ function overview(school,fighter){
 }
 
 function skills(school,fighter){
-  return `<section class="alpha-panel hero-perks"><div class="alpha-heading">
-    <h2>Перки и навыки</h2><button data-do="folmer-build">Трактаты, магия и мутации</button></div>
-    <p>Свободных очков: ${school.talentPoints(fighter)}</p>
-    ${[...new Set(TALENTS.map(perk=>perk.tier))].map(tier=>`<h3>Ступень ${tier}</h3><div class="hero-perk-tier">
-      ${TALENTS.filter(perk=>perk.tier===tier).map(perk=>{
-        const status=perkStatus(school,fighter,perk);
-        return `<button data-perk="${perk.id}" class="hero-perk ${status.state}"><strong>${e(perk.name)}</strong><small>${e(status.label)}</small></button>`;
-      }).join('')}</div>`).join('')}
-  </section>`;
+ const card=perk=>{
+  const status=perkStatus(school,fighter,perk);
+  return `<button data-perk="${perk.id}" class="hero-perk ${status.state}"><strong>${e(perk.name)}</strong><small>${e(status.label)}</small></button>`;
+ };
+ return `<section class="alpha-panel hero-perks"><div class="alpha-heading">
+   <h2>Перки и навыки</h2><button data-do="folmer-build">Трактаты, магия и мутации</button></div>
+   <p>Свободных очков: ${school.talentPoints(fighter)}</p>
+   ${Object.entries(PERK_PATHS).map(([id,path])=>`<h3>${path.name}</h3><p>${path.detail}</p><div class="hero-perk-tier">${BRANCH_TALENTS.filter(perk=>perk.branch===id).map(card).join('')}</div>`).join('')}
+   <details><summary>Общие перки и приёмы школ</summary>
+   ${[...new Set(TALENTS.map(perk=>perk.tier))].map(tier=>`<h3>Ступень ${tier}</h3><div class="hero-perk-tier">${TALENTS.filter(perk=>perk.tier===tier).map(card).join('')}</div>`).join('')}
+   </details></section>`;
 }
-
 export function heroView(options) {
   const {school,fighter,canvas,headPicker,selectBar,tab}=options;
   const max=school.maxHp(fighter);

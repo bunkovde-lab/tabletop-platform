@@ -37,7 +37,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=armory',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=expedition1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -73,9 +73,9 @@ async function run() {
 
       await navigate('gear');
       await page.locator('[data-hero-tab=skills]').tap();
-      assert.equal(await page.locator('.hero-perk-tier:visible').count(),6);
-      assert.equal(await page.locator('.hero-perk').count(),18);
-      await page.locator('.hero-perk').last().tap();
+      assert.equal(await page.locator('.hero-perk-tier:visible').count(),4);
+      assert.equal(await page.locator('.hero-perk').count(),30);
+      await page.locator('.hero-perk:visible').last().tap();
       await page.locator('#modal[open]').waitFor();
       await close();
       await screen('gear').evaluate(node=>node.scrollTop=0);

@@ -206,7 +206,7 @@ async function main() {
       const settlement=game.locator('footer [data-view=settlement]');
       await settlement.click();
       await game.locator('.settlement-screen').waitFor();
-      assert.equal(await game.locator('.settlement-service').count(),8);
+      assert.equal(await game.locator('.settlement-service').count(),9);
       await game.locator('.settlement-service[data-do=settlement-market]').click();
       assert.equal(await game.locator('#fighter-face').inputValue(),'face_merek');
       await settlement.click();

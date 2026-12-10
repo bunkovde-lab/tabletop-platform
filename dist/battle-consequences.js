@@ -1,4 +1,4 @@
-import {itemSpec} from './shop.js?v=classic-armory';
+import {itemSpec} from './shop.js?v=expedition1';
 
 export const INJURY_LABELS = {
   head: 'голова',
