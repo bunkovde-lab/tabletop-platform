@@ -68,7 +68,7 @@ const TACTICS = {
 };
 const CHAMPIONS = {
   aurelia:['rhegan','Рейган «Кузнечный молот»','merek','murmillo','attack'],
-  lyssa:['mora','Мора «Голос Прилива»','nara','retiarius','balance'],
+  lyssa:['mora','Мора «Голос Прилива»','nara','retiarius','attack'],
   vesper:['torv','Торв «Глухая башня»','soren','murmillo','guard'],
 };
 const ROAD_FIGHTERS = {
@@ -121,8 +121,17 @@ export function arenaOpponent(school, arenaId, contract) {
   const result = createOpponent(school,fighter,arenaId,rank,renown,'arena-'+fighter[0]);
   result.profile.damageScale *= contract.scale;
   result.profile.maxHp = Math.round(result.profile.maxHp*(.85+contract.scale*.15));
+  if (contract.id==='champion') {
+    result.profile.boss='lion';
+    if (arenaId==='vesper') {
+      // The tower shield and guard already make Torv the hardest target to hit.
+      // Avoid stacking their full effective health with title-level burst damage.
+      result.profile.maxHp=Math.round(result.profile.maxHp*.84);
+      result.profile.damageScale*=.68;
+      result.profile.blockBonus=Math.min(.21,result.profile.blockBonus);
+    }
+  }
   result.profile.hp = result.profile.maxHp;
-  if (contract.id==='champion') result.profile.boss='lion';
   return result;
 }
 

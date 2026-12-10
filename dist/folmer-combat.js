@@ -3,6 +3,10 @@ export const TARGETS={head:{name:'Голова',icon:0,accuracy:.76,damage:1.13}
 export const STYLES={attack:{name:'Атака',icon:4,interval:.85,damage:1.12,guard:-.08},balance:{name:'Баланс',icon:5,interval:1,damage:1,guard:0},guard:{name:'Защита',icon:6,interval:1.24,damage:.9,guard:.13}};
 export const PACES={slow:{name:'Размеренный',icon:7,interval:1.25,cost:.8,regen:6},normal:{name:'Обычный',icon:8,interval:1,cost:1,regen:4},fast:{name:'Высокий',icon:9,interval:.76,cost:1.35,regen:2.5}};
 const ENEMY_TARGETS=['head','body','arms','legs'];
+function enemyTarget(roll,preferred){
+ if(!Object.hasOwn(TARGETS,preferred))return ENEMY_TARGETS[Math.floor(roll*4)];
+ return roll<.5?preferred:ENEMY_TARGETS[Math.floor((roll-.5)*8)];
+}
 const tacticsFor=(duel,f,index)=>index===0?duel.folmer:f.profile.arenaTactics;
 const paceFor=(duel,f,index)=>{
  const preferred=tacticsFor(duel,f,index)?.pace;
@@ -30,10 +34,7 @@ export class Duel extends LegacyDuel{
  });if(this.fighters.some(f=>f.hp<=0))this.finish(this.fighters[0].hp>0?0:1,'submission');}
  resolve(i,inRange){
   const f=this.fighters[i],e=this.fighters[1-i];
-  const preferred=f.profile.arenaTactics?.target;
-  const roll=i===0?0:this.rng.next();
-  const zone=i===0?this.folmer.target:roll<.5&&Object.hasOwn(TARGETS,preferred)
-   ?preferred:ENEMY_TARGETS[Math.floor((Object.hasOwn(TARGETS,preferred)?roll*2-1:roll)*4)];
+  const zone=i===0?this.folmer.target:enemyTarget(this.rng.next(),f.profile.arenaTactics?.target);
   const target=TARGETS[zone];
   if(!inRange||f.stun>0||this.rng.next()>clamp(target.accuracy+e.zones.legs*.025-f.zones.arms*.025,.45,.99)){e.dodge=1;this.emit('miss',{i,target:1-i,zone});return;}
   const before=this.events.length,damageScale=f.damageScale;f.damageScale*=target.damage;super.resolve(i,true);f.damageScale=damageScale;
