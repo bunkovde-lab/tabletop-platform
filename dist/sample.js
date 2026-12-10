@@ -1,6 +1,6 @@
 import {arenaOffers,opponentPortrait,opponentSummary} from './arena-ui.js';
 import {upgradePickers} from './pickers.js';
-import {contractBoard,expeditionCamp,regionalStanding} from './expedition-ui.js';
+import {contractBoard,regionalStanding} from './expedition-ui.js';
 import {WORLD_POINTS} from './world-map-data.js?v=expedition1';
 import {library} from './animation/library.js?v=classic-armory';
 import {heroView} from './hero-ui.js?v=arena1';
@@ -15,7 +15,7 @@ import {campaignMapView,routeStatus} from './campaign-map.js?v=expedition1';
 import {settlementView} from './settlement-ui.js?v=expedition1';
 import {MANUALS} from './company-knowledge.js';
 import {campHub} from './camp-hub.js';
-import {campView, companyView, creatorView, escapeText, journalView, menuView, rosterPicker} from './company-ui.js?v=arena1';
+import {companyView, creatorView, escapeText, journalView, menuView, rosterPicker} from './company-ui.js?v=arena1';
 const $=id=>document.getElementById(id),e=escapeText;
 const sectionsToggle = $('sections-toggle');
 const secondarySections = $('secondary-sections');

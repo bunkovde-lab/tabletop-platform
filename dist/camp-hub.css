@@ -33,3 +33,12 @@
 .camp-works .alpha-page{padding:4px;max-width:100%}
 @media(max-width:520px){.camp-hub{padding:5px;gap:5px}.camp-top{grid-template-columns:minmax(0,1fr)}.camp-alert{grid-template-columns:minmax(0,1fr) auto;align-items:center}.camp-alert h2{grid-column:1/-1}.camp-alert p{grid-column:1}.camp-alert button{grid-column:2;grid-row:2 / span 2}.camp-scene{min-height:340px;aspect-ratio:1}.camp-hub .camp-hotspot{padding:4px;font-size:11px;gap:3px}.camp-hotspot img{width:18px;height:18px}.camp-bottom{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}.camp-frame{padding:7px}.camp-contract small{display:none}.camp-hub h2{font-size:15px}.camp-zone p{font-size:12px}}
 @media(min-width:800px){.camp-top{grid-template-columns:2fr 1fr}.camp-faces button{flex-basis:85px}}
+
+/* Keep the camp brand and resource row readable on portrait screens. */
+@media (max-width:720px) and (orientation:portrait){
+ body:has(#screen[data-view=school]) > header{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto;gap:2px 5px;padding:4px 6px}
+ body:has(#screen[data-view=school]) > header .campaign-brand{display:block;grid-column:1;grid-row:1;font-family:Roman,serif;font-size:17px;color:#e9cda2}
+ body:has(#screen[data-view=school]) > header #resources{grid-column:1;grid-row:2;flex-wrap:wrap}
+ body:has(#screen[data-view=school]) > header #system{grid-column:2;grid-row:1 / span 2}
+ body:has(#screen[data-view=school]){grid-template-rows:auto minmax(0,1fr) auto}
+}

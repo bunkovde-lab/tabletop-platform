@@ -43,3 +43,7 @@
 ## Афиша арены
 
 [Задача #21](https://github.com/bunkovde-lab/tabletop-platform/issues/21). Карточки боёв и характеристики соперника строит `dist/arena-ui.js`. Блок состояния в выборе бойцов включается на арене через `showCondition`. Фоновый цвет журнала, лагеря и поручений задаёт `--alpha-panel` в `dist/alpha.css`.
+
+## UI-CAMP-001 · рабочая ветка
+
+Задача [#25](https://github.com/bunkovde-lab/tabletop-platform/issues/25), ветка `ui/camp-hub-portrait`. Лагерь становится основным экраном кампании; новый модуль `dist/camp-hub.js`, стили `dist/camp-hub.css`, переходы через `dist/sample.js`, меню `dist/index.html`, сценарий `tests/browser/company.cjs`. Сохранение не меняется. До приёмки используются имеющиеся фон refuge и иконки campaign-ui; отдельный чистый AI-фон, новые текстуры и визуальная проверка ещё нужны. PR #24 по аренам может пересекаться в sample.js; перед слиянием сохранить обе стороны.

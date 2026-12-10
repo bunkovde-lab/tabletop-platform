@@ -49,6 +49,7 @@ async function run() {
       await capture('creator');
       await button('Основать компанию').click();
       await screen('school').waitFor();
+      await checkWidth();
       await capture('camp-hub');
       await openSection('map');
       await screen('map').waitFor();
