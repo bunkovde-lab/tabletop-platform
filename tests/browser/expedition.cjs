@@ -17,9 +17,8 @@ async function run(){
    await p.locator('#screen[data-view=school]').waitFor();
    const screen=id=>p.locator('#screen[data-view='+id+']');
    const nav=async id=>{
-    const target=p.locator('button[data-view='+(id==='map'?'settlement':id)+']');
-    if(!await target.isVisible())await p.locator('#sections-toggle').click();
-    await target.click();if(id==='map'){await screen('settlement').waitFor();await p.locator('.settlement-top [data-do=settlement-map]').click();}await screen(id).waitFor();
+    const target=p.locator('button[data-view='+(['map','contracts'].includes(id)?'settlement':id)+']');
+    await target.click();if(id==='map'){await screen('settlement').waitFor();await p.locator('.settlement-top [data-do=settlement-map]').click();}if(id==='contracts'){await screen('settlement').waitFor();await p.locator('.local-pin[data-local-service=jobs]').click();}await screen(id).waitFor();
    };
    await nav('contracts');
    await p.locator('[data-world-action=accept][data-id=sealed]').click();

@@ -30,10 +30,10 @@ async function run() {
       };
       const close = () => page.locator('#close').tap();
       const navigate = async name => {
-        const section = page.locator('button[data-view='+(name==='map'?'settlement':name)+']');
-        if (!await section.isVisible()) await page.locator('#sections-toggle').tap();
+        const section = page.locator('button[data-view='+(['map','contracts'].includes(name)?'settlement':name)+']');
         await section.tap();
         if(name==='map'){await screen('settlement').waitFor();await page.locator('.settlement-top [data-do=settlement-map]').tap();}
+        if(name==='contracts'){await screen('settlement').waitFor();await page.locator('.local-pin[data-local-service=jobs]').tap();}
         await screen(name).waitFor();
       };
       async function inFrame(locator) {
@@ -48,7 +48,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=local-map1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=day-nav1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -96,6 +96,8 @@ async function run() {
       assert.equal(contrast,true);
       await capture('roster');
       assert.equal(await page.locator('footer > button').count(),5);
+      assert.equal(await page.locator('footer > #day').isVisible(),true);
+      assert.equal(await page.locator('#sections-toggle,footer [data-view=contracts]').count(),0);
       assert.equal(await page.locator('footer [data-view=gear], footer [data-view=skills]').count(),0);
       await roster.last().tap();
       await screen('gear').waitFor();

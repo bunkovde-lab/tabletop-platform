@@ -1,11 +1,8 @@
 /* Shared graphite surfaces and compact campaign chrome. */
-#sections-toggle { display: none; }
 body:has(#campaign-loader) > :is(header,footer) { display: none; }
 body:has(#campaign-loader) { grid-template-rows: minmax(0,1fr); }
-#secondary-sections { display: contents; }
 body:has(#screen) > footer { position: relative; overflow: visible; z-index: 9; }
 body:has(#screen) > footer :is(button,[data-view]) { min-width: 0; }
-body:has(#screen) > footer #secondary-sections button { width: 100%; }
 #system > :first-child { display: none; }
 #resources .alpha-event img { display: none; }
 
@@ -47,16 +44,6 @@ body:has(#screen) > footer #secondary-sections button { width: 100%; }
     font-size: 12px; line-height: 1.1; justify-content: center;
   }
   body:has(#screen) > footer .campaign-icon { width: 21px; height: 21px; }
-  #sections-toggle > span { height: 21px; font: bold 21px/16px system-ui; letter-spacing: .08em; }
-  body > footer #sections-toggle.section-active { background-image: url(assets/campaign-ui/button-active.webp) !important; }
-  #secondary-sections {
-    display: none; position: absolute; inset: auto 5px calc(100% + 5px); padding: 8px;
-    background: #231e1a; border: 1px solid #8e7350; border-radius: 6px; box-shadow: 0 -8px 32px #000a;
-    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; max-height: 65dvh; overflow: auto;
-  }
-  #sections-toggle[aria-expanded=true] + #secondary-sections { display: grid; }
-  body:has(#screen) > footer #secondary-sections button { justify-content: start; text-align: left; padding: 6px 9px; min-height: 46px; }
-  #secondary-sections #day { grid-column: 1/-1; }
   body:has(#screen:is([data-view=menu],[data-view=creator])) > :is(header,footer) { display: none; }
 
   #screen :is(.toolbar,.filters) { gap: 6px; padding: 7px 9px; }

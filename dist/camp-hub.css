@@ -56,10 +56,6 @@ body:has(#screen) > footer{display:grid;grid-template-columns:repeat(5,minmax(0,
 body:has(#screen) > footer > button{display:flex;min-height:48px;min-width:0;padding:3px 1px;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;background:#201812 url(assets/camp-ui/button.webp) center/100% 100%;color:#efdbb8;font-size:clamp(10px,1.55vw,14px);white-space:nowrap}
 body:has(#screen) > footer > button[aria-current=page]{background-image:url(assets/camp-ui/button-active.webp);box-shadow:0 0 8px #d9a04a55}
 body:has(#screen) > footer .campaign-icon{width:25px;height:25px;object-fit:contain}
-#sections-toggle{display:flex}
-#secondary-sections{display:none;position:absolute;inset:auto 5px calc(100% + 5px) auto;width:min(360px,calc(100% - 10px));padding:8px;max-height:65dvh;overflow:auto;background:#231d18;border:1px solid #95764f;border-radius:5px;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;box-shadow:0 -6px 24px #000a}
-#sections-toggle[aria-expanded=true]+#secondary-sections{display:grid}
-#secondary-sections #day{grid-column:1/-1}
 @media(max-width:520px){.camp-scene{min-height:0;aspect-ratio:3/2}.camp-hub .camp-hotspot{min-height:38px;font-size:10px;padding:2px 4px}.camp-scene-heading h1{font-size:15px}.camp-scene-heading small{font-size:10px}.camp-hub .camp-hotspot img{width:16px;height:16px}body:has(#screen)>footer .campaign-icon{width:22px;height:22px}}
 @media(max-width:360px){body:has(#screen)>footer{gap:2px;padding:3px 2px}body:has(#screen)>footer>button{font-size:9px}}
 
@@ -101,3 +97,8 @@ body:has(#screen) .settlement-screen button.local-pin{display:flex;flex-directio
 .local-details{margin-top:14px}
 .campaign-map-heading .local-map-return{min-height:44px;display:flex;margin:5px 0;font-size:13px;padding:5px 10px}
 @media(max-width:360px){.local-plan{gap:4px;padding:4px}.local-pin img{width:26px;height:26px}}
+
+/* End turn is the fifth fixed action; text wraps inside narrow mobile buttons. */
+body:has(#screen)>footer>#day{white-space:normal;text-align:center;font-size:clamp(10px,1.8vw,14px);line-height:1.12}
+body:has(#screen)>footer>#day>span{max-width:100%;overflow-wrap:normal}
+body>header #resources #road-event img{display:inline-block}

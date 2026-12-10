@@ -12,14 +12,14 @@
   <link rel="stylesheet" href="settlement.css?v=ui005">
   <link rel="stylesheet" href="alpha.css?v=arena1">
   <link rel="stylesheet" href="arrival.css?v=mobile2">
-  <link rel="stylesheet" href="phone.css?v=mobile2">
+  <link rel="stylesheet" href="phone.css?v=day-nav1">
   <link rel="stylesheet" href="hero.css?v=perks1">
   <link rel="stylesheet" href="expedition.css?v=1">
   <link rel="stylesheet" href="interaction.css?v=2">
   <link rel="stylesheet" href="roster.css?v=2">
   <link rel="stylesheet" href="arena-board.css?v=2">
   <link rel="stylesheet" href="perk-tree.css?v=1">
-  <link rel="stylesheet" href="camp-hub.css?v=5">
+  <link rel="stylesheet" href="camp-hub.css?v=6">
 </head>
 <body>
   <header>
@@ -46,12 +46,7 @@
     <button data-view="company"><img class="campaign-icon" src="assets/camp-ui/icon-company.webp" alt="">Отряд</button>
     <button data-view="arena"><img class="campaign-icon" src="assets/camp-ui/icon-arena.webp" alt="">Арена</button>
     <button data-view="settlement" aria-label="Карта"><img class="campaign-icon" src="assets/campaign-ui/icon-map.webp" alt="">Карта</button>
-    <button id="sections-toggle" aria-expanded="false" aria-controls="secondary-sections"><span aria-hidden="true">···</span>Ещё</button>
-    <div id="secondary-sections">
-      <button id="road-event" hidden>Дорожная встреча</button>
-      <button data-view="contracts"><img class="campaign-icon" src="assets/campaign-ui/icon-contract.webp" alt="">Поручения</button>
-      <button id="day">Следующий день</button>
-    </div>
+    <button id="day" aria-label="Следующий день"><img class="campaign-icon" src="assets/camp-ui/icon-day.webp" alt=""><span>Следующий день</span></button>
   </footer>
   <dialog id="modal" aria-labelledby="title">
     <div class="dialog-heading"><h2 id="title"></h2><button id="close" aria-label="Закрыть">×</button></div>
@@ -61,7 +56,7 @@
   <script type="module">
     const retry = document.getElementById('arrival-retry');
     retry.onclick = () => location.reload();
-    import('./sample.js?v=local-map1').catch(error => {
+    import('./sample.js?v=day-nav1').catch(error => {
       document.getElementById('arrival-message').textContent = 'Не удалось загрузить кампанию. Проверь соединение.';
       document.getElementById('arrival-progress').hidden = true;
       retry.hidden = false;

@@ -28,7 +28,6 @@ async function run() {
       const screen = view => page.locator('#screen[data-view='+view+']');
       const nav = view => page.locator('button[data-view='+(view==='map'?'settlement':view)+']');
       const openSection = async view => {
-        if (!await nav(view).isVisible()) await page.locator('#sections-toggle').click();
         await nav(view).click();
         if(view==='map'){await screen('settlement').waitFor();await page.locator('.settlement-top [data-do=settlement-map]').click();}
       };
@@ -102,10 +101,12 @@ async function run() {
       await page.reload();
       await screen('school').waitFor();
       assert.equal((await readSave()).gold, settled.gold);
-      if(!await page.locator('#day').isVisible())await page.locator('#sections-toggle').click();
+      assert.equal(await page.locator('footer > #day').isVisible(),true);
+      const dayBefore=(await readSave()).day;
       await page.locator('#day').click();
       await page.locator('#modal[open]').waitFor();
       assert.match(await page.locator('#content').textContent(), /Жалование/);
+      assert.equal((await readSave()).day,dayBefore+1);
       await page.locator('#close').click();
       await openSection('journal');
       assert.match(await screen('journal').textContent(), /Жалование/);

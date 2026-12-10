@@ -36,3 +36,13 @@ const footerText=indexText.split('<footer')[1].split('</footer>')[0];
 assert.doesNotMatch(footerText,/data-view="(?:gear|skills)"/);
 assert.match(footerText,/data-view="company"/);
 console.log('Company navigation: portrait opens hero, selection-only pickers unchanged, no duplicate tabs.');
+
+assert.doesNotMatch(footerText,/sections-toggle|secondary-sections|data-view="contracts"/);
+assert.match(footerText,/<button id="day" aria-label="Следующий день"/);
+assert.equal((footerText.match(/<button /g)||[]).length,5);
+assert.match(html,/data-do="contracts"/);
+const campaignScript=readFileSync(new URL('../dist/sample.js',import.meta.url),'utf8');
+assert.doesNotMatch(campaignScript,/sectionsToggle|secondarySections|showSections\(/);
+assert.match(campaignScript,/school\.nextDay\(\)/);
+assert.match(campaignScript,/closest\('#road-event'\)/);
+console.log('Campaign footer: five actions, direct next day, contracts remain in camp, road event accessible.');
