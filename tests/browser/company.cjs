@@ -26,7 +26,7 @@ async function run() {
         if(response.status() >= 400 && !response.url().endsWith('/favicon.ico')) errors.push(response.url());
       });
       const screen = view => page.locator('#screen[data-view='+view+']');
-      const nav = view => page.locator('[data-view='+(view==='map'?'settlement':view)+']');
+      const nav = view => page.locator('button[data-view='+(view==='map'?'settlement':view)+']');
       const openSection = async view => {
         if (!await nav(view).isVisible()) await page.locator('#sections-toggle').click();
         await nav(view).click();

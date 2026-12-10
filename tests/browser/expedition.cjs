@@ -17,7 +17,7 @@ async function run(){
    await p.locator('#screen[data-view=school]').waitFor();
    const screen=id=>p.locator('#screen[data-view='+id+']');
    const nav=async id=>{
-    const target=p.locator('[data-view='+(id==='map'?'settlement':id)+']');
+    const target=p.locator('button[data-view='+(id==='map'?'settlement':id)+']');
     if(!await target.isVisible())await p.locator('#sections-toggle').click();
     await target.click();if(id==='map'){await screen('settlement').waitFor();await p.locator('.settlement-top [data-do=settlement-map]').click();}await screen(id).waitFor();
    };

@@ -30,7 +30,7 @@ async function run() {
       };
       const close = () => page.locator('#close').tap();
       const navigate = async name => {
-        const section = page.locator('[data-view='+(name==='map'?'settlement':name)+']');
+        const section = page.locator('button[data-view='+(name==='map'?'settlement':name)+']');
         if (!await section.isVisible()) await page.locator('#sections-toggle').tap();
         await section.tap();
         if(name==='map'){await screen('settlement').waitFor();await page.locator('.settlement-top [data-do=settlement-map]').tap();}
