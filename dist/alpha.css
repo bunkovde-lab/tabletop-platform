@@ -89,3 +89,19 @@ body:has(#screen:is([data-view=menu],[data-view=creator])) { grid-template-rows:
 @media(max-width: 600px) {
   #resources .alpha-event { min-height: 32px; }
 }
+/* Keep the route summary and travel action on screen beside the regional map. */
+@media(min-width: 901px) {
+  .campaign-map {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0,1fr);
+  }
+  .campaign-map > :is(.campaign-location,.campaign-company) {
+    overflow: auto;
+    scrollbar-color: #826344 #211910;
+  }
+  .campaign-location-art { flex-shrink: 0; }
+  .campaign-center { align-self: start; max-height: 100%; }
+  .campaign-map-viewport { flex: 0 1 auto; }
+  .campaign-route-bar { flex: 0 0 auto; }
+}
