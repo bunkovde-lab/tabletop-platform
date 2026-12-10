@@ -120,3 +120,59 @@
 @media (max-width: 350px) {
   #screen > .arena-roster { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.arena-overview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  width: min(calc(100% - 16px),884px);
+  margin: 8px auto;
+  padding: clamp(12px,3vw,22px);
+  color: #f2ddbf;
+  border: 1px solid #725d47;
+  border-radius: 6px;
+  background: #221b17;
+}
+.arena-overview-art,
+.arena-overview::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.arena-overview-art { object-fit: cover; object-position: 50% 47%; }
+.arena-overview::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(92deg,#1b1512f0,#1b151268),linear-gradient(0deg,#1b1512eb,transparent 85%);
+}
+.arena-overview-text h1 { margin: 0; font-size: clamp(24px,6vw,38px); }
+.arena-overview-text p { margin: 4px 0; font-weight: 650; }
+.arena-overview-text small { color: #e9d8c0; }
+.arena-overview-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.arena-overview-actions button {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  border-color: #8a7054;
+  background: #261d18;
+  color: #f2ddbf;
+  text-align: left;
+}
+.arena-overview-actions button:first-child { flex: 1 1 min(100%,235px); }
+.duel-venue {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #725d47;
+  border-radius: 5px;
+  background: #241d17;
+}
+.duel-venue img { display: block; width: 100%; height: clamp(85px,22vw,173px); object-fit: cover; }
+.duel-venue figcaption { display: grid; gap: 2px; padding: 7px 10px; }
+.duel-gear { padding: 6px 0; }
+.duel-gear ul { margin: 6px 0; padding-left: 21px; }

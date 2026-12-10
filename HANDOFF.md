@@ -36,6 +36,10 @@
 
 [Задача #17](https://github.com/bunkovde-lab/tabletop-platform/issues/17). Формы кампании расширяет `dist/pickers.js`, шкалы строит `dist/fighter-ui.js`, макет окна задаёт `dist/interaction.css`. Атлас открытого шлема имеет ревизию 2, сборка выполняется через `python3 tools/asset-pipeline/build-classic-armory.py`. [Проверки и кадры](docs/folmer/MOBILE.md).
 
+## Арены и соперники
+
+Составы и экипировка находятся в `dist/arena-opponents.js`, площадки и сезон в `dist/journey.js` и `dist/league.js`. Афиша, правила, источники изображений и проверка описаны в [ARENAS.md](docs/folmer/ARENAS.md).
+
 ## Портреты в кампании
 
 [Задача #19](https://github.com/bunkovde-lab/tabletop-platform/issues/19). Выбор бойца и панель отряда находятся в `dist/company-ui.js`, портрет использует исходный атлас головы и шлема в `dist/animation/canvas-preview.js`. Форму выбора лица оставили при создании командира. [Мобильные проверки](docs/folmer/MOBILE.md).
@@ -44,6 +48,10 @@
 
 [Задача #21](https://github.com/bunkovde-lab/tabletop-platform/issues/21). Карточки боёв и характеристики соперника строит `dist/arena-ui.js`. Блок состояния в выборе бойцов включается на арене через `showCondition`. Фоновый цвет журнала, лагеря и поручений задаёт `--alpha-panel` в `dist/alpha.css`.
 
-## UI-CAMP-001 · рабочая ветка
+## Дерево навыков
 
-Задача [#25](https://github.com/bunkovde-lab/tabletop-platform/issues/25), ветка `ui/camp-hub-portrait`. Лагерь становится основным экраном кампании; новый модуль `dist/camp-hub.js`, стили `dist/camp-hub.css`, переходы через `dist/sample.js`, меню `dist/index.html`, сценарий `tests/browser/company.cjs`. Сохранение не меняется. AI-фон и 22 графических элемента добавлены в `dist/assets/camp-ui/`, подключены к интерфейсу; ручная визуальная приёмка ещё нужна. См. `docs/folmer/UI-CAMP-001.md`. PR #24 по аренам может пересекаться в sample.js; перед слиянием сохранить обе стороны.
+[Задача #23](https://github.com/bunkovde-lab/tabletop-platform/issues/23). `dist/perk-ui.js` строит дерево, вычисляет состояние узла и выводит его требования. Иконки находятся в `dist/assets/ui/perks.svg`. Повышение и изучение по-прежнему выполняются через методы школы.
+
+## UI-CAMP-001
+
+Вертикальный лагерь и AI-пакет: PR #26, `dist/camp-hub.js`, `dist/camp-hub.css`, `dist/assets/camp-ui/`. При объединении сохранены PR #24 и #27. Сценарии company, phone и expedition адаптированы к старту в лагере. Ручная проверка целевых устройств остаётся обязательной.

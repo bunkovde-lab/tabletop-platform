@@ -1,17 +1,17 @@
-import {arenaOffers,opponentPortrait,opponentSummary} from './arena-ui.js';
+import {arenaOverview,arenaOffers,battleVenue,opponentGear,opponentPortrait,opponentSummary} from './arena-ui.js?v=arena-season';
 import {upgradePickers} from './pickers.js';
 import {contractBoard,regionalStanding} from './expedition-ui.js';
 import {WORLD_POINTS} from './world-map-data.js?v=expedition1';
 import {library} from './animation/library.js?v=classic-armory';
-import {heroView} from './hero-ui.js?v=arena1';
+import {heroView} from './hero-ui.js?v=perks1';
 import {armoryIcon as art} from './armory-icons.js';
 import {preparePreviews,drawPreview,drawPortrait} from './animation/canvas-preview.js?v=portraits1';
 import {MUTATIONS} from './asset-standard.js?v=1.1.1-r2';
 import {equipmentVisuals} from './visual-loadout.js?v=classic-armory';
-import {installExtras} from './interface-extras.js?v=arena1';
-import {School,SAVE_KEY} from './school.js?v=expedition1';
+import {installExtras} from './interface-extras.js?v=arena-season';
+import {School,SAVE_KEY} from './school.js?v=arena-season';
 import {SLOTS} from './shop.js?v=expedition1';
-import {campaignMapView,routeStatus} from './campaign-map.js?v=expedition1';
+import {campaignMapView,routeStatus} from './campaign-map.js?v=arena-season';
 import {settlementView} from './settlement-ui.js?v=expedition1';
 import {MANUALS} from './company-knowledge.js';
 import {campHub} from './camp-hub.js';
@@ -66,7 +66,7 @@ function fighter(){return school.state.roster.find(f=>f.id===selected)||school.s
 function save(){if(!hasSave)return;try{if(saveEnabled){localStorage.setItem(SAVE_KEY,JSON.stringify(school.export()));localStorage.setItem('sample-selected',selected)}}catch{saveEnabled=false}const warning=$('save-warning');warning.hidden=saveEnabled;warning.textContent=saveEnabled?'':'Автосохранение недоступно. Скачай копию через меню.'}
 function figure(f, full) {
  const key = f.id;
- figures.set(key,{...f,visualEquipment:equipmentVisuals(school,f),folmer:school.powerProfile(f)});
+ figures.set(key,{...f,visualEquipment:f.visualEquipment||equipmentVisuals(school,f),folmer:school.powerProfile(f)});
  if(full)return `<canvas width="400" height="500" data-fighter="${e(key)}" aria-label="${e(f.name)} · оснащение бойца"></canvas>`;
  return `<canvas class="fighter-portrait" width="176" height="176" data-fighter="${e(key)}" aria-hidden="true"></canvas>`;
 }
@@ -94,7 +94,7 @@ if(view==='journal')html=journalView(school)+'<div class="alpha-page">'+regional
 if(view==='contracts')html=selectBar()+contractBoard(school);
 if(view==='gear')html=heroView({school,fighter:f,canvas,selectBar,tab:heroTab,trader,category,quality,availableOnly,compatibleOnly});
 if(view==='arena'&&!WORLD_POINTS[school.worldPosition()].arena)html='<section class="alpha-page"><h1>Полевая стоянка</h1><p>Афиша открывается на Рельмской арене, Соляном причале и Чёрном перевале.</p><button data-do="contracts">Поручения</button> <button data-do="settlement-map">На карту</button></section>';
-else if(view==='arena')html=extras.arenaTools()+rosterPicker({school,selected:f.id,portrait,showCondition:true})+arenaOffers(school,portrait);
+else if(view==='arena')html=arenaOverview(school)+rosterPicker({school,selected:f.id,portrait,showCondition:true})+arenaOffers(school,portrait);
 $('screen').innerHTML=html;upgradePickers($('screen'));$('screen').dataset.view=view;renderedKey=key;const mapViewport=document.querySelector('.campaign-map-viewport');if(mapViewport){
  const stage=mapViewport.querySelector('.campaign-map-stage'),pin=stage.querySelector('[aria-pressed="true"]');
  if(mapScroll)mapViewport.scrollTo(...mapScroll);else centerMapPin(mapViewport,pin);
@@ -102,6 +102,9 @@ $('screen').innerHTML=html;upgradePickers($('screen'));$('screen').dataset.view=
  mapViewport.addEventListener('pointermove',ev=>{if(!drag)return;mapViewport.scrollLeft=drag.left+drag.x-ev.clientX;mapViewport.scrollTop=drag.top+drag.y-ev.clientY});
  const release=()=>{drag=null;mapViewport.classList.remove('dragging')};mapViewport.addEventListener('pointerup',release);mapViewport.addEventListener('pointercancel',release);mapViewport.addEventListener('lostpointercapture',release);
 }$('screen').scrollTop=scrolls[key]||0;for(const id of ['category','quality'])$(id)?.addEventListener('change',ev=>{if(id==='category')category=ev.target.value;else quality=ev.target.value;localStorage.setItem('lanista-ui-v10',JSON.stringify({category,quality}));renderInventory()});$('available-only')?.addEventListener('change',ev=>{availableOnly=ev.target.checked;render()});$('compatible-only')?.addEventListener('change',ev=>{compatibleOnly=ev.target.checked;render()});paint()}
+function focusSkillTree() {
+ if(view==='gear'&&heroTab==='skills')$('screen').querySelector('.hero-tabs')?.scrollIntoView({block:'start'});
+}
 function renderInventory() {
  render();
  document.querySelector('.hero-inventory')?.scrollIntoView({block:'start'});
@@ -126,7 +129,7 @@ $('screen').addEventListener('change',event=>{
  centerMapPin(viewport,viewport.querySelector('[aria-pressed=true]'));
  $('map-point').focus();
 });
-$('screen').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const f=fighter();if(b.dataset.campZone){campZone=b.dataset.campZone;render();return}if(b.dataset.campHeal){selected=b.dataset.campHeal;render();extras.clinic(fighter());return}if(b.dataset.campGo){const to=b.dataset.campGo;if(to==='items'){openInventory('all',false);return}if(to==='skills'){heroTab='skills';trader=false;view='gear'}else view=to;render();return}if(b.dataset.heroTab){heroTab=b.dataset.heroTab;render();return}if(b.dataset.mapSelect){mapChoice=b.dataset.mapSelect;render();return}if(b.dataset.mapZoom){const viewport=document.querySelector('.campaign-map-viewport'),stage=viewport?.querySelector('.campaign-map-stage'),cx=stage?(viewport.scrollLeft+viewport.clientWidth/2)/stage.offsetWidth:.5,cy=stage?(viewport.scrollTop+viewport.clientHeight/2)/stage.offsetHeight:.5;mapZoom=Math.max(1,Math.min(2,mapZoom+Number(b.dataset.mapZoom)*.25));render();const v=document.querySelector('.campaign-map-viewport'),st=v?.querySelector('.campaign-map-stage');if(st){v.scrollTo(cx*st.offsetWidth-v.clientWidth/2,cy*st.offsetHeight-v.clientHeight/2)}return}if(b.dataset.mapTravel){
+$('screen').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const f=fighter();if(b.dataset.campZone){campZone=b.dataset.campZone;render();return}if(b.dataset.campHeal){selected=b.dataset.campHeal;render();extras.clinic(fighter());return}if(b.dataset.campGo){const to=b.dataset.campGo;if(to==='items'){openInventory('all',false);return}if(to==='skills'){heroTab='skills';trader=false;view='gear'}else view=to;render();focusSkillTree();return}if(b.dataset.heroTab){heroTab=b.dataset.heroTab;render();focusSkillTree();return}if(b.dataset.mapSelect){mapChoice=b.dataset.mapSelect;render();return}if(b.dataset.mapZoom){const viewport=document.querySelector('.campaign-map-viewport'),stage=viewport?.querySelector('.campaign-map-stage'),cx=stage?(viewport.scrollLeft+viewport.clientWidth/2)/stage.offsetWidth:.5,cy=stage?(viewport.scrollTop+viewport.clientHeight/2)/stage.offsetHeight:.5;mapZoom=Math.max(1,Math.min(2,mapZoom+Number(b.dataset.mapZoom)*.25));render();const v=document.querySelector('.campaign-map-viewport'),st=v?.querySelector('.campaign-map-stage');if(st){v.scrollTo(cx*st.offsetWidth-v.clientWidth/2,cy*st.offsetHeight-v.clientHeight/2)}return}if(b.dataset.mapTravel){
  const id=b.dataset.mapTravel,plan=routeStatus(school,id);
  if(!plan.allowed)return;
  modal('Дорога · '+plan.point.name,'<p>'+plan.stops.map(stop=>e(WORLD_POINTS[stop].name)).join(' → ')+'</p><p>'+plan.days+' дн. · '+(plan.freeReturn?'Город оплатит недостачу. Слава снизится, если не хватит на содержание.':'Всего '+plan.total+' ден., включая жалование и лагерь.')+'</p>',
@@ -174,10 +177,10 @@ function runWorldAction(action,id,fighter){
  try{
   if(action==='duel'){
    const prep=school.prepareWorldDuel(fighter.id,id);
-   modal(prep.offer.name,`<p>${e(prep.offer.description)}</p>
+   modal(prep.offer.name,`${battleVenue(prep.offer)}<p>${e(prep.offer.description)}</p>
     <div class="arena-offer-opponent"><div class="arena-opponent-data">${opponentSummary(prep.offer)}</div>
      ${opponentPortrait(prep.offer.opponent,portrait)}</div>
-    <p>Награда за победу ${prep.offer.prize} ден.</p>`,
+    ${opponentGear(prep.offer)}<p>Вне зачёта лиги. Награда за победу ${prep.offer.prize} ден.</p>`,
     [['Начать поединок',()=>{school.begin(fighter.id,'duel',0,id);save();location.href='battle.html'}]]);
    return;
   }
@@ -288,10 +291,10 @@ $('content').addEventListener('click',ev=>{
  try{school.studyManual(fighter().id,button.dataset.manual);render();openBuild();}
  catch(err){$('content').insertAdjacentHTML('afterbegin',`<p class="notice">${e(err.message)}</p>`);}
 });
-$('close').onclick=()=>$('modal').close();$('day').onclick=()=>{showSections(false);try{const report=school.nextDay();save();render();modal('Новый день',report.map(x=>`<p>${e(x)}</p>`).join(''))}catch(err){modal('Недоступно',`<p>${e(err.message)}</p>`)}};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{showSections(false);if(b.dataset.view==='skills'){heroTab='skills';trader=false;view='gear';render();return}if(b.dataset.view==='gear'){heroTab='overview';trader=false}view=b.dataset.view;render()});$('system').onclick=()=>{showSections(false);view='menu';render()};$('resources').addEventListener('click',ev=>{if(ev.target.closest('[data-header-event]'))extras.handle({dataset:{extra:'event'}},fighter());});const extras=installExtras({school,$,e,modal,render,fighter,canvas:portrait,paint,save,select:id=>{selected=id},go:v=>{view=v;render()},openInventory});window.addEventListener('hashchange',()=>{
+$('close').onclick=()=>$('modal').close();$('day').onclick=()=>{showSections(false);try{const report=school.nextDay();save();render();modal('Новый день',report.map(x=>`<p>${e(x)}</p>`).join(''))}catch(err){modal('Недоступно',`<p>${e(err.message)}</p>`)}};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{showSections(false);if(b.dataset.view==='skills'){heroTab='skills';trader=false;view='gear';render();focusSkillTree();return}if(b.dataset.view==='gear'){heroTab='overview';trader=false}view=b.dataset.view;render()});$('system').onclick=()=>{showSections(false);view='menu';render()};$('resources').addEventListener('click',ev=>{if(ev.target.closest('[data-header-event]'))extras.handle({dataset:{extra:'event'}},fighter());});const extras=installExtras({school,$,e,modal,render,fighter,canvas:portrait,paint,save,select:id=>{selected=id},go:v=>{view=v;render()},openInventory});window.addEventListener('hashchange',()=>{
  if(!hasSave)return;
  const target=location.hash.slice(1);
- if(heroRoutes[target]){heroTab=heroRoutes[target];view='gear';render();}
+ if(heroRoutes[target]){heroTab=heroRoutes[target];view='gear';render();focusSkillTree();}
  else if(target==='menu'||campaignViews.includes(target)){view=target;render();}
 });
-if(school.state.pendingBattle&&view!=='menu'){location.replace('battle.html')}else render();
+if(school.state.pendingBattle&&view!=='menu'){location.replace('battle.html')}else{render();focusSkillTree();}

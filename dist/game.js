@@ -1,4 +1,6 @@
 import {CATALOG,SLOTS} from './shop.js?v=expedition1';
+import {JOB_BY_ID} from './expedition-data.js';
+import {drawPortrait} from './animation/canvas-preview.js?v=arena-season';
 import {CLASSIC_BODY} from './classic-loadout.js';
 import {armoryIcon} from './armory-icons.js';
 import {INJURY_LABELS} from './battle-consequences.js?v=expedition1';
@@ -11,11 +13,11 @@ import {installBattleUI} from './folmer-ui.js?v=mobile2';
 import {RIG_ART} from './visual-loadout.js?v=classic-armory';
 import {coverFrame,lockOverlay,mayResume} from './tablet-ui.js?v=1.1.1-r2';
 import {SurrenderConfirmation} from './surrender.js?v=1.1.1-r2';
-import { ARENAS } from './journey.js?v=expedition1';
+import { ARENAS,BATTLE_SITES,battleSite } from './journey.js?v=arena-season';
 import { TRAITS,TALENTS,CUP_ROUNDS,CUP_BONUS } from './progression.js?v=expedition1';
-import { Duel } from './folmer-combat.js?v=1.1.1-r2';
-import { Campaign } from './campaign.js?v=expedition1';
-import { ROLES,CONTRACTS } from './school.js?v=expedition1';
+import { Duel } from './folmer-combat.js?v=arena-season';
+import { Campaign } from './campaign.js?v=arena-season';
+import { ROLES,CONTRACTS } from './school.js?v=arena-season';
 const campaign=new Campaign();
 const $=id=>document.getElementById(id);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -39,7 +41,12 @@ class ArenaScene extends Phaser.Scene {
       if($('reload').hidden)$('load-text').textContent=p<.65?'Загружаем арену и бойцов…':'Готовим поединок…';
     });
     this.load.on('loaderror',file=>{showError('Не удалось загрузить ресурсы. Проверь соединение и попробуй снова.');console.error('Asset failed',file.key);});
-    this.load.image('items','./assets/equipment-atlas.png');this.load.image('arena','./assets/arena.png');this.load.image('arena-lyssa','./assets/arena-lyssa.png');this.load.image('arena-vesper','./assets/arena-vesper.png');this.load.image('ludus','./assets/ludus.png');
+    this.load.image('items','./assets/equipment-atlas.png');
+    const pending=campaign.school.state.pendingBattle;
+    const activeSite=battleArena();
+    const backgrounds=pending?[...new Set([ARENAS[0],activeSite])]:ARENAS;
+    for(const site of backgrounds)this.load.image(site.asset,'./assets/'+site.image);
+    this.load.image('ludus','./assets/ludus.png');
     for(const key of ['cassius','nereus','heads']){this.load.image(key,`./assets/${key}.png`);this.load.json(key+'Frames',`./assets/${key}-frames.json`);}
     for(const key of ['foreFront','handFront','shinFront','head'])this.load.image('mut-'+key,'./assets/folmer/'+key+'.png');
     for(const key of ['impact','block','swing','crowd','drums','victory'])this.load.audio(key,`./assets/${key}.wav`);
@@ -70,7 +77,7 @@ class ArenaScene extends Phaser.Scene {
   layout(){
     const w=this.scale.width,h=this.scale.height;
     const image=this.bg.texture.getSourceImage();
-    const area=ARENAS.find(arena=>arena.asset===this.bg.texture.key);
+    const area=BATTLE_SITES.find(arena=>arena.asset===this.bg.texture.key);
     const frame=coverFrame(w,h,image.width,image.height,area?.composition||{x:.5,y:.5});
     this.bg.setScale(frame.scale).setPosition(frame.x,frame.y);
     const inArena=campaign.view==='arena';
@@ -83,8 +90,9 @@ class ArenaScene extends Phaser.Scene {
     const top=inArena?hud.bottom+6:130;
     const bottom=!inArena?h-120:sideDock?h-16:!controls.hidden?bounds.top-12:h-56;
     this.arenaFoot=Math.max(top+38,bottom);
-    const groundScale=Math.max(w/image.width,this.arenaFoot/(image.height*.70));
-    this.bg.setScale(groundScale).setPosition((w-image.width*groundScale)/2,this.arenaFoot-image.height*.70*groundScale);
+    const groundY=(area?.ground??.70)*image.height;
+    const groundScale=Math.max(w/image.width,this.arenaFoot/groundY,(h-this.arenaFoot)/(image.height-groundY));
+    this.bg.setScale(groundScale).setPosition((w-image.width*groundScale)/2,this.arenaFoot-groundY*groundScale);
     document.documentElement.style.setProperty('--hud-bottom',Math.max(100,hud.bottom)+'px');
     this.stageFit=Math.max(.12,Math.min(this.stageWidth/880,(this.arenaFoot-top)/470));
     this.offset=0;
@@ -156,7 +164,7 @@ function handleEvent(e){
     case 'net':scene.dust(e.target,4);scene.text(e.target,'СКОВАН','#dbca9e');notice('Сковывание: '+names[e.target]+' теряет подвижность');break;
     case 'order':notice({attack:'Дави! '+names[0]+' переходит в натиск.',guard:'Осторожно! '+names[0]+' бережёт силы.',show:'Публика ждёт зрелища. Сделай это красиво.'}[e.mode]);break;
     case 'perkTrigger':notice(names[e.i]+': второе дыхание! +30 сил.');scene.text(e.i,'ВТОРОЕ ДЫХАНИЕ','#bfe6b2');break;
-    case 'bossPhase':notice('Каменный Лев впадает в ярость! Урон +18%.');scene.text(e.i,'ЯРОСТЬ','#ffad7c');scene.fighters[e.i].weapon.setTint(0xffad7c);scene.audio('drums',{volume:.3});break;
+    case 'bossPhase':notice(names[e.i]+' впадает в ярость! Урон +18%.');scene.text(e.i,'ЯРОСТЬ','#ffad7c');scene.fighters[e.i].weapon.setTint(0xffad7c);scene.audio('drums',{volume:.3});break;
     case 'finish':finish(e);break;
   }
 }
@@ -170,11 +178,15 @@ function lineup(profiles){
     const panel=$(i===0?'inspect-cassius':'inspect-nereus');panel.setAttribute('aria-label','Осмотреть бойца '+names[i]);
     panel.querySelector('.fighter-kicker').textContent=(i===0?'ВАШЕ УБЕЖИЩЕ':profiles[i].schoolName||'СОПЕРНИК')+' · '+ROLES[profiles[i].role].toUpperCase();
     const portrait=panel.querySelector('.portrait');portrait.className='portrait';portrait.style.backgroundImage='none';
-    portrait.innerHTML='<canvas class="face-canvas" width="160" height="180" data-head="'+profiles[i].head+'" aria-hidden="true"></canvas>';
+    portrait.innerHTML='<canvas class="duel-portrait-canvas" width="176" height="176" aria-hidden="true"></canvas>';
+    drawPortrait(portrait.firstElementChild,profiles[i],id=>scene.textures.get('anim-pack:'+id).getSourceImage(),i===0?1:-1);
   }
   campaign.paint();scene.fx.forEach(f=>scene.effectPool.release(f.obj));scene.fx=[];scene.layout();
 }
-function battleArena(){return ARENAS.find(a=>a.id===(campaign.school.state.pendingBattle?.arenaId||duel.fighters[0].profile.arenaId||'aurelia'))||ARENAS[0];}
+function battleArena(){
+  const pending=campaign.school.state.pendingBattle;
+  return battleSite(pending?.terms?.siteId||JOB_BY_ID[pending?.expeditionId]?.target||pending?.arenaId||duel.fighters[0].profile.arenaId);
+}
 function prepareBattle(p){
   duel=new Duel(7341,p.profiles);lineup(p.profiles);
   $('show-result').hidden=true;$('app').classList.remove('has-result');
@@ -198,12 +210,20 @@ function start(){if(!scene||campaign.view!=='arena'||duel.phase!=='ready')return
 function order(mode){if(modal||campaign.view!=='arena')return;if(duel.order(mode))campaign.checkpoint(duel);syncUI();}
 function pause(){if(modal||campaign.view!=='arena')return;duel.togglePause();if(duel.paused)scene.sound.pauseAll();else if(soundEnabled){scene.sound.resumeAll();if(!scene.crowd.isPlaying)scene.crowd.play();if(!scene.drums.isPlaying)scene.drums.play();}campaign.checkpoint(duel);syncUI();}
 function finish(e){
+  const venue=battleArena();
   let result;try{result=campaign.settle(duel);}catch(err){notice(err.message);return;}
   scene.drums.stop();scene.audio('victory',{volume:.45,rate:1});
   $('result-title').textContent=result.surrendered?'Добровольная сдача':e.winner===0?names[0]+' приносит победу':'Победа: '+names[1];
-  $('result-description').textContent=`${battleArena().name}. ${result.contract}. ${result.name}: ${result.health} / ${result.maxHp} здоровья. `+(result.injuryDays?'Травма'+(result.injuryZone?' ('+INJURY_LABELS[result.injuryZone]+')':'')+': '+result.injuryDays+' дн. Нужен отдых или лазарет.':'Боец жив. Следующее выступление — после отдыха.');
+  $('result-description').textContent=`${venue.name}. ${result.contract}. ${result.name}: ${result.health} / ${result.maxHp} здоровья. `+(result.injuryDays?'Травма'+(result.injuryZone?' ('+INJURY_LABELS[result.injuryZone]+')':'')+': '+result.injuryDays+' дн. Нужен отдых или лазарет.':'Боец жив. Следующее выступление — после отдыха.');
   $('result-time').textContent=clock(duel.time);$('result-favor').textContent=Math.round(duel.favor)+' / 100';$('result-record').textContent=campaign.school.state.wins+' : '+campaign.school.state.losses;
   const a=duel.fighters[0],b=duel.fighters[1];$('result-detail').innerHTML=`<div class="reward-row"><strong>+${result.income} ден.</strong><strong>+${result.fame} славы</strong><strong>+${result.xp} опыта</strong></div>${result.rewardSuppressed?'<p class="surrender-result">При добровольной сдаче награда, опыт и слава не начисляются. Уплаченный взнос не возвращается. Повреждения и ограничения дня сохранены.</p>':result.surrendered?'<p class="surrender-result">Этот бой начат до обновления и рассчитан по прежним условиям. В новых боях сдача не оплачивается.</p>':''}<p>Гонорар ${result.appearance} · премия ${result.prize} · публика ${result.spectacle}</p>${result.stake?`<p>Ставка ${result.stake} ден. · выплата ${result.stakePayout} ден.</p>`:''}<p>${escapeText(names[0])}: ${a.hits} попаданий · ${a.blocks} блоков. ${escapeText(names[1])}: ${b.hits} попаданий · ${b.blocks} блоков.</p>${result.wear.length?'<p>Износ: '+result.wear.map(item=>escapeText(item.name)+' −'+item.loss+'% ('+item.condition+'%)').join(' · ')+'</p>':''}${result.leveled?'<p class="ready-badge">Новый уровень: '+result.level+'! В убежище можно выбрать характеристики и доступные перки.</p>':''}${result.arenaTrophy?'<p class="cup-result">ЗНАК АРЕНЫ «'+result.arenaTrophy.name+'»: ещё +'+result.arenaTrophy.gold+' ден. и +'+result.arenaTrophy.fame+' славы!</p>':''}${result.leagueUpdate?'<p class="league-result">Лига школ · сезон '+result.leagueUpdate.season+': '+(result.leagueUpdate.limited?'дневной лимит достигнут': '+'+result.leagueUpdate.points+' очк. · всего '+result.leagueUpdate.total+(result.leagueUpdate.rivalChange?' · '+result.leagueUpdate.rivalName+': '+(result.leagueUpdate.rivalChange>0?'+':'')+result.leagueUpdate.rivalChange+' очк.':''))+'</p>':''}${result.sponsorUpdate?'<p class="sponsor-result">Спонсор: '+result.sponsorUpdate.title+' · '+result.sponsorUpdate.progress+' / '+result.sponsorUpdate.target+(result.sponsorUpdate.ready?' · задание выполнено!':'')+'</p>':''}${result.tournament?'<p class="cup-result">'+(result.tournament.champion?'КУБОК ЗАВОЁВАН! Ещё +'+CUP_BONUS.gold+' ден. и +'+CUP_BONUS.fame+' славы.':result.tournament.status==='lost'?'Попытка завершена. Новая запись — завтра.':'Раунд пройден. Следующий — со следующего дня.')+'</p>':''}`;
+  const fighter=campaign.school.fighter(a.id);
+  const points=campaign.school.talentPoints(fighter);
+  const skills=$('result-skills');
+  if(skills){
+    skills.hidden=!result.leveled||!points;
+    skills.textContent='К навыкам · '+points+' своб. очк.';
+  }
   $('app').classList.add('has-result');if(cinema)toggleCinema();openModal('result');
 }
 function leaveResult(offers=false){if(location.pathname.endsWith('/battle.html')){closeModal();campaign.afterBattle();location.href=campaign.school.state.lastResult?.expeditionId?'index.html#contracts':offers?'index.html#arena':'index.html';return;}const cup=campaign.school.state.lastResult?.tournament;closeModal();campaign.afterBattle();if(offers)campaign.show(cup?'cup':'offers');}
@@ -228,6 +248,11 @@ function showError(text){$('loader').hidden=false;$('load-text').textContent=tex
 $('start').addEventListener('click',start);$('rematch').addEventListener('click',()=>leaveResult(true));$('pause').addEventListener('click',pause);$('speed').addEventListener('click',()=>{duel.toggleSpeed();campaign.checkpoint(duel);syncUI();});$('surrender').addEventListener('click',requestSurrender);$('confirm-surrender').addEventListener('click',confirmSurrender);$('cancel-surrender').addEventListener('click',closeModal);$('close-surrender').addEventListener('click',closeModal);
 for(const b of document.querySelectorAll('[data-order]'))b.addEventListener('click',()=>order(b.dataset.order));
 $('help').addEventListener('click',()=>info('help'));$('inspect-cassius').addEventListener('click',()=>info('cassius'));$('inspect-nereus').addEventListener('click',()=>info('nereus'));
+$('result-skills')?.addEventListener('click',()=>{
+  const id=duel.fighters[0].id;
+  try{localStorage.setItem('sample-selected',id)}catch{}
+  location.href='index.html#skills';
+});
 $('close-info').addEventListener('click',closeModal);$('info-done').addEventListener('click',closeModal);$('close-result').addEventListener('click',()=>leaveResult());$('show-result').addEventListener('click',()=>openModal('result'));
 $('dialog-backdrop').addEventListener('click',e=>{if(e.target===$('dialog-backdrop'))closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)closeModal();});
 $('cinema').addEventListener('click',toggleCinema);$('return-hud').addEventListener('click',toggleCinema);$('sound').addEventListener('click',toggleSound);$('reload').addEventListener('click',()=>location.reload());

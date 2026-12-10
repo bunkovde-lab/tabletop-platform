@@ -1,0 +1,148 @@
+.hero-perks { padding: clamp(8px,2vw,18px); }
+.hero-perks .alpha-heading { margin-bottom: 9px; }
+.hero-perks .alpha-heading h2 { margin: 0; }
+.perk-balance { margin: 4px 0 0; }
+.perk-balance.has-points { color: #f1c783; }
+.skill-tab-points {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  color: #24190e;
+  background: #edbe72;
+  font-size: .9em;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.perk-branches {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 6px;
+}
+.perk-branch, .perk-step {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: #221b17;
+  border: 1px solid #645038;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.perk-branch h3, .perk-step h4 { margin: 0; }
+.perk-branch h3 { font-size: clamp(14px,3.95vw,19px); }
+.perk-branch p, .perk-general > p {
+  margin: 4px 0 8px;
+  color: #cbb69a;
+  font-size: .85rem;
+  line-height: 1.3;
+}
+.perk-path {
+  display: grid;
+  grid-template-rows: repeat(3,1fr);
+  gap: 13px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.perk-path li { position: relative; min-width: 0; }
+.perk-path li + li::before {
+  content: '';
+  position: absolute;
+  inset: -13px auto auto 50%;
+  height: 13px;
+  width: 2px;
+  background: #9b794d;
+}
+.perk-general { margin-top: 16px; }
+.perk-general h3 { margin-bottom: 0; }
+.perk-step { position: relative; margin-top: 10px; }
+.perk-step + .perk-step::before {
+  content: '';
+  position: absolute;
+  inset: -11px auto auto 50%;
+  width: 2px;
+  height: 10px;
+  background: #9b794d;
+}
+.perk-step-nodes {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+#screen .hero-perk {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 82px;
+  padding: 5px 2px;
+  color: #eed9bb;
+  background: #2b221c !important;
+  border: 1px solid #745b44;
+  border-radius: 4px;
+  font-size: clamp(12px,3.45vw,15px);
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.perk-crest {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  color: #c7ad88;
+  background: linear-gradient(#32281f,#231b16);
+  border: 1px solid #6e5541;
+  border-radius: 5px;
+}
+.perk-crest svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.perk-mark {
+  position: absolute;
+  inset: auto -4px -3px auto;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #95734e;
+  background: #301f18;
+  color: #e7c8a0;
+}
+.perk-mark svg { width: 13px; height: 13px; }
+.perk-state-text { color: #d0b397; font-size: .75rem; }
+#screen .hero-perk[data-perk-state=available] { border-color: #e8bd78; }
+[data-perk-state=available] .perk-crest {
+  color: #ffd691;
+  border-color: #edc47d;
+  box-shadow: 0 0 9px #deaa6170;
+}
+[data-perk-state=available] .perk-mark { background: #edbf74; color: #271a10; }
+[data-perk-state=available] .perk-state-text { color: #f5c780; }
+#screen .hero-perk[data-perk-state=learned] { border-color: #7e9e86; }
+[data-perk-state=learned] .perk-crest { color: #b7d8b7; border-color: #83a58b; }
+[data-perk-state=learned] .perk-mark { background: #8aaf91; color: #152015; }
+[data-perk-state=learned] .perk-state-text { color: #b7d8b7; }
+#screen .hero-perk:focus-visible { outline: 2px solid #fff0d7; outline-offset: -2px; }
+.perk-detail-summary { display: flex; align-items: center; gap: 12px; }
+.perk-detail-summary .perk-state-text { font-size: 1rem; }
+.perk-detail-summary small { display: block; }
+.perk-gates { display: grid; gap: 5px; padding-left: 1.25em; }
+.perk-gates [data-met=true]::marker { content: '✓  '; color: #b7d8b7; }
+.perk-gates [data-met=false]::marker { content: '○  '; color: #edbd93; }
+@media (max-width: 650px) {
+  .perk-branches { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

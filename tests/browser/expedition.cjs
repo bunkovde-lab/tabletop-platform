@@ -14,7 +14,7 @@ async function run(){
    await p.goto(base+'/index.html');
    await button('Новая игра').click();
    await button('Основать компанию').click();
-   await p.locator('#screen[data-view=map]').waitFor();
+   await p.locator('#screen[data-view=school]').waitFor();
    const screen=id=>p.locator('#screen[data-view='+id+']');
    const nav=async id=>{
     const target=p.locator('footer [data-view='+id+']');
@@ -34,14 +34,16 @@ async function run(){
    await p.locator('[data-do=settlement-market]').click();
    await p.getByRole('heading',{name:'Ярмарка садов'}).waitFor();
    await nav('school');
+   await p.locator('.camp-works summary').click();
    await p.locator('[data-world-action=upgrade][data-id=bunks]').click();
+   if(!await p.locator('.camp-works').evaluate(node=>node.open))await p.locator('.camp-works summary').click();
    await p.getByRole('heading',{name:'Стоянка · 1/2'}).waitFor();
    await p.locator('[data-world-action=camp][data-id=rest]').click();
    await button('Подтвердить').click();
    await nav('gear');
    await p.locator('[data-hero-tab=skills]').click();
    await p.locator('[data-perk=edge-tempo]').click();
-   await p.locator('#modal').getByText('Сначала изучи «Чтение дистанции».').waitFor();
+   await p.locator('#modal').getByText('Изучить «Чтение дистанции»').waitFor();
    await p.locator('#close').click();
    const save=await p.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')));
    assert.equal(save.world.position,'gardens');
