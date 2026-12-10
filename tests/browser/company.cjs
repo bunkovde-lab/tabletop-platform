@@ -43,8 +43,8 @@ async function run() {
       await button('Новая игра').click();
       const form = page.locator('#company-creator');
       await form.getByLabel('Имя').fill('Ильва <Рельма>');
-      await form.getByLabel('Происхождение').selectOption('pit');
-      await form.getByLabel('Лицо').selectOption('face_runa');
+      await form.locator('select[name=origin]').selectOption('pit',{force:true});
+      await form.locator('select[name=headVariant]').selectOption('face_runa',{force:true});
       await checkWidth();
       await capture('creator');
       await button('Основать компанию').click();

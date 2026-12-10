@@ -27,7 +27,7 @@
 .armory-icon {
   width: 50px; height: 50px; flex: 0 0 auto; display: inline-block; border-radius: 4px;
   border: 1px solid var(--item-color,#564536); background-color: #1b1612;
-  background-image: url(assets/armory-icons.webp?v=1); background-size: 800% 700%;
+  background-image: url(assets/armory-icons.webp?v=2); background-size: 800% 700%;
   background-position: var(--item-x) var(--item-y); background-repeat: no-repeat;
 }
 .armory-empty { background-image: none; opacity: .4; }
@@ -50,13 +50,4 @@
   .hero-items,.hero-perk-tier { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hero-slots button { min-height: 44px; }
 }
-.hero-quickstats { display: none; }
 .armory-icon:not(.armory-empty) { filter: brightness(1.22); }
-@media(max-width:720px) {
-  .hero-quickstats {
-    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; gap: 3px;
-    padding: 4px 5px; border: 1px solid #64513c; border-radius: 4px; font-size: 12px;
-  }
-  .hero-quickstats div { display: flex; gap: 2px; justify-content: space-between; }
-  .hero-quickstats dd { font-weight: 700; color: #f5d7a5; margin: 0; }
-}

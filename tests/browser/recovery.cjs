@@ -78,7 +78,7 @@ async function main() {
     const page=await browser.newPage({viewport:{width:1440,height:900}});
     await observe(page);
     page.setDefaultTimeout(16000);
-    const choose = (id, value) => page.locator('#'+id).selectOption(value);
+    const choose = (id, value) => page.locator('#'+id).selectOption(value,{force:true});
     const phase = async (animation,value) => {
       await choose('animation',animation);
       await page.locator('#pose-phase').evaluate((input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}));}, value);
@@ -190,7 +190,7 @@ async function main() {
       await game.locator('.campaign-map-stage img').first().evaluate(img=>img.decode());
       await game.locator('footer [data-view=gear]').click();
       await game.locator('#screen[data-view=gear] canvas').first().waitFor();
-      await game.locator('#fighter-face').selectOption('face_merek');
+      await game.locator('#fighter-face').selectOption('face_merek',{force:true});
       await game.reload();
       await game.locator('#screen[data-view=gear] canvas').first().waitFor();
       assert.equal(await game.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')).roster[0].headVariant),'face_merek');

@@ -1,3 +1,4 @@
+import {fighterVitals} from './fighter-ui.js';
 import {armoryIcon} from './armory-icons.js';
 import {BACKGROUNDS} from './recruits.js?v=expedition1';
 import {ARENAS} from './journey.js?v=expedition1';
@@ -67,7 +68,8 @@ export function companyView({school, selected, canvas}) {
         const equipped=school.gear(member,slot);
         return equipped?[`<span title="${e(equipped.name)}">${armoryIcon(equipped)}</span>`]:[];
       }).join('')}</div>
-      <p>${Math.ceil(member.hp)}/${school.maxHp(member)} здоровья · ${member.fatigue}% усталости</p>
+      ${fighterVitals(school,member)}
+      <p>Усталость ${member.fatigue}%</p>
       <p class="alpha-muted">${e(school.status(member))}</p>
       ${member.id === selected ? `<div class="alpha-actions">
         <button data-do="gear">Герой</button><button data-do="clinic">Лечение</button>

@@ -18,6 +18,16 @@ async function run() {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       const screen = view => page.locator('#screen[data-view='+view+']');
+      const choose = async (id,value) => {
+        const select = page.locator('#'+id);
+        const index = await select.evaluate((field,value)=>Array.from(field.options).findIndex(option=>option.value===value),value);
+        assert.notEqual(index,-1);
+        assert.equal(await select.isVisible(),false);
+        const picker = page.locator('#'+id+' + .game-picker');
+        await picker.locator('summary').tap();
+        await picker.locator('[data-option-index="'+index+'"]').tap();
+        assert.equal(await select.inputValue(),value);
+      };
       const close = () => page.locator('#close').tap();
       const navigate = async name => {
         const section = page.locator('footer [data-view='+name+']');
@@ -37,7 +47,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=expedition1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=interaction1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -58,9 +68,9 @@ async function run() {
       await close();
 
       if (width <= 720) {
-        await page.locator('#map-point').selectOption('lyssa');
+        await choose('map-point','lyssa');
         assert.equal(await page.locator('[data-map-select=lyssa]').getAttribute('aria-pressed'),'true');
-        await page.locator('#map-point').selectOption('aurelia');
+        await choose('map-point','aurelia');
         await page.locator('.phone-enter-town').tap();
         await screen('settlement').waitFor();
       } else await navigate('settlement');
@@ -72,6 +82,20 @@ async function run() {
       await close();
 
       await navigate('gear');
+      assert.equal(await page.getByRole('progressbar',{name:'Здоровье',exact:true}).count(),1);
+      assert.equal(await page.getByRole('progressbar',{name:'Выносливость на старте боя',exact:true}).getAttribute('value'),'100');
+      if (width===320) {
+        await page.locator('[data-do=train]').tap();
+        await choose('training-stat','breath');
+        await page.locator('#training-stat + .game-picker summary').tap();
+        await inFrame(page.locator('#close'));
+        await capture('training');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#modal').evaluate(dialog=>dialog.open),true);
+        await page.getByRole('button',{name:/Назначить обучение/}).tap();
+        assert.match(await screen('gear').textContent(),/Обучение · Дыхание/);
+        await screen('gear').evaluate(node=>document.documentElement.style.setProperty('--ui','1.3'));
+      }
       await page.locator('[data-hero-tab=skills]').tap();
       assert.equal(await page.locator('.hero-perk-tier:visible').count(),4);
       assert.equal(await page.locator('.hero-perk').count(),30);
@@ -87,6 +111,21 @@ async function run() {
 
       await navigate('arena');
       await page.locator('[data-contract=practice]').tap();
+      const modal = page.locator('#modal[open]');
+      await inFrame(modal);
+      await inFrame(page.locator('#title'));
+      await inFrame(page.locator('#close'));
+      await inFrame(page.locator('.duel-pair figure').first());
+      await inFrame(page.locator('#actions button'));
+      const overflow = await page.locator('#content').evaluate(node=>node.scrollWidth-node.clientWidth);
+      assert.equal(overflow,0);
+      if (width===320) {
+        assert.equal(await page.getByRole('button',{name:'Начать бой',exact:true}).isDisabled(),true);
+        const alternative = await page.locator('#arena-fighter').evaluate(select=>select.options[1].value);
+        await choose('arena-fighter',alternative);
+        assert.equal(await page.getByRole('button',{name:'Начать бой',exact:true}).isEnabled(),true);
+      }
+      await capture('preparation');
       await page.getByRole('button',{name:'Начать бой',exact:true}).tap();
       await page.waitForURL('**/battle.html');
       await page.locator('#battle-controls').waitFor({timeout:30000});

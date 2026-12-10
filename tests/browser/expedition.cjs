@@ -50,7 +50,7 @@ async function run(){
    await p.reload();
    await p.locator('[data-perk=edge-read]').waitFor();
    await nav('map');
-   if(width<500)await p.locator('#map-point').selectOption('aurelia');
+   if(width<500)await p.locator('#map-point').selectOption('aurelia',{force:true});
    else await p.locator('[data-map-select=aurelia]').click();
    await p.locator('.campaign-route-bar [data-map-travel=aurelia]').click();
    await p.locator('#actions').getByRole('button',{name:'Отправиться'}).click();
