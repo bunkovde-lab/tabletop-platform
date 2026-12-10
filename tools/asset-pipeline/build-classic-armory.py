@@ -75,13 +75,21 @@ def reshape(resource, source, transform):
         image.alpha_composite(source)
         resource["scale"] *= .78
         return image
+    # Keep the crown and the back of the helmet. Cut above the eye line,
+    # behind the jaw, and trim the closed helmet's long neck plates.
     image = source.copy()
-    mask = Image.new("L", image.size, 255)
-    ImageDraw.Draw(mask).polygon([(width, height*.42),(width*.65,height*.48),
-                                 (width*.68,height*.71),(width,height*.87)], fill=0)
-    image.putalpha(ImageChops.multiply(image.getchannel("A"), mask))
+    mask = Image.new("L", (width * 4, height * 4))
+    outline = [(0, 0), (1, 0), (1, .33), (.78, .33), (.60, .36),
+               (.52, .41), (.46, .47), (.44, .55), (.44, .64),
+               (.47, .72), (.52, .78), (.49, .82), (0, .78)]
+    ImageDraw.Draw(mask).polygon([(round(x * mask.width), round(y * mask.height))
+                                  for x, y in outline], fill=255)
+    image.putalpha(ImageChops.multiply(image.getchannel("A"),
+                                      mask.resize(image.size, Image.Resampling.LANCZOS)))
+    resource["offset"] = [-8, -6]
     resource["coversAnatomy"] = False
     return image
+
 
 
 def build_pack():
@@ -112,7 +120,7 @@ def build_pack():
         SOURCES[name] = resource, image
     atlas.crop((0, 0, atlas.width, top + shelf + 2)).save(OUTPUT / "atlas.webp", lossless=True, method=6)
     manifest = {"id": "folmer-classic-armory-v1", "standard": "FOLMER_HUMANOID_V1",
-                "kind": "equipment", "version": 1, "revision": 1, "atlas": "atlas.webp",
+                "kind": "equipment", "version": 1, "revision": 2, "atlas": "atlas.webp",
                 "displayName": "Оружейная классического бойца", "equipment": resources,
                 "parts": [], "resourceCount": len(resources), "frames": frames}
     (OUTPUT / "manifest.runtime.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")

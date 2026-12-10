@@ -3,7 +3,7 @@
   "standard": "FOLMER_HUMANOID_V1",
   "kind": "equipment",
   "version": 1,
-  "revision": 1,
+  "revision": 2,
   "atlas": "atlas.webp",
   "displayName": "Оружейная классического бойца",
   "equipment": [
@@ -187,8 +187,8 @@
       ],
       "scale": 0.5,
       "offset": [
-        0,
-        0
+        -8,
+        -6
       ],
       "angle": 0,
       "depth": 10,

@@ -1,9 +1,10 @@
+import {fighterVitals,STAT_HELP} from './fighter-ui.js';
 import {BRANCH_TALENTS,PERK_PATHS} from './perk-branches.js';
 import {STAT_NAMES,ROLES} from './school.js?v=expedition1';
 import {BACKGROUNDS} from './recruits.js?v=expedition1';
 import {TRAITS,TALENTS,ALL_TALENTS} from './progression.js?v=expedition1';
 import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=expedition1';
-import {perkStatus} from './interface-extras.js?v=expedition1';
+import {perkStatus} from './interface-extras.js?v=interaction1';
 import {escapeText as e} from './company-ui.js?v=expedition1';
 import {armoryIcon,slotIcon} from './armory-icons.js';
 
@@ -59,19 +60,20 @@ function overview(school,fighter){
   const origin=BACKGROUNDS.find(background=>background.id===fighter.background);
   const traitNames=[fighter.trait,fighter.quirk].filter(Boolean).map(id=>e(TRAITS[id]?.name));
   const learned=ALL_TALENTS.filter(perk=>fighter.talents.includes(perk.id));
-  const stats=Object.entries(STAT_NAMES).map(([id,label])=>[label,fighter.stats[id]]);
+  const stats=Object.entries(STAT_NAMES).map(([id,label])=>
+    `<div><dt>${label}</dt><dd>${fighter.stats[id]}</dd><dd class="stat-note">${STAT_HELP[id]}</dd></div>`).join('');
   const effects=[
     ['Урон','×'+profile.damageScale.toFixed(2)],['Темп','×'+(1/profile.tempo).toFixed(2)],
-    ['Защита',Math.round(profile.damageReduction*100)+'%'],['Вес',profile.weight],
+    ['Снижение урона',Math.round(profile.damageReduction*100)+'%'],['Вес экипировки',profile.weight],
   ];
   const rows=entries=>entries.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
   return `<section class="alpha-panel hero-overview">
-    <h2>Характеристики</h2><dl class="alpha-stats">${rows(stats)}</dl>
-    <h2>В бою</h2><dl class="alpha-stats">${rows(effects)}</dl>
+    <h2>Характеристики</h2><dl class="hero-stat-guide">${stats}</dl>
+    <h2>В бою</h2><dl class="alpha-stats">${rows(effects)}</dl><p class="alpha-muted">Тяжёлое снаряжение замедляет атаки и восстановление выносливости.</p>
     <p>${e(origin?.name)} · ${traitNames.join(' · ')}</p>
     <h2>Изученные перки</h2><p>${learned.length?learned.map(perk=>e(perk.name)).join(' · '):'Пока нет'}</p>
-    <div class="alpha-actions"><button data-extra="growth">Повышения${fighter.growth.length?' · '+fighter.growth.length:''}</button>
-      <button data-do="train">Обучить</button><button data-do="clinic">Лечение</button><button data-extra="workshop">Ремонт</button></div>
+    <div class="alpha-actions"><button data-extra="growth"><img class="icon" src="assets/campaign-ui/icon-knowledge.webp" alt="">Повышения${fighter.growth.length?' · '+fighter.growth.length:''}</button>
+      <button data-do="train"><img class="icon" src="assets/ui/train.svg" alt="">Обучить</button><button data-do="clinic"><img class="icon" src="assets/campaign-ui/icon-health.webp" alt="">Лечение</button><button data-extra="workshop"><img class="icon" src="assets/ui/gear.svg" alt="">Ремонт</button></div>
   </section>`;
 }
 
@@ -90,19 +92,16 @@ function skills(school,fighter){
 }
 export function heroView(options) {
   const {school,fighter,canvas,headPicker,selectBar,tab}=options;
-  const max=school.maxHp(fighter);
   return `<section class="alpha-page hero-page">
     <header class="hero-heading"><div><h1>${e(fighter.name)}</h1>
       <p>${ROLES[fighter.role]} · Уровень ${fighter.level} · Опыт ${fighter.xp}/${school.xpGoal(fighter)}</p>
-      <p>${Math.ceil(fighter.hp)}/${max} здоровья · ${fighter.fatigue}% усталости · ${e(school.status(fighter))}</p></div>
+      <p>${e(school.status(fighter))} · Усталость ${fighter.fatigue}%</p></div>
       ${selectBar()}</header>
-    ${tab==='overview'?'<dl class="hero-quickstats">'+Object.entries(STAT_NAMES).map(([id,label])=>
-      '<div><dt>'+label+'</dt><dd>'+fighter.stats[id]+'</dd></div>').join('')+'</dl>':''}
+    ${fighterVitals(school,fighter)}
     <nav class="hero-tabs" aria-label="Разделы героя">${[['overview','Обзор'],['items','Снаряжение'],['skills','Навыки']].map(([id,label])=>
       `<button data-hero-tab="${id}" aria-pressed="${tab===id}">${label}</button>`).join('')}</nav>
     ${tab==='skills'?skills(school,fighter):`<div class="hero-layout">
-      ${silhouette(school,fighter,canvas,headPicker)}
-      ${tab==='items'?inventory(school,options):overview(school,fighter)}
+      ${tab==='items'?silhouette(school,fighter,canvas,headPicker)+inventory(school,options):overview(school,fighter)+silhouette(school,fighter,canvas,headPicker)}
     </div>`}
   </section>`;
 }

@@ -31,3 +31,7 @@
 ## Дороги Вольного Реля
 
 Граф маршрутов находится в `dist/world-map-data.js`. Поручения, события, регионы и лагерные улучшения описаны в `dist/expedition-data.js`. Поле `world` создаётся при чтении прежних сохранений на основе аренного местоположения. Основной маршрут и проверка описаны в [EXPEDITION.md](docs/folmer/EXPEDITION.md).
+
+## Формы и подготовка к бою
+
+[Задача #17](https://github.com/bunkovde-lab/tabletop-platform/issues/17). Формы кампании расширяет `dist/pickers.js`, шкалы строит `dist/fighter-ui.js`, макет окна задаёт `dist/interaction.css`. Атлас открытого шлема имеет ревизию 2, сборка выполняется через `python3 tools/asset-pipeline/build-classic-armory.py`. [Проверки и кадры](docs/folmer/MOBILE.md).

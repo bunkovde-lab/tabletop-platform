@@ -42,21 +42,28 @@ async function run() {
       await button('К торговцу').click();
 
       assert.ok(await page.locator('[data-item]').count()>104);
-      await page.locator('#quality').selectOption('common');
+      await page.locator('#quality').selectOption('common',{force:true});
       assert.equal(await page.locator('[data-item]').count(),52);
-      await page.locator('#category').selectOption('weapon');
+      await page.locator('#category').selectOption('weapon',{force:true});
       await page.locator('#compatible-only').check();
       await page.locator('[data-item=sica]').click();
       assert.match(await page.locator('#modal .armory-icon').getAttribute('style'),/--item-x:/);
       await page.getByRole('button',{name:/Купить и надеть/}).click();
-      await page.locator('#category').selectOption('armor');
+      await page.locator('#category').selectOption('armor',{force:true});
       await page.locator('[data-item=quilted-vest]').click();
       await page.getByRole('button',{name:/Купить и надеть/}).click();
       await cap('shop');
+      await page.locator('#category').selectOption('helmet',{force:true});
+      await page.locator('[data-item=helmet-open]').click();
+      assert.match(await page.locator('#modal').textContent(),/Риск получить критический удар/);
+      await page.getByRole('button',{name:/Купить и надеть/}).click();
+      await page.locator('#fighter-face').selectOption('face_soren',{force:true});
+      await page.locator('.hero-look canvas').scrollIntoViewIfNeeded();
+      await cap('helmet');
       await page.locator('[data-hero-tab=overview]').click();
       assert.match(await page.locator('[data-slot=weapon]').textContent(),/Изогнутая сика/);
       assert.match(await page.locator('[data-slot=armor]').textContent(),/Стёганка/);
-      assert.equal(await page.locator('[data-slot] .armory-icon:not(.armory-empty)').count(),3);
+      assert.equal(await page.locator('[data-slot] .armory-icon:not(.armory-empty)').count(),4);
       await cap('hero');
       await page.goto(base+'/index.html#skills');
       await page.locator('[data-hero-tab=skills][aria-pressed=true]').waitFor();
@@ -69,11 +76,11 @@ async function run() {
       await page.waitForFunction(()=>window.armoryTestGame?.scene.getScene('Arena').fighters[0].profile.classicArmory);
       const rig=await page.evaluate(()=>{
         const actor=window.armoryTestGame.scene.getScene('Arena').fighters[0];
-        return [actor.pack.id,actor.equipment.weapon_r.id,actor.equipment.chest_armor.id,actor.equipment.shoulder_armor_l?.id||null];
+        return [actor.pack.id,actor.equipment.weapon_r.id,actor.equipment.chest_armor.id,actor.equipment.shoulder_armor_l?.id||null,actor.equipment.helmet.id];
       });
-      assert.deepEqual(rig,['folmer-reference-v1','armory-sica','watch_chest',null]);
+      assert.deepEqual(rig,['folmer-reference-v1','armory-sica','watch_chest',null,'armory-open']);
       await page.locator('#inspect-cassius').click();
-      assert.equal(await page.locator('#info-content .armory-icon').count(),2);
+      assert.equal(await page.locator('#info-content .armory-icon').count(),3);
       await page.locator('#close-info').click();
       await cap('battle');
       assert.equal(requests.some(url=>url.includes('folmer-starter-')),false);

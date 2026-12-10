@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="alpha.css?v=mobile2">
   <link rel="stylesheet" href="arrival.css?v=mobile2">
   <link rel="stylesheet" href="phone.css?v=mobile2">
-  <link rel="stylesheet" href="hero.css?v=armory">
+  <link rel="stylesheet" href="hero.css?v=interaction1">
   <link rel="stylesheet" href="expedition.css?v=1">
+  <link rel="stylesheet" href="interaction.css?v=1">
 </head>
 <body>
   <header>
@@ -58,7 +59,7 @@
   <script type="module">
     const retry = document.getElementById('arrival-retry');
     retry.onclick = () => location.reload();
-    import('./sample.js?v=expedition1').catch(error => {
+    import('./sample.js?v=interaction1').catch(error => {
       document.getElementById('arrival-message').textContent = 'Не удалось загрузить кампанию. Проверь соединение.';
       document.getElementById('arrival-progress').hidden = true;
       retry.hidden = false;
