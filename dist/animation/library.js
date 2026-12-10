@@ -1,6 +1,6 @@
-import {matchesBone, validateAnatomyLayout} from './anatomy.js';
+import {matchesBone, validateAnatomyLayout} from './anatomy.js?v=arena-outfits';
 
-export const library={ready:false,rig:null,motions:null,profiles:null,packs:new Map(),defaultPack:null,labPreviewPack:null};
+export const library={ready:false,rig:null,motions:null,profiles:null,packs:new Map(),sharedResources:new Map(),heads:new Map(),armorSets:{},defaultPack:null,labPreviewPack:null};
 let loading;
 export async function fetchJSON(url){const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Не загружен ресурс '+url);return response.json();}
 export function validateManifest(m){
@@ -43,10 +43,16 @@ export function registerPack(m, url) {
   if (part.bone) m.byBone.set(part.bone, resource);
   else m.byAnatomy.set(part.anatomy, resource);
  }
+ if (m.kind === 'equipment') {
+  for (const resource of m.resources.values()) {
+   library.sharedResources.set(resource.id, resource);
+   if (resource.selectableHead && resource.anatomy === 'head') library.heads.set(resource.id, resource);
+  }
+ }
  library.packs.set(m.id, m);
  return m;
 }
-export async function prepareAnimationLibrary(){if(loading)return loading;loading=(async()=>{const root=new URL('../assets/',import.meta.url),[rig,motions,profiles,catalog]=await Promise.all(['rigs/humanoid_v1.json','animations/humanoid_motions_v1.json','animations/weapon_profiles_v1.json','packs/catalog.json'].map(p=>fetchJSON(new URL(p,root))));library.rig=rig;library.motions=motions.motions;library.profiles=profiles.profiles;for(const p of catalog.packs){const url=new URL(p.url,root);registerPack(await fetchJSON(url),url);}library.defaultPack=catalog.defaultPack;library.labPreviewPack=catalog.labPreviewPack;library.ready=true;return library})();return loading;}
+export async function prepareAnimationLibrary(){if(loading)return loading;loading=(async()=>{const root=new URL('../assets/',import.meta.url),[rig,motions,profiles,catalog]=await Promise.all(['rigs/humanoid_v1.json','animations/humanoid_motions_v1.json','animations/weapon_profiles_v1.json','packs/catalog.json'].map(p=>fetchJSON(new URL(p,root))));library.rig=rig;library.motions=motions.motions;library.profiles=profiles.profiles;for(const p of catalog.packs){const url=new URL(p.url,root);registerPack(await fetchJSON(url),url);}library.defaultPack=catalog.defaultPack;library.labPreviewPack=catalog.labPreviewPack;library.armorSets=catalog.armorSets||{};library.ready=true;return library})();return loading;}
 export function preloadAnimationPacks(scene){for(const p of library.packs.values())scene.load.image('anim-pack:'+p.id,new URL(p.atlas,p.baseURL).href+'?revision='+(p.revision||1));}
 export function registerAnimationFrames(scene,pack=null){for(const p of pack?[pack]:library.packs.values()){const texture=scene.textures.get('anim-pack:'+p.id);for(const [id,f] of Object.entries(p.frames))if(!texture.has(id))texture.add(id,0,...f.rect);}}
 export async function loadRuntimePack(scene, url) {

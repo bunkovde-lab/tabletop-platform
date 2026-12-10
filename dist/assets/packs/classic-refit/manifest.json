@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "id": "folmer-reference-v1",
   "version": 1,
   "standard": "FOLMER_HUMANOID_V1",
@@ -668,11 +668,11 @@
       ],
       "pivot": [
         98,
-        24
+        96
       ],
       "sourceSize": [
         200,
-        410
+        482
       ],
       "scale": 0.5,
       "offset": [
@@ -1014,7 +1014,7 @@
       "sockets": {}
     }
   ],
-  "displayName": "Классический · анатомия и броня",
+  "displayName": "Классический · анатомия",
   "anatomyLayout": "split",
   "shoulderLift": 11,
   "imageBudgetJustification": "15 anatomical segments, the original 13 removable items and four mutation resources.",

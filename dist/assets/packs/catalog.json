@@ -14,6 +14,52 @@
     {
       "id": "folmer-starter-female-v1",
       "url": "packs/folmer-starter-female-v1/manifest.runtime.json"
+    },
+    {
+      "id": "folmer-wardrobe-v1",
+      "url": "packs/arena-wardrobe/manifest.runtime.json"
     }
-  ]
+  ],
+  "armorSets": {
+    "classic": {
+      "name": "Классическая сталь",
+      "slots": {
+        "chest_armor": "chest",
+        "waist_armor": "waist",
+        "shoulder_armor_l": "shoulder",
+        "shoulder_armor_r": "shoulder",
+        "bracer_l": "bracer",
+        "bracer_r": "bracer",
+        "glove_l": "glove",
+        "glove_r": "glove",
+        "thigh_armor_l": "thigh_guard",
+        "thigh_armor_r": "thigh_guard",
+        "shin_armor_l": "greave",
+        "shin_armor_r": "greave",
+        "helmet": "helmet",
+        "boot_l": "boot",
+        "boot_r": "boot"
+      }
+    },
+    "watch": {
+      "name": "Дозорный · сталь и кожа",
+      "slots": {
+        "helmet": "watch_helmet",
+        "chest_armor": "watch_chest",
+        "waist_armor": "watch_waist",
+        "shoulder_armor_l": "watch_shoulder",
+        "shoulder_armor_r": "watch_shoulder",
+        "bracer_l": "watch_bracer",
+        "bracer_r": "watch_bracer",
+        "glove_l": "watch_glove",
+        "glove_r": "watch_glove",
+        "thigh_armor_l": "watch_thigh",
+        "thigh_armor_r": "watch_thigh",
+        "shin_armor_l": "watch_greave",
+        "shin_armor_r": "watch_greave",
+        "boot_l": "watch_boot",
+        "boot_r": "watch_boot"
+      }
+    }
+  }
 }

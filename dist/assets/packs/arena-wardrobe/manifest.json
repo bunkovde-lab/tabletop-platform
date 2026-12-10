@@ -1,0 +1,365 @@
+{
+  "id": "folmer-wardrobe-v1",
+  "revision": 1,
+  "version": 1,
+  "standard": "FOLMER_HUMANOID_V1",
+  "kind": "equipment",
+  "displayName": "Оружейная и лица",
+  "license": "Project-owned generated art",
+  "equipment": [
+    {
+      "id": "watch_helmet",
+      "displayName": "Дозорный · Закрытый шлем",
+      "image": "sprites/watch_helmet.png",
+      "slots": [
+        "helmet"
+      ],
+      "sourceSize": [
+        242,
+        334
+      ],
+      "pivot": [
+        100,
+        276
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    },
+    {
+      "id": "watch_chest",
+      "displayName": "Дозорный · Панцирь",
+      "image": "sprites/watch_chest.png",
+      "slots": [
+        "chest_armor"
+      ],
+      "sourceSize": [
+        354,
+        566
+      ],
+      "pivot": [
+        182,
+        444
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 6.5
+    },
+    {
+      "id": "watch_waist",
+      "displayName": "Дозорный · Набедренник",
+      "image": "sprites/watch_waist.png",
+      "slots": [
+        "waist_armor"
+      ],
+      "sourceSize": [
+        418,
+        356
+      ],
+      "pivot": [
+        206,
+        74
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_shoulder",
+      "displayName": "Дозорный · Наплечник",
+      "image": "sprites/watch_shoulder.png",
+      "slots": [
+        "shoulder_armor_l",
+        "shoulder_armor_r"
+      ],
+      "sourceSize": [
+        194,
+        332
+      ],
+      "pivot": [
+        102,
+        84
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_bracer",
+      "displayName": "Дозорный · Наруч",
+      "image": "sprites/watch_bracer.png",
+      "slots": [
+        "bracer_l",
+        "bracer_r"
+      ],
+      "sourceSize": [
+        152,
+        290
+      ],
+      "pivot": [
+        78,
+        38
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_glove",
+      "displayName": "Дозорный · Перчатка",
+      "image": "sprites/watch_glove.png",
+      "slots": [
+        "glove_l",
+        "glove_r"
+      ],
+      "sourceSize": [
+        106,
+        142
+      ],
+      "pivot": [
+        52,
+        46
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    },
+    {
+      "id": "watch_thigh",
+      "displayName": "Дозорный · Набедренная накладка",
+      "image": "sprites/watch_thigh.png",
+      "slots": [
+        "thigh_armor_l",
+        "thigh_armor_r"
+      ],
+      "sourceSize": [
+        220,
+        372
+      ],
+      "pivot": [
+        112,
+        44
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_greave",
+      "displayName": "Дозорный · Понож с наколенником",
+      "image": "sprites/watch_greave.png",
+      "slots": [
+        "shin_armor_l",
+        "shin_armor_r"
+      ],
+      "sourceSize": [
+        178,
+        446
+      ],
+      "pivot": [
+        90,
+        70
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    },
+    {
+      "id": "watch_boot",
+      "displayName": "Дозорный · Сапог",
+      "image": "sprites/watch_boot.png",
+      "slots": [
+        "boot_l",
+        "boot_r"
+      ],
+      "sourceSize": [
+        198,
+        158
+      ],
+      "pivot": [
+        50,
+        78
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    }
+  ],
+  "mutationResources": [
+    {
+      "id": "face_vale",
+      "displayName": "Вейл · тёмные кудри",
+      "selectableHead": true,
+      "image": "sprites/face_vale.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_soren",
+      "displayName": "Сорен · рыжая борода",
+      "selectableHead": true,
+      "image": "sprites/face_soren.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_merek",
+      "displayName": "Мерек · седая щетина",
+      "selectableHead": true,
+      "image": "sprites/face_merek.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_runa",
+      "displayName": "Руна · рыжая коса",
+      "selectableHead": true,
+      "image": "sprites/face_runa.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_nara",
+      "displayName": "Нара · тугие косы",
+      "selectableHead": true,
+      "image": "sprites/face_nara.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_liv",
+      "displayName": "Лив · короткие волосы",
+      "selectableHead": true,
+      "image": "sprites/face_liv.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  ]
+}

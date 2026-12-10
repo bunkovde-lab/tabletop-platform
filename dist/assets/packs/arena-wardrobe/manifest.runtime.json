@@ -1,0 +1,609 @@
+{
+  "id": "folmer-wardrobe-v1",
+  "revision": 1,
+  "version": 1,
+  "standard": "FOLMER_HUMANOID_V1",
+  "kind": "equipment",
+  "displayName": "\u041e\u0440\u0443\u0436\u0435\u0439\u043d\u0430\u044f \u0438 \u043b\u0438\u0446\u0430",
+  "license": "Project-owned generated art",
+  "equipment": [
+    {
+      "id": "watch_helmet",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u0417\u0430\u043a\u0440\u044b\u0442\u044b\u0439 \u0448\u043b\u0435\u043c",
+      "image": "sprites/watch_helmet.png",
+      "slots": [
+        "helmet"
+      ],
+      "sourceSize": [
+        242,
+        334
+      ],
+      "pivot": [
+        100,
+        276
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    },
+    {
+      "id": "watch_chest",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u041f\u0430\u043d\u0446\u0438\u0440\u044c",
+      "image": "sprites/watch_chest.png",
+      "slots": [
+        "chest_armor"
+      ],
+      "sourceSize": [
+        354,
+        566
+      ],
+      "pivot": [
+        182,
+        444
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 6.5
+    },
+    {
+      "id": "watch_waist",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u041d\u0430\u0431\u0435\u0434\u0440\u0435\u043d\u043d\u0438\u043a",
+      "image": "sprites/watch_waist.png",
+      "slots": [
+        "waist_armor"
+      ],
+      "sourceSize": [
+        418,
+        356
+      ],
+      "pivot": [
+        206,
+        74
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_shoulder",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u041d\u0430\u043f\u043b\u0435\u0447\u043d\u0438\u043a",
+      "image": "sprites/watch_shoulder.png",
+      "slots": [
+        "shoulder_armor_l",
+        "shoulder_armor_r"
+      ],
+      "sourceSize": [
+        194,
+        332
+      ],
+      "pivot": [
+        102,
+        84
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_bracer",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u041d\u0430\u0440\u0443\u0447",
+      "image": "sprites/watch_bracer.png",
+      "slots": [
+        "bracer_l",
+        "bracer_r"
+      ],
+      "sourceSize": [
+        152,
+        290
+      ],
+      "pivot": [
+        78,
+        38
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_glove",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u041f\u0435\u0440\u0447\u0430\u0442\u043a\u0430",
+      "image": "sprites/watch_glove.png",
+      "slots": [
+        "glove_l",
+        "glove_r"
+      ],
+      "sourceSize": [
+        106,
+        142
+      ],
+      "pivot": [
+        52,
+        46
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    },
+    {
+      "id": "watch_thigh",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u041d\u0430\u0431\u0435\u0434\u0440\u0435\u043d\u043d\u0430\u044f \u043d\u0430\u043a\u043b\u0430\u0434\u043a\u0430",
+      "image": "sprites/watch_thigh.png",
+      "slots": [
+        "thigh_armor_l",
+        "thigh_armor_r"
+      ],
+      "sourceSize": [
+        220,
+        372
+      ],
+      "pivot": [
+        112,
+        44
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10
+    },
+    {
+      "id": "watch_greave",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u041f\u043e\u043d\u043e\u0436 \u0441 \u043d\u0430\u043a\u043e\u043b\u0435\u043d\u043d\u0438\u043a\u043e\u043c",
+      "image": "sprites/watch_greave.png",
+      "slots": [
+        "shin_armor_l",
+        "shin_armor_r"
+      ],
+      "sourceSize": [
+        178,
+        446
+      ],
+      "pivot": [
+        90,
+        70
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    },
+    {
+      "id": "watch_boot",
+      "displayName": "\u0414\u043e\u0437\u043e\u0440\u043d\u044b\u0439 \u00b7 \u0421\u0430\u043f\u043e\u0433",
+      "image": "sprites/watch_boot.png",
+      "slots": [
+        "boot_l",
+        "boot_r"
+      ],
+      "sourceSize": [
+        198,
+        158
+      ],
+      "pivot": [
+        50,
+        78
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "depth": 10,
+      "coversAnatomy": true
+    }
+  ],
+  "mutationResources": [
+    {
+      "id": "face_vale",
+      "displayName": "\u0412\u0435\u0439\u043b \u00b7 \u0442\u0451\u043c\u043d\u044b\u0435 \u043a\u0443\u0434\u0440\u0438",
+      "selectableHead": true,
+      "image": "sprites/face_vale.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_soren",
+      "displayName": "\u0421\u043e\u0440\u0435\u043d \u00b7 \u0440\u044b\u0436\u0430\u044f \u0431\u043e\u0440\u043e\u0434\u0430",
+      "selectableHead": true,
+      "image": "sprites/face_soren.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_merek",
+      "displayName": "\u041c\u0435\u0440\u0435\u043a \u00b7 \u0441\u0435\u0434\u0430\u044f \u0449\u0435\u0442\u0438\u043d\u0430",
+      "selectableHead": true,
+      "image": "sprites/face_merek.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_runa",
+      "displayName": "\u0420\u0443\u043d\u0430 \u00b7 \u0440\u044b\u0436\u0430\u044f \u043a\u043e\u0441\u0430",
+      "selectableHead": true,
+      "image": "sprites/face_runa.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_nara",
+      "displayName": "\u041d\u0430\u0440\u0430 \u00b7 \u0442\u0443\u0433\u0438\u0435 \u043a\u043e\u0441\u044b",
+      "selectableHead": true,
+      "image": "sprites/face_nara.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "face_liv",
+      "displayName": "\u041b\u0438\u0432 \u00b7 \u043a\u043e\u0440\u043e\u0442\u043a\u0438\u0435 \u0432\u043e\u043b\u043e\u0441\u044b",
+      "selectableHead": true,
+      "image": "sprites/face_liv.png",
+      "anatomy": "head",
+      "sourceSize": [
+        512,
+        512
+      ],
+      "pivot": [
+        216,
+        340
+      ],
+      "proximal": [
+        216,
+        340
+      ],
+      "scale": 0.46,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  ],
+  "atlas": "atlas.png",
+  "frames": {
+    "watch_chest": {
+      "rect": [
+        4,
+        4,
+        354,
+        566
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        354,
+        566
+      ]
+    },
+    "watch_greave": {
+      "rect": [
+        366,
+        4,
+        178,
+        446
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        178,
+        446
+      ]
+    },
+    "face_vale": {
+      "rect": [
+        552,
+        4,
+        307,
+        373
+      ],
+      "trim": [
+        81,
+        39
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "face_runa": {
+      "rect": [
+        867,
+        4,
+        282,
+        373
+      ],
+      "trim": [
+        88,
+        38
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "watch_thigh": {
+      "rect": [
+        1157,
+        4,
+        220,
+        372
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        220,
+        372
+      ]
+    },
+    "face_liv": {
+      "rect": [
+        1385,
+        4,
+        277,
+        369
+      ],
+      "trim": [
+        91,
+        42
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "face_soren": {
+      "rect": [
+        1670,
+        4,
+        298,
+        368
+      ],
+      "trim": [
+        92,
+        41
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "face_merek": {
+      "rect": [
+        4,
+        578,
+        298,
+        366
+      ],
+      "trim": [
+        85,
+        46
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "face_nara": {
+      "rect": [
+        310,
+        578,
+        275,
+        365
+      ],
+      "trim": [
+        100,
+        44
+      ],
+      "sourceSize": [
+        512,
+        512
+      ]
+    },
+    "watch_waist": {
+      "rect": [
+        593,
+        578,
+        418,
+        356
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        418,
+        356
+      ]
+    },
+    "watch_helmet": {
+      "rect": [
+        1019,
+        578,
+        242,
+        334
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        242,
+        334
+      ]
+    },
+    "watch_shoulder": {
+      "rect": [
+        1269,
+        578,
+        194,
+        332
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        194,
+        332
+      ]
+    },
+    "watch_bracer": {
+      "rect": [
+        1471,
+        578,
+        152,
+        290
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        152,
+        290
+      ]
+    },
+    "watch_boot": {
+      "rect": [
+        1631,
+        578,
+        198,
+        158
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        198,
+        158
+      ]
+    },
+    "watch_glove": {
+      "rect": [
+        1837,
+        578,
+        106,
+        142
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        106,
+        142
+      ]
+    }
+  },
+  "resourceCount": 15
+}

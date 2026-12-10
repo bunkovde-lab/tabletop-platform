@@ -826,9 +826,7 @@
       ]
     }
   ],
-  "displayName": "Мужчина · Стартовая броня",
-  "starterEquipment": {
-    "chest_armor": "starter_chest",
-    "shoulder_armor_l": "starter_shoulder"
-  }
+  "displayName": "Эталон · мужчина",
+  "starterEquipment": {},
+  "revision": 2
 }

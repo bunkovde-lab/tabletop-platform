@@ -826,9 +826,7 @@
       ]
     }
   ],
-  "displayName": "Женщина · Стартовая броня",
-  "starterEquipment": {
-    "chest_armor": "starter_chest",
-    "shoulder_armor_l": "starter_shoulder"
-  }
+  "displayName": "Эталон · женщина",
+  "starterEquipment": {},
+  "revision": 2
 }

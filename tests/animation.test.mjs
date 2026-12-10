@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {solveTwoBone,softReach} from '../dist/animation/math.js';
 import {AnimationController,profilePhase,sampleMotion} from '../dist/animation/controller.js';
-import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=classic-refit';
+import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=arena-outfits';
 import {PaintedFighter} from '../dist/folmer-rig.js';
 const json=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
 const rig=json('assets/rigs/humanoid_v1.json'),motions=json('assets/animations/humanoid_motions_v1.json').motions,profiles=json('assets/animations/weapon_profiles_v1.json').profiles,manifest=json('assets/packs/reference/manifest.runtime.json');
@@ -114,15 +114,16 @@ for (const side of [0,1]) {
  classicFighter.side = side;
  for (const [motion, phase] of [['idle',0],['shield_block',.48],['horizontal',.48]]) {
   for(let i=0;i<20;i++)classicFighter.pose({animOverride:motion,animPhase:phase},1/60);
-  const hand = classicFighter.controller.world.hand_l;
+  const grip = classicFighter.controller.socket('shield');
   const shield = classicFighter.equipment.shield.image;
   const shape = classicFighter.resource('shield');
-  assert(Math.abs(shield.rotation + hand.angle) < 1e-8, 'shield hangs vertically');
+  assert.equal(shield.parentContainer,classicFighter.root, 'shield draws above the complete body and waist');
+  assert(Math.abs(shield.rotation) < 1e-8, 'shield hangs vertically');
   const frame = classic.frames.shield;
   const px = (shape.pivot[0]-frame.trim[0])*shape.scale;
   const py = (shape.pivot[1]-frame.trim[1])*shape.scale;
-  assert(Math.abs(shield.x + px * Math.cos(shield.rotation) - py * Math.sin(shield.rotation)) < 1e-8);
-  assert(Math.abs(shield.y + px * Math.sin(shield.rotation) + py * Math.cos(shield.rotation) - rig.gripOffset) < 1e-8, 'shield grip stays on the palm');
+  assert(Math.abs(shield.x + px - grip.x) < 1e-8);
+  assert(Math.abs(shield.y + py - grip.y) < 1e-8, 'shield grip stays on the palm');
   assert(shape.depth > classicFighter.resource('glove').depth, 'shield face covers the gripping glove');
  }
 }
@@ -142,3 +143,32 @@ assert(classicFighter.sprites.foot_r.visible);
 classicFighter.setPack(split.id);
 assert.equal(classicFighter.controller.local.arm_l_upper.y, shoulderY);
 console.log('Classic refit: six independent far sprites, shoulder reset, vertical shield grip and reversible helmet/boot coverage PASS');
+
+const wardrobe = json('assets/packs/arena-wardrobe/manifest.runtime.json');
+registerPack(wardrobe, 'https://example.test/wardrobe/manifest.runtime.json');
+assert.equal(library.heads.size,6);
+assert.equal(wardrobe.equipment.length,9);
+for (const gender of ['male','female']) {
+ const starter = json('assets/packs/folmer-starter-'+gender+'-v1/manifest.runtime.json');
+ registerPack(starter,'https://example.test/'+gender+'/manifest.runtime.json');
+ const actor = new PaintedFighter(scene,gender,true,0,{assetPack:starter.id});
+ for (const slot of ['waist_armor','chest_armor','shoulder_armor_l']) assert.equal(actor.equipment[slot]?.id,undefined);
+ for (const head of library.heads.values()) {
+  actor.setHeadVariant(head.id);
+  assert.equal(actor.partForBone(actor.controller.bindings.head).id,head.id);
+ }
+ actor.setMutation('head');
+ assert.equal(actor.partForBone(actor.controller.bindings.head).id,'crown_head');
+ actor.setMutation('none');
+ assert.equal(actor.partForBone(actor.controller.bindings.head).id,'face_liv');
+ actor.equip('helmet','watch_helmet');
+ assert(!actor.sprites.head.visible);
+ actor.equip('helmet',null);
+ assert(actor.sprites.head.visible);
+ for (const suit of Object.values(json('assets/packs/catalog.json').armorSets)) {
+  for (const [slot,id] of Object.entries(suit.slots)) actor.equip(slot,id);
+  actor.equip('waist_armor',null);
+  assert(!actor.equipment.waist_armor.image.visible && actor.equipment.chest_armor.image.visible);
+ }
+}
+console.log('Wardrobe: two bare starters, six compatible faces, full presets, independent waist removal and reversible head coverage PASS');

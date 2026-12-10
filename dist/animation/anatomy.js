@@ -70,3 +70,13 @@ export function heldItemTransform(resource, frame, slot, controller) {
  const result = spriteTransform(resource, frame, 0, angle);
  return {...result, x:result.x + x, y:result.y + y};
 }
+
+export function shieldTransform(resource, frame, controller) {
+ const socket = controller.rig.sockets.shield;
+ const hand = controller.world[socket.bone];
+ const angle = (resource.upright ? 0 : hand.angle) + (resource.angle || 0);
+ const t = spriteTransform(resource, frame, 0, angle);
+ const [x, y] = socket.position;
+ const cos = Math.cos(hand.angle), sin = Math.sin(hand.angle);
+ return {...t, x:t.x + hand.x + x*cos - y*sin, y:t.y + hand.y + x*sin + y*cos};
+}

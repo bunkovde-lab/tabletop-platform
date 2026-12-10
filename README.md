@@ -4,10 +4,17 @@
 
 ## Игра и лаборатория
 
+- [Игра на GitHub Pages](https://bunkovde-lab.github.io/tabletop-platform/) и [лаборатория](https://bunkovde-lab.github.io/tabletop-platform/rig-lab.html). GitHub Pages получает проверенный `main`.
 - [Игра на ChatGPT Sites](https://lanista-painted-arena.jazzywren11.chatgpt.site/) и [лаборатория ANIM-001](https://lanista-painted-arena.jazzywren11.chatgpt.site/rig-lab.html) открываются с доступом к существующему сайту.
 - Локальный запуск из корня репозитория — `python3 -m http.server 8000 --directory dist`. Откройте `http://localhost:8000/` для игры и `http://localhost:8000/rig-lab.html` для лаборатории.
 - GitHub Actions проверяет игру и публикует `dist/` из `main`, если в настройках GitHub Pages в поле **Source** выбрано **GitHub Actions**. Ссылку на публикацию показывает задача `deploy`.
 - Сохранения привязаны к адресу сайта. Для продолжения существующей партии открывайте её на исходном адресе.
+
+## Передача разработки
+
+- [Состояние проекта](PROJECT_STATE.md), [передача работы](HANDOFF.md), [очередь](TASKS.md) и [дорожная карта](ROADMAP.md).
+- [Архитектура](ARCHITECTURE.md), [игровой дизайн](GAME_DESIGN.md), [решения](DECISIONS.md) и [художественный стандарт](ART_STANDARD.md).
+- [Проверки](TESTING.md), [известные дефекты](KNOWN_BUGS.md) и [история изменений](CHANGELOG.md).
 
 ## Работа с ассетами
 
