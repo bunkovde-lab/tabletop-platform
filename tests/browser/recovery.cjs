@@ -192,7 +192,7 @@ async function main() {
       await game.locator('#screen[data-view=gear] canvas').first().waitFor();
       await game.locator('#fighter-face').selectOption('face_merek');
       await game.reload();
-      await game.locator('#screen[data-view=school] .alpha-camp-banner').waitFor();
+      await game.locator('#screen[data-view=gear] canvas').first().waitFor();
       assert.equal(await game.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')).roster[0].headVariant),'face_merek');
       await game.evaluate(async()=>{
         const {School,SAVE_KEY}=await import('./school.js');
@@ -202,7 +202,7 @@ async function main() {
         localStorage.setItem(SAVE_KEY,JSON.stringify(school.export()));
       });
       await game.reload();
-      await game.locator('#screen[data-view=school] .alpha-camp-banner').waitFor();
+      await game.locator('#screen[data-view=gear] canvas').first().waitFor();
       const settlement=game.locator('footer [data-view=settlement]');
       await settlement.click();
       await game.locator('.settlement-screen').waitFor();

@@ -106,6 +106,8 @@ async function run() {
       await screen('map').waitFor();
       assert.equal((await readSave()).roster[0].name, 'Аста');
       await page.locator('#system').click();
+      await page.reload();
+      await screen('menu').waitFor();
       await button('Восстановить предыдущую кампанию').click();
       await button('Восстановить').click();
       await screen('map').waitFor();

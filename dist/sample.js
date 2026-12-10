@@ -28,8 +28,9 @@ try {
 const scrolls={},treeScrolls={};let preferences={};
 try{preferences=JSON.parse(localStorage.getItem('lanista-ui-v10')||'{}')||{}}catch{}
 let renderedKey='',category=preferences.category||'all',quality=preferences.quality||'all';
+const campaignViews=['arena','school','settlement','company','gear','journal','skills','map'];
 const hashView=location.hash.slice(1);
-const linkedView=['arena','school','settlement','company','gear','journal','skills','map'].includes(hashView) ? hashView : 'map';
+const linkedView=campaignViews.includes(hashView) ? hashView : 'map';
 let selected=school.state.roster[0].id;
 try { selected=localStorage.getItem('sample-selected')||selected; } catch {}
 let view=hasSave&&hashView!=='menu'?linkedView:'menu',trader=false,perk=null;
@@ -62,7 +63,9 @@ function headPicker(fighter) {
  ).join('')}</select></label>`;
 }
 function selectBar(){return `<div class="toolbar"><label>Боец <select id="fighter-select">${school.state.roster.map(f=>`<option value="${e(f.id)}"${f.id===fighter().id?' selected':''}>${e(f.name)}</option>`).join('')}</select></label><span>${school.talentPoints(fighter())} очк. перков</span></div>`}
-function render(){figures.clear();const previousMap=document.querySelector('.campaign-map-viewport');if(previousMap)mapScroll=[previousMap.scrollLeft,previousMap.scrollTop];if(renderedKey){scrolls[renderedKey]=$('screen').scrollTop;const tree=document.querySelector('.tree-viewport');if(tree)treeScrolls[renderedKey]=[tree.scrollLeft,tree.scrollTop];}const key=[view,selected,trader,category,quality].join(':');save();$('day').innerHTML='<img class="campaign-icon" src="assets/campaign-ui/icon-day.webp" alt=""><span>День +1 · '+school.upkeep()+' ден.</span>';$('resources').innerHTML=`<span><img class="campaign-icon" src="assets/campaign-ui/icon-day.webp" alt="">День ${school.state.day}</span><span><img class="campaign-icon" src="assets/campaign-ui/icon-coins.webp" alt="">${school.state.gold} ден.</span><span><img src="assets/ui/fame.svg" alt="">Слава ${school.state.fame}</span>${school.state.event?'<button class="alpha-event" data-header-event aria-label="Открыть событие">Событие</button>':''}`;document.querySelectorAll('footer [data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('selected',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const f=fighter();let html='';if(view==='map')html=campaignMapView({school,chosen:mapChoice,selected:f.id,canvas,zoom:mapZoom});if(view==='settlement')html=settlementView({school,selected:f.id,canvas});if(view==='menu')html=menuView({hasSave,hasBackup});
+function render(){
+ if(hasSave){const hash=view==='creator'?'menu':view;if(location.hash!=='#'+hash)history.replaceState(null,'','#'+hash);}
+ figures.clear();const previousMap=document.querySelector('.campaign-map-viewport');if(previousMap)mapScroll=[previousMap.scrollLeft,previousMap.scrollTop];if(renderedKey){scrolls[renderedKey]=$('screen').scrollTop;const tree=document.querySelector('.tree-viewport');if(tree)treeScrolls[renderedKey]=[tree.scrollLeft,tree.scrollTop];}const key=[view,selected,trader,category,quality].join(':');save();$('day').innerHTML='<img class="campaign-icon" src="assets/campaign-ui/icon-day.webp" alt=""><span>День +1 · '+school.upkeep()+' ден.</span>';$('resources').innerHTML=`<span><img class="campaign-icon" src="assets/campaign-ui/icon-day.webp" alt="">День ${school.state.day}</span><span><img class="campaign-icon" src="assets/campaign-ui/icon-coins.webp" alt="">${school.state.gold} ден.</span><span><img src="assets/ui/fame.svg" alt="">Слава ${school.state.fame}</span>${school.state.event?'<button class="alpha-event" data-header-event aria-label="Открыть событие">Событие</button>':''}`;document.querySelectorAll('footer [data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('selected',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const f=fighter();let html='';if(view==='map')html=campaignMapView({school,chosen:mapChoice,selected:f.id,canvas,zoom:mapZoom});if(view==='settlement')html=settlementView({school,selected:f.id,canvas});if(view==='menu')html=menuView({hasSave,hasBackup});
 if(view==='creator')html=createHeroView();
 if(view==='company')html=companyView({school,selected:f.id,canvas});
 if(view==='school')html=selectBar()+campView({school,fighter:f});
@@ -190,4 +193,9 @@ $('content').addEventListener('click',ev=>{
  try{school.studyManual(fighter().id,button.dataset.manual);render();openBuild();}
  catch(err){$('content').insertAdjacentHTML('afterbegin',`<p class="notice">${e(err.message)}</p>`);}
 });
-$('close').onclick=()=>$('modal').close();$('day').onclick=()=>{try{const report=school.nextDay();save();render();modal('Новый день',report.map(x=>`<p>${e(x)}</p>`).join(''))}catch(err){modal('Недоступно',`<p>${e(err.message)}</p>`)}};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});$('system').onclick=()=>{view='menu';render()};$('resources').addEventListener('click',ev=>{if(ev.target.closest('[data-header-event]'))extras.handle({dataset:{extra:'event'}},fighter());});const extras=installExtras({school,$,e,modal,render,fighter,canvas,paint,save,select:id=>{selected=id},go:v=>{view=v;render()}});if(school.state.pendingBattle&&view!=='menu'){location.replace('battle.html')}else render();
+$('close').onclick=()=>$('modal').close();$('day').onclick=()=>{try{const report=school.nextDay();save();render();modal('Новый день',report.map(x=>`<p>${e(x)}</p>`).join(''))}catch(err){modal('Недоступно',`<p>${e(err.message)}</p>`)}};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});$('system').onclick=()=>{view='menu';render()};$('resources').addEventListener('click',ev=>{if(ev.target.closest('[data-header-event]'))extras.handle({dataset:{extra:'event'}},fighter());});const extras=installExtras({school,$,e,modal,render,fighter,canvas,paint,save,select:id=>{selected=id},go:v=>{view=v;render()}});window.addEventListener('hashchange',()=>{
+ if(!hasSave)return;
+ const target=location.hash.slice(1);
+ if(target==='menu'||campaignViews.includes(target)){view=target;render();}
+});
+if(school.state.pendingBattle&&view!=='menu'){location.replace('battle.html')}else render();
