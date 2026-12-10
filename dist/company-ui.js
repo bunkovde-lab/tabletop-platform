@@ -24,7 +24,7 @@ export function menuView({hasSave, hasBackup}) {
   </section>`;
 }
 
-export function creatorView({draft, preview, canvas, faces}) {
+export function creatorView({draft, preview, portrait, faces}) {
   const e = escapeText;
   function options(entries, selected) {
     return entries.map(([id, label]) =>
@@ -32,7 +32,7 @@ export function creatorView({draft, preview, canvas, faces}) {
   }
   const origin = BACKGROUNDS.find(bg => bg.id === draft.origin);
   return `<section class="alpha-creator alpha-page">
-    <div class="alpha-character-preview">${canvas(preview)}</div>
+    <div class="alpha-character-preview">${portrait(preview)}</div>
     <form id="company-creator" class="alpha-panel">
       <h1>Командир компании</h1>
       <label>Имя<input name="name" required maxlength="40" value="${e(draft.name)}" autocomplete="off"></label>
@@ -50,32 +50,46 @@ export function creatorView({draft, preview, canvas, faces}) {
   </section>`;
 }
 
-export function companyView({school, selected, canvas}) {
+export function rosterPicker({school, selected, portrait}) {
+  return `<div class="roster-picker" role="group" aria-label="Выбрать бойца">${school.state.roster.map((member,index) => {
+    const commander = index === 0;
+    const role = ROLES[member.role];
+    const status = school.status(member);
+    return `<button type="button" class="roster-choice" data-select="${escapeText(member.id)}"
+      aria-pressed="${member.id===selected}" aria-label="${escapeText([member.name,commander?'Командир':null,role,status].filter(Boolean).join(' · '))}">
+      <span class="roster-face ${member.role}" aria-hidden="true">${portrait(member)}
+        <img class="roster-emblem" src="assets/ui/${commander?'fame':member.role==='murmillo'?'guard':'attack'}.svg" alt="">
+      </span>
+      <strong>${escapeText(member.name)}</strong>
+    </button>`;
+  }).join('')}</div>`;
+}
+
+export function companyView({school, selected, portrait}) {
   const e = escapeText;
   const {wages, camp} = school.dailyExpenses();
   const members = school.state.roster;
-  return `<section class="alpha-page">
+  const member = members.find(f => f.id === selected) || members[0];
+  const commander = member.id === members[0].id;
+  const gear = Object.keys(member.equipment).map(slot => school.gear(member,slot)).filter(Boolean);
+  return `<section class="alpha-page company-page">
     <div class="alpha-heading">
       <div><h1>Вольная компания</h1><p>Состав ${members.length}/6 · Жалование ${wages} ден. · Лагерь ${camp} ден. в день</p></div>
       <button data-extra="recruit" class="alpha-primary">Нанять бойца</button>
     </div>
-    <div class="alpha-roster">${members.map((member, index) => `<article class="alpha-panel alpha-member${member.id === selected ? ' is-selected' : ''}">
-      <button data-select="${e(member.id)}" aria-pressed="${member.id === selected}">
-        ${canvas(member)}<strong>${e(member.name)}</strong>
-        <span>${index === 0 ? 'Командир · ' : ''}${ROLES[member.role]} · ур. ${member.level}</span>
-      </button>
-      <div class="armory-line">${Object.keys(member.equipment).flatMap(slot=>{
-        const equipped=school.gear(member,slot);
-        return equipped?[`<span title="${e(equipped.name)}">${armoryIcon(equipped)}</span>`]:[];
-      }).join('')}</div>
-      ${fighterVitals(school,member)}
-      <p>Усталость ${member.fatigue}%</p>
-      <p class="alpha-muted">${e(school.status(member))}</p>
-      ${member.id === selected ? `<div class="alpha-actions">
+    ${rosterPicker({school,selected,portrait})}
+    <article class="alpha-panel company-member">
+      <h2>${e(member.name)}</h2>
+      <p>${commander?'Командир · ':''}${ROLES[member.role]} · Ур. ${member.level}</p>
+      <p>${e(school.status(member))} · Усталость ${member.fatigue}%</p>
+      <div class="alpha-actions">
         <button data-do="gear">Герой</button><button data-do="clinic">Лечение</button>
-        <button data-do="train">Обучение</button>${index ? '<button data-do="dismiss"'+(member.task?' disabled':'')+'>Отпустить</button>' : ''}
-      </div>` : ''}
-    </article>`).join('')}</div>
+        <button data-do="train">Обучение</button>${commander?'':'<button data-do="dismiss"'+(member.task?' disabled':'')+'>Отпустить</button>'}
+      </div>
+      ${fighterVitals(school,member)}
+      ${gear.length?`<div class="armory-line" aria-label="Надетое снаряжение">${gear.map(item=>
+        `<span title="${e(item.name)}" role="img" aria-label="${e(item.name)}">${armoryIcon(item)}</span>`).join('')}</div>`:''}
+    </article>
   </section>`;
 }
 

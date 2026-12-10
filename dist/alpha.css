@@ -53,9 +53,6 @@ body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
 .alpha-heading, .alpha-actions { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
 .alpha-heading { justify-content: space-between; margin-bottom: 1rem; }
 .alpha-roster { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: .75rem; margin: .8rem 0; }
-.alpha-member.is-selected { border-color: var(--alpha-bronze); }
-.alpha-member > button { display: grid; width: 100%; justify-items: center; text-align: center; gap: .25rem; }
-.alpha-member canvas { width: 100%; height: 145px; object-fit: contain; }
 .alpha-camp-banner { min-height: 220px; display: grid; align-content: end; padding: 1.4rem; border-radius: .4rem; background: linear-gradient(transparent,#151716e6),url(assets/folmer/refuge.png) center 56%/cover; }
 .alpha-journal { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: .75rem; }
 .alpha-journal article { margin-top: .75rem; }

@@ -29,6 +29,7 @@ async function run() {
       };
       await page.goto(base+'/index.html');
       await button('Новая игра').click();
+      await page.locator('select[name=headVariant]').selectOption('face_soren',{force:true});
       await button('Основать компанию').click();
       await page.locator('[data-view=gear]').click();
       assert.equal(await page.locator('#fighter-appearance').count(),0);
@@ -57,10 +58,9 @@ async function run() {
       await page.locator('[data-item=helmet-open]').click();
       assert.match(await page.locator('#modal').textContent(),/Риск получить критический удар/);
       await page.getByRole('button',{name:/Купить и надеть/}).click();
-      await page.locator('#fighter-face').selectOption('face_soren',{force:true});
+      assert.equal(await page.locator('#fighter-face').count(),0);
       await page.locator('.hero-look canvas').scrollIntoViewIfNeeded();
       await cap('helmet');
-      await page.locator('[data-hero-tab=overview]').click();
       assert.match(await page.locator('[data-slot=weapon]').textContent(),/Изогнутая сика/);
       assert.match(await page.locator('[data-slot=armor]').textContent(),/Стёганка/);
       assert.equal(await page.locator('[data-slot] .armory-icon:not(.armory-empty)').count(),4);

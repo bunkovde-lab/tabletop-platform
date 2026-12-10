@@ -35,3 +35,7 @@
 ## Формы и подготовка к бою
 
 [Задача #17](https://github.com/bunkovde-lab/tabletop-platform/issues/17). Формы кампании расширяет `dist/pickers.js`, шкалы строит `dist/fighter-ui.js`, макет окна задаёт `dist/interaction.css`. Атлас открытого шлема имеет ревизию 2, сборка выполняется через `python3 tools/asset-pipeline/build-classic-armory.py`. [Проверки и кадры](docs/folmer/MOBILE.md).
+
+## Портреты в кампании
+
+[Задача #19](https://github.com/bunkovde-lab/tabletop-platform/issues/19). Выбор бойца и панель отряда находятся в `dist/company-ui.js`, портрет использует исходный атлас головы и шлема в `dist/animation/canvas-preview.js`. Форму выбора лица оставили при создании командира. [Мобильные проверки](docs/folmer/MOBILE.md).

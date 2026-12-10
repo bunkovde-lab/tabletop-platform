@@ -5,15 +5,14 @@ import {BACKGROUNDS} from './recruits.js?v=expedition1';
 import {TRAITS,TALENTS,ALL_TALENTS} from './progression.js?v=expedition1';
 import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=expedition1';
 import {perkStatus} from './interface-extras.js?v=interaction1';
-import {escapeText as e} from './company-ui.js?v=expedition1';
+import {escapeText as e} from './company-ui.js?v=portraits1';
 import {armoryIcon,slotIcon} from './armory-icons.js';
 
 const labelSlot = (fighter,slot) => slot==='offhand' ?
   (fighter.role==='retiarius'?'Сковывание':'Щит') : SLOTS[slot];
 
-function silhouette(school,fighter,canvas,headPicker) {
+function silhouette(school,fighter,canvas) {
   return `<section class="hero-look alpha-panel">
-    ${headPicker(fighter)}
     ${canvas(fighter)}
     <h2>На бойце</h2>
     <div class="hero-slots">${Object.keys(SLOTS).map(slot=>{
@@ -91,17 +90,16 @@ function skills(school,fighter){
    </details></section>`;
 }
 export function heroView(options) {
-  const {school,fighter,canvas,headPicker,selectBar,tab}=options;
+  const {school,fighter,canvas,selectBar,tab}=options;
   return `<section class="alpha-page hero-page">
     <header class="hero-heading"><div><h1>${e(fighter.name)}</h1>
-      <p>${ROLES[fighter.role]} · Уровень ${fighter.level} · Опыт ${fighter.xp}/${school.xpGoal(fighter)}</p>
-      <p>${e(school.status(fighter))} · Усталость ${fighter.fatigue}%</p></div>
-      ${selectBar()}</header>
+      <p>${ROLES[fighter.role]} · Уровень ${fighter.level} · Опыт ${fighter.xp}/${school.xpGoal(fighter)} · Очки перков ${school.talentPoints(fighter)}</p>
+      <p>${e(school.status(fighter))} · Усталость ${fighter.fatigue}%</p></div></header>
+    ${selectBar()}
     ${fighterVitals(school,fighter)}
     <nav class="hero-tabs" aria-label="Разделы героя">${[['overview','Обзор'],['items','Снаряжение'],['skills','Навыки']].map(([id,label])=>
       `<button data-hero-tab="${id}" aria-pressed="${tab===id}">${label}</button>`).join('')}</nav>
-    ${tab==='skills'?skills(school,fighter):`<div class="hero-layout">
-      ${tab==='items'?silhouette(school,fighter,canvas,headPicker)+inventory(school,options):overview(school,fighter)+silhouette(school,fighter,canvas,headPicker)}
-    </div>`}
+    ${tab==='skills'?skills(school,fighter):tab==='items'?
+      `<div class="hero-layout">${silhouette(school,fighter,canvas)}${inventory(school,options)}</div>`:overview(school,fighter)}
   </section>`;
 }
