@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {Duel} from '../dist/folmer-combat.js';
+import {chooseTechnique} from "../dist/combat-techniques.js";
+import {matchupStrike} from "../dist/combat-matchups.js";
 import {School} from '../dist/school.js';
 import {applyBattleWear} from '../dist/battle-consequences.js';
 
@@ -62,3 +64,33 @@ restored.step(.1);
 assert.ok(restored.fighters[1].x>1300&&restored.fighters[1].x<=1330);
 assert.ok(restored.fighters[1].trip<victim.trip);
 console.log('Techniques: skill unlock, stun interruption, shield break and wear, shove, knockdown and checkpoint PASS');
+
+const brokenStart=new Duel(72,[{...heavy,visualEquipment:{offhand:{condition:0}}},light]);
+assert.equal(brokenStart.fighters[0].shieldIntegrity,0);
+assert.equal(chooseTechnique(brokenStart.fighters[0],200),null);
+assert.equal(Duel.restore(brokenStart.snapshot()).fighters[0].shieldIntegrity,0);
+
+const matchDuel=new Duel(5,[{...heavy,visualEquipment:{weapon:{style:'mace'}}},heavy]);
+const [striker,defender]=matchDuel.fighters;
+const guard={style:'guard',pace:'slow'}, charge={style:'attack',pace:'fast'};
+const shieldPressure=matchupStrike(striker,defender,'arms',charge,guard,200,null);
+assert.ok(shieldPressure.block<0&&shieldPressure.blockedCost>0&&shieldPressure.armorPiercing>0);
+defender.shieldIntegrity=0;
+assert.equal(matchupStrike(striker,defender,'arms',charge,guard,200,null).blockedCost,0);
+const spearFighter=new Duel(9,[light,heavy]).fighters[0];
+assert.ok(matchupStrike(spearFighter,striker,'legs',guard,charge,240,null).damage>
+  matchupStrike(spearFighter,striker,'legs',guard,charge,195,null).damage);
+assert.ok(matchupStrike(defender,spearFighter,'body',charge,guard,210,null).damage>
+  matchupStrike(defender,spearFighter,'body',charge,guard,275,null).damage);
+
+const old=new Duel(9).snapshot();
+old.folmer.version=1;
+assert.equal(Duel.restore(old).folmer.version,1);
+
+const closeSpear=new Duel(83,[{...light,talents:['edge-close']},heavy]);
+closeSpear.fighters[0].attackIndex=3;
+closeSpear.beginAttack(closeSpear.fighters[0],210);
+assert.equal(closeSpear.fighters[0].technique,null,'A close spear keeps the selected body target');
+closeSpear.setTactic('target','legs');
+closeSpear.beginAttack(closeSpear.fighters[0],210);
+assert.equal(closeSpear.fighters[0].technique,'spear_drive');
