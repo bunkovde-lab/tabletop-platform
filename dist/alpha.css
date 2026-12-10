@@ -1,0 +1,81 @@
+:root {
+  --alpha-bg: #151716;
+  --alpha-panel: #292d2a;
+  --alpha-bronze: #ae9565;
+  --alpha-text: #d8cbb1;
+  --alpha-muted: #b5aa94;
+  --alpha-border: #75684f;
+  color-scheme: dark;
+}
+body { background: var(--alpha-bg); color: var(--alpha-text); }
+body > header, body > footer, #screen[data-view=gear] > .toolbar, .arena-tools { background: var(--alpha-bg); border-color: var(--alpha-border); }
+body button { min-height: 44px; }
+body > footer { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)) minmax(102px,1.25fr); }
+body > footer button { font-size: clamp(.75rem,1.35vw,1rem); padding: 5px; gap: 5px; }
+body > footer button[aria-current=page] { box-shadow: inset 0 -3px var(--alpha-bronze); background-color: #40382a; }
+body > header { gap: .6rem; }
+body:has(#screen[data-view=menu]) > :is(header,footer),
+body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
+
+.alpha-title {
+  min-height: 100%; display: grid; place-items: center start; position: relative;
+  isolation: isolate; overflow: hidden; padding: clamp(24px,8vw,120px);
+}
+.alpha-title::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#151716f5 0%,#151716a1 44%,#15171620 76%),url(assets/campaign-ui/location-relm.webp) center/cover;
+  animation: alpha-pan 24s ease-in-out infinite alternate;
+}
+@keyframes alpha-pan { to { transform: scale(1.055); } }
+@media(prefers-reduced-motion:reduce) { .alpha-title::before { animation: none; } }
+.alpha-title h1 { font: 700 clamp(3.4rem,9vw,8rem)/.9 Georgia,serif; margin: 0 0 1.8rem; }
+.alpha-title h1 span { display: block; color: var(--alpha-bronze); text-transform: uppercase; letter-spacing: .22em; font-size: .45em; margin-top: .55em; }
+.alpha-menu-actions { display: grid; gap: .55rem; max-width: 27rem; }
+.alpha-menu-actions button { text-align: left; }
+.alpha-primary { background: #604d30; border-color: var(--alpha-bronze); color: #fff0d2; }
+.alpha-import { display: grid; gap: .35rem; min-width: 0; padding: .6rem; border: 1px solid var(--alpha-border); border-radius: .35rem; background: #20231ee6; }
+.alpha-import input { min-width: 0; max-width: 100%; }
+
+.alpha-page { width: min(100%,1440px); margin: auto; padding: clamp(12px,2.5vw,34px); }
+.alpha-page h1 { margin: 0 0 .65rem; font: 700 clamp(1.7rem,4vw,3rem)/1.1 Georgia,serif; }
+.alpha-page h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+.alpha-page p { margin: .5rem 0; }
+.alpha-panel { min-width: 0; padding: clamp(12px,2vw,22px); background: var(--alpha-panel); border: 1px solid var(--alpha-border); border-radius: .4rem; overflow-wrap: anywhere; }
+.alpha-muted { color: var(--alpha-muted); }
+.alpha-creator { display: grid; grid-template-columns: minmax(0,1fr) minmax(310px,1fr); gap: 1rem; }
+.alpha-character-preview { display: grid; place-items: center; min-width: 0; background: linear-gradient(#15171633,#151716ad),url(assets/folmer/refuge.png) center/cover; border-radius: .4rem; }
+.alpha-character-preview canvas { width: min(100%,400px); height: auto; }
+.alpha-creator form label { display: grid; gap: .3rem; margin-top: .65rem; }
+.alpha-creator input, .alpha-creator select { min-height: 44px; padding: .45rem .7rem; width: 100%; }
+.alpha-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem 1rem; }
+.alpha-stats div { display: flex; justify-content: space-between; gap: .25rem; }
+.alpha-stats dd { margin: 0; font-weight: 700; }
+.alpha-heading, .alpha-actions { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+.alpha-heading { justify-content: space-between; margin-bottom: 1rem; }
+.alpha-roster { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: .75rem; margin: .8rem 0; }
+.alpha-member.is-selected { border-color: var(--alpha-bronze); }
+.alpha-member > button { display: grid; width: 100%; justify-items: center; text-align: center; gap: .25rem; }
+.alpha-member canvas { width: 100%; height: 145px; object-fit: contain; }
+.alpha-camp-banner { min-height: 220px; display: grid; align-content: end; padding: 1.4rem; border-radius: .4rem; background: linear-gradient(transparent,#151716e6),url(assets/folmer/refuge.png) center 56%/cover; }
+.alpha-journal { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: .75rem; }
+.alpha-journal article { margin-top: .75rem; }
+.alpha-journal table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+.alpha-journal :is(th,td) { border-bottom: 1px solid #75684f88; padding: .4rem .25rem; }
+.alpha-journal :is(th,td):nth-child(2) { text-align: left; }
+.alpha-credit { color: #a4c6a9; }
+.alpha-debit { color: #e7a69d; }
+.alpha-history { list-style: none; padding: 0; }
+.alpha-history li { margin: .5rem 0; }
+.alpha-history small { color: var(--alpha-muted); }
+.alpha-contract-note { margin: 0 12px 12px; }
+@media(max-width: 800px) {
+  body > footer { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  body > footer button { flex-direction: row; }
+}
+@media(max-width: 600px) {
+  body > footer { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  body > footer button { gap: 3px; }
+  body > footer .campaign-icon { width: 18px; height: 18px; }
+  .alpha-creator, .alpha-journal { grid-template-columns: 1fr; }
+  .alpha-character-preview canvas { width: auto; height: 185px; }
+}
