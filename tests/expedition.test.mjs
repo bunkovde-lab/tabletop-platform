@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import {School} from '../dist/school.js';
+import {Duel} from '../dist/folmer-combat.js';
+import {worldRoute,WORLD_POINTS} from '../dist/world-map-data.js';
+import {JOBS,PLACES} from '../dist/expedition-data.js';
+
+const s=new School(),hero=s.fighter('g1');
+for(const from of Object.keys(WORLD_POINTS))for(const to of Object.keys(WORLD_POINTS)){
+ if(from===to)continue;
+ const route=worldRoute(from,to);
+ assert.ok(route.days>0 && route.fare>=0);
+ assert.deepEqual(route.points[0],WORLD_POINTS[from].point);
+ assert.deepEqual(route.points.at(-1),WORLD_POINTS[to].point);
+}
+assert.equal(Object.keys(PLACES).length,10);
+assert.equal(JOBS.length,24);
+assert.throws(()=>s.takeWorldJob('mill'));
+assert.throws(()=>s.takeWorldJob('council-seal'));
+s.takeWorldJob('sealed');
+s.takeWorldJob('west-recon');
+assert.throws(()=>s.takeWorldJob('guild-blade'));
+const before=s.state.gold;
+const trip=s.travelWorld('gardens');
+assert.equal(s.state.gold,before-trip.plan.total);
+assert.equal(s.worldPosition(),'gardens');
+assert.equal(s.worldMarket().market,'Ярмарка садов');
+const gear=s.shopOffer('sword-1','common',true);
+const home=new School();
+assert.notEqual(gear.price,home.shopOffer('sword-1','common',true).price);
+const regional=hero.equipment.weapon;
+assert.equal(regional,null);
+s.performWorldJob('sealed');
+assert.throws(()=>s.performWorldJob('sealed'));
+assert.equal(s.state.world.standing.heartland,4);
+assert.equal(s.state.world.archive[0].result,'won');
+s.travelWorld('marsh');
+assert.ok(s.currentRoadEvent());
+assert.throws(()=>s.travelWorld('aurelia'));
+s.resolveRoadEvent(2);
+assert.throws(()=>s.resolveRoadEvent(2));
+assert.equal(s.worldMarket(),null);
+assert.throws(()=>s.buy('sword-1','common',true));
+assert.throws(()=>s.prepare('g1','practice'));
+s.performWorldJob('west-recon');
+s.travelWorld('aurelia');
+if(s.currentRoadEvent())s.resolveRoadEvent(2);
+assert.equal(s.state.world.active[0].surveyed,true);
+// A longer cross-region route can invalidate an active deadline.
+const deadline=new School();deadline.takeWorldJob('sealed');
+for(let i=0;i<5;i++)deadline.nextDay();
+assert.equal(deadline.state.world.archive[0].result,'expired');
+assert.throws(()=>deadline.takeWorldJob('sealed'));
+
+const guard=new School();guard.takeWorldJob('guild-blade');
+const pending=guard.begin('g1','duel',0,'guild-blade');
+assert.equal(pending.expeditionId,'guild-blade');
+const engine=new Duel(pending.seed,pending.profiles);engine.start();
+const reloaded=new School(guard.export());
+engine.finish(0,'submission');const gold=reloaded.state.gold;
+reloaded.settle(engine);
+assert.equal(reloaded.state.gold-gold,185);
+assert.equal(reloaded.state.world.archive[0].result,'won');
+assert.equal(reloaded.state.lastResult.expeditionId,'guild-blade');
+assert.equal(reloaded.state.circuit.records.aurelia.bouts,0);
+assert.throws(()=>reloaded.settle(engine));
+assert.deepEqual(new School(reloaded.export()).export(),reloaded.export());
+
+const camp=new School(),trainee=camp.fighter('g1');
+camp.upgradeExpeditionCamp('drills');
+const xp=trainee.xp;camp.runCampActivity('drill',trainee.id);
+assert.equal(trainee.xp-xp,24);
+camp.addXp(trainee,100);
+assert.throws(()=>camp.learnTalent('g1','edge-tempo'));
+camp.learnTalent('g1','edge-read');
+trainee.stats.technique=7;
+camp.learnTalent('g1','edge-tempo');
+assert.equal(camp.perkBonus(trainee,'attack'),.04);
+assert.throws(()=>camp.learnTalent('g1','edge-close'));
+assert.deepEqual(new School(camp.export()).fighter('g1').talents,trainee.talents);
+
+const shop=new School();
+shop.buy('sword-1','common',true);
+assert.throws(()=>shop.buy('sword-1','common',true));
+shop.nextDay();shop.nextDay();
+assert.throws(()=>shop.buy('sword-1','common',true));
+shop.nextDay();assert(shop.buy('sword-1','common',true));
+const old=shop.export();delete old.world;assert.equal(new School(old).worldPosition(),'aurelia');
+console.log('Expedition: 10 destinations, routes, deliveries, surveys, events, scoped stock, camp, prerequisites, migration and duel outcome passed.');

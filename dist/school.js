@@ -1,19 +1,20 @@
+import {ExpeditionMethods,newExpedition,validateExpedition} from './expedition.js';
 import {CLASSIC_BODY} from './classic-loadout.js';
-import {INJURY_LABELS,applyBattleWear,worstZone} from './battle-consequences.js?v=classic-armory';
+import {INJURY_LABELS,applyBattleWear,worstZone} from './battle-consequences.js?v=expedition1';
 import {MANUALS} from './company-knowledge.js';
-import {CompanyMethods,validateLedger} from './company.js';
+import {CompanyMethods,validateLedger} from './company.js?v=expedition1';
 import {equipmentVisuals} from './visual-loadout.js?v=classic-armory';
-import {CATALOG,QUALITIES,SIGNATURES,SLOTS,itemSpec,ShopMethods} from './shop.js?v=classic-armory';
-import {STATS,STAT_CAP,BACKGROUNDS,enrichFighter,validateRecruit,RecruitMethods} from './recruits.js';
+import {CATALOG,QUALITIES,SIGNATURES,SLOTS,itemSpec,ShopMethods} from './shop.js?v=expedition1';
+import {STATS,STAT_CAP,BACKGROUNDS,enrichFighter,validateRecruit,RecruitMethods} from './recruits.js?v=expedition1';
 import {LeagueMethods,newLeague,validateLeague} from './league.js';
-import {JourneyMethods,newCircuit,validateCircuit} from './journey.js';
+import {ARENAS,JourneyMethods,newCircuit,validateCircuit} from './journey.js?v=expedition1';
 import {LegacyMethods,newLegacy,validateLegacy} from './legacy.js';
-import {TRAITS,TALENTS,innate,CUP_ROUNDS,CUP_BONUS,EVENTS} from './progression.js';
+import {TRAITS,ALL_TALENTS as TALENTS,innate,CUP_ROUNDS,CUP_BONUS,EVENTS} from './progression.js?v=expedition1';
 import {Random,Duel} from './combat.js';
 export const SAVE_KEY='lanista-school-v2';
 export const STAT_NAMES=STATS;
 export const ROLES={murmillo:'Щитоносец',retiarius:'Копейщик'};
-export {CATALOG} from './shop.js?v=classic-armory';
+export {CATALOG} from './shop.js?v=expedition1';
 export const CONTRACTS=[
  {id:'practice',name:'Учебный круг',tag:'БЕЗОПАСНОЕ НАЧАЛО',description:'Спокойное выступление против неопытного соперника. Подходит для заработка и восстановления убежища.',fee:0,appearance:45,prize:35,fame:2,xp:12,danger:0,scale:.72,requiredFame:0},
  {id:'duel',name:'Провинциальная дуэль',tag:'РЕЙТИНГОВЫЙ БОЙ',description:'Полноценный поединок местных школ. Хороший баланс награды, опыта и риска.',fee:0,appearance:60,prize:130,fame:10,xp:30,danger:1,scale:1,requiredFame:0},
@@ -42,7 +43,7 @@ export class School {
  school.state.history=[{day:1,text:cleanName+' основывает Вольную компанию. В казне 1 200 ден.'}];
  return school;
  }
- newState(){const s={version:7,day:1,gold:1200,ledger:[],fame:0,wins:0,losses:0,sequence:10,roster:[],inventory:[],buildings:{yard:1,clinic:1,workshop:1},market:null,usedContracts:[],pendingBattle:null,history:[],lastResult:null,cup:null,cupsWon:0,event:null,eventCount:0,nextEventDay:1,legacy:newLegacy(),circuit:newCircuit(),league:newLeague(1)};
+ newState(){const s={version:7,day:1,gold:1200,ledger:[],fame:0,wins:0,losses:0,sequence:10,roster:[],inventory:[],buildings:{yard:1,clinic:1,workshop:1},market:null,usedContracts:[],pendingBattle:null,history:[],lastResult:null,cup:null,cupsWon:0,event:null,eventCount:0,nextEventDay:1,legacy:newLegacy(),circuit:newCircuit(),world:newExpedition('aurelia'),league:newLeague(1)};
  s.roster=[this.makeFighter('g1','Бренн','murmillo','cassius',{strength:7,technique:6,endurance:7,agility:4}),this.makeFighter('g2','Корен','retiarius','head0',{strength:5,technique:7,endurance:5,agility:7})];
  s.roster[0].assetPack=CLASSIC_BODY;
  s.roster[1].assetPack=CLASSIC_BODY;
@@ -54,6 +55,7 @@ export class School {
  requireThat(Number.isInteger(s.cupsWon)&&s.cupsWon>=0&&Number.isInteger(s.eventCount)&&s.eventCount>=0&&Number.isInteger(s.nextEventDay)&&s.nextEventDay>=1,'Неверное развитие убежища.');
  if(s.cup)requireThat(['active','won','lost'].includes(s.cup.status)&&Number.isInteger(s.cup.round)&&s.cup.round>=0&&s.cup.round<=3&&Array.isArray(s.cup.results)&&s.cup.results.length<=3&&Number.isInteger(s.cup.attempt)&&s.cup.attempt>=1&&Number.isInteger(s.cup.startedDay)&&s.cup.startedDay>=1,'Неверные данные турнира.');
  validateLedger(s);
+ validateExpedition(s);
  if(s.event?.type==='provisions')s.event.type='medic';
  if(s.event)requireThat(EVENTS.some(ev=>ev.id===s.event.type)&&typeof s.event.id==='string'&&Number.isInteger(s.event.day),'Неверное событие убежища.');
  const ids=new Set();for(const f of s.roster){requireThat(typeof f.id==='string'&&!ids.has(f.id)&&ROLES[f.role]&&typeof f.name==='string'&&f.name.length<=40,'Неверные данные бойца.');ids.add(f.id);validateRecruit(f);
@@ -107,18 +109,20 @@ export class School {
  for(const f of this.state.roster){f.injuryDays=Math.max(0,f.injuryDays-1);if(!f.injuryDays)delete f.injuryZone;if(f.task?.kind==='clinic'){f.hp=Math.min(this.maxHp(f),f.hp+this.maxHp(f)*.5);f.fatigue=Math.max(0,f.fatigue-40);f.task.days--;if(!f.task.days){f.hp=this.maxHp(f);f.fatigue=0;f.injuryDays=0;delete f.injuryZone;f.task=null;this.state.legacy.metrics.recovery++;report.push(`${f.name} полностью восстановился.`);}}
  else if(f.task?.kind==='training'){this.state.legacy.metrics.training++;const stat=f.task.stat,old=f.stats[stat];f.stats[stat]=Math.min(STAT_CAP,old+this.state.buildings.yard);f.hp=Math.min(this.maxHp(f),f.hp+8);f.fatigue=Math.min(100,f.fatigue+10);f.task=null;report.push(`${f.name}: ${STAT_NAMES[stat]} ${old} → ${f.stats[stat]}.`);}
  else{f.hp=Math.min(this.maxHp(f),f.hp+this.maxHp(f)*.18);f.fatigue=Math.max(0,f.fatigue-25);}}
- this.state.usedContracts=[];this.market();this.ensureEvent();const expiry=this.expireSponsor();if(expiry)report.push(expiry);const seasonReport=this.advanceLeague();if(seasonReport)report.push(seasonReport);for(const text of report)this.log(text);return report;}
+ this.state.usedContracts=[];this.expireWorldJobs();this.market();this.ensureEvent();const expiry=this.expireSponsor();if(expiry)report.push(expiry);const seasonReport=this.advanceLeague();if(seasonReport)report.push(seasonReport);for(const text of report)this.log(text);return report;}
  offer(id){if(id==='cup')return this.arenaOffer(this.cupOffer());const c=CONTRACTS.find(c=>c.id===id);requireThat(c,'Выступление не найдено.');const rng=new Random(this.state.day*991+CONTRACTS.indexOf(c)*371);const heavy=c.id==='champion'||rng.next()>.5;const base=6+Math.min(2,Math.floor(this.state.fame/70));const stats={strength:base,technique:base,endurance:base,agility:base};const opponent=this.makeFighter('opponent',c.id==='champion'?'Каменный Лев':['Север','Варрон','Максим','Север'][Math.floor(rng.next()*4)],heavy?'murmillo':'retiarius',c.id==='champion'?'head2':heavy?'head1':'head3',stats,1+Math.floor(this.state.fame/120));
  const profile=this.profile(opponent);profile.damageScale*=c.scale;profile.maxHp=Math.round(profile.maxHp*(.85+c.scale*.15));profile.hp=profile.maxHp;const rival=this.leagueOpponent(id);if(rival)profile.schoolName=rival.name;return this.arenaOffer({...c,rivalId:rival?.id||null,rivalSchool:rival?.name||null,opponent,profile,used:this.state.usedContracts.includes(id),locked:this.state.fame<c.requiredFame});}
- prepare(fighterId,contractId){this.assertIdle();const f=this.fighter(fighterId),offer=this.offer(contractId);requireThat(this.available(f),this.status(f));requireThat(!offer.used,'Этот контракт уже сыгран сегодня.');requireThat(!offer.locked,`Нужно ${offer.requiredFame} славы убежища.`);requireThat(this.state.gold>=offer.fee,'Недостаточно денег на взнос.');return {fighter:f,offer,profiles:this.arenaProfiles([this.profile(f),offer.profile],offer.arenaId)};}
- begin(fighterId,contractId,stake=0){this.assertIdle();const prep=this.prepare(fighterId,contractId);
+ prepare(fighterId,contractId){this.assertIdle();requireThat(ARENAS.some(a=>a.id===this.worldPosition()),'Отправься в город с ареной.');const f=this.fighter(fighterId),offer=this.offer(contractId);requireThat(this.available(f),this.status(f));requireThat(!offer.used,'Этот контракт уже сыгран сегодня.');requireThat(!offer.locked,`Нужно ${offer.requiredFame} славы убежища.`);requireThat(this.state.gold>=offer.fee,'Недостаточно денег на взнос.');return {fighter:f,offer,profiles:this.arenaProfiles([this.profile(f),offer.profile],offer.arenaId)};}
+ begin(fighterId,contractId,stake=0,expeditionId=null){this.assertIdle();
+ requireThat(!expeditionId||contractId==='duel'&&stake===0,'Условия поединка недействительны.');
+ const prep=expeditionId?this.prepareWorldDuel(fighterId,expeditionId):this.prepare(fighterId,contractId);
  requireThat([0,25,50,100].includes(stake)&&(!stake||!['practice','cup'].includes(contractId)),'Ставка недоступна для этого боя.');
  requireThat(this.state.gold>=prep.offer.fee+stake,'Не хватает монет на взнос и ставку.');
- this.spend(prep.offer.fee+stake,'arena');prep.fighter.actedDay=this.state.day;this.state.usedContracts.push(contractId);const seed=this.state.day*11003+this.state.sequence*777+CONTRACTS.findIndex(c=>c.id===contractId)*991;this.state.pendingBattle={id:`battle-${this.state.day}-${++this.state.sequence}`,fighterId,contractId,profiles:clone(prep.profiles),terms:clone(prep.offer),arenaId:prep.offer.arenaId,schoolPolicy:clone(this.state.legacy.doctrine),leagueSeason:this.state.league.season,settlementRules:2,localizedWear:true,stake,cupRound:contractId==='cup'?this.state.cup.round:null,seed,checkpoint:null};this.log(`${prep.fighter.name} выходит на «${prep.offer.name}». Взнос ${prep.offer.fee} ден.`);return clone(this.state.pendingBattle);}
+ this.spend(prep.offer.fee+stake,'arena');prep.fighter.actedDay=this.state.day;if(!expeditionId)this.state.usedContracts.push(contractId);const seed=this.state.day*11003+this.state.sequence*777+CONTRACTS.findIndex(c=>c.id===contractId)*991;this.state.pendingBattle={id:`battle-${this.state.day}-${++this.state.sequence}`,fighterId,contractId,...(expeditionId?{expeditionId}:{}),profiles:clone(prep.profiles),terms:clone(prep.offer),arenaId:prep.offer.arenaId,schoolPolicy:clone(this.state.legacy.doctrine),leagueSeason:this.state.league.season,settlementRules:2,localizedWear:true,stake,cupRound:contractId==='cup'?this.state.cup.round:null,seed,checkpoint:null};this.log(`${prep.fighter.name} выходит на «${prep.offer.name}». Взнос ${prep.offer.fee} ден.`);return clone(this.state.pendingBattle);}
  settle(duel){const pending=this.state.pendingBattle;requireThat(pending&&duel.phase==='finished','Нет завершённого боя для расчёта.');const f=this.fighter(pending.fighterId),c=pending.terms||CONTRACTS.find(c=>c.id===pending.contractId),surrendered=duel.reason==='surrender',won=!surrendered&&duel.winner===0;requireThat(duel.fighters[0].id===f.id,'Боец не совпадает с контрактом.');
  if(pending.contractId==='cup')requireThat(this.state.cup?.status==='active'&&this.state.cup.round===pending.cupRound,'Раунд турнира не совпадает.');
- const policy=this.doctrineBonus(pending.schoolPolicy||null);const fought=duel.time>=3||duel.fighters.some(g=>g.hits>0);const settlementRules=pending.settlementRules??1,paid=settlementRules>=2?!surrendered&&(won||fought):fought;const spectacle=paid?Math.floor(Math.floor(duel.favor/10)*(c.id==='show'?6:3)*(1+policy.spectacle)):0;const appearance=paid?c.appearance:0;const stake=pending.stake||0,stakePayout=won&&paid?stake*2:0;const income=appearance+(won&&paid?c.prize:0)+spectacle+stakePayout;const fame=paid?(won?c.fame:1)+(c.id==='show'?Math.floor(duel.favor/20):0):0;const xp=paid?Math.floor((won?c.xp:Math.max(6,Math.floor(c.xp*.45)))*(1+policy.xp+this.traitBonus(f,'xp')+this.perkBonus(f,'xp'))):0;
- this.credit(income,'arena');this.state.fame+=fame;this.state[won?'wins':'losses']++;f[won?'wins':'losses']++;f.hp=Math.max(18,Math.min(this.maxHp(f),duel.fighters[0].hp));f.fatigue=Math.min(100,f.fatigue+(fought?22+c.danger*6-policy.fatigue:8));
+ const policy=this.doctrineBonus(pending.schoolPolicy||null);const fought=duel.time>=3||duel.fighters.some(g=>g.hits>0);const settlementRules=pending.settlementRules??1,paid=settlementRules>=2?!surrendered&&(won||fought):fought;const spectacle=paid&&!pending.expeditionId?Math.floor(Math.floor(duel.favor/10)*(c.id==='show'?6:3)*(1+policy.spectacle)):0;const appearance=paid?c.appearance:0;const stake=pending.stake||0,stakePayout=won&&paid?stake*2:0;const income=appearance+(won&&paid?c.prize:0)+spectacle+stakePayout;const fame=paid?(won?c.fame:1)+(c.id==='show'?Math.floor(duel.favor/20):0):0;const xp=paid?Math.floor((won?c.xp:Math.max(6,Math.floor(c.xp*.45)))*(1+policy.xp+this.traitBonus(f,'xp')+this.perkBonus(f,'xp'))):0;
+ this.credit(income,pending.expeditionId?'contracts':'arena');this.state.fame+=fame;this.state[won?'wins':'losses']++;f[won?'wins':'losses']++;f.hp=Math.max(18,Math.min(this.maxHp(f),duel.fighters[0].hp));f.fatigue=Math.min(100,f.fatigue+(fought?22+c.danger*6-policy.fatigue:8));
  const combatant=duel.fighters[0],zone=worstZone(combatant);
  if(fought&&c.danger>0&&(!won||f.hp<this.maxHp(f)*.30||(pending.localizedWear&&combatant.zones?.[zone]>=2.6))){
   f.injuryDays=won?1:2;
@@ -128,10 +132,10 @@ export class School {
  const wear=applyBattleWear(this,f,combatant,{fought,danger:c.danger,workshop:this.state.buildings.workshop,policy:policy.wear,localized:pending.localizedWear});
  f.hp=Math.min(f.hp,this.maxHp(f));
  const tournament=this.settleCup(pending,won,f.name);if(tournament?.champion){this.credit(CUP_BONUS.gold,'arena');this.state.fame+=CUP_BONUS.fame;}
- const arenaTrophy=this.recordArena(pending,duel,fought);
- const leagueUpdate=this.scoreLeague(pending,duel,fought);
- const sponsorUpdate=this.trackSponsor({contractId:pending.contractId,fullBout:fought&&duel.reason!=='surrender'&&duel.fighters[0].hits>0,won,favor:duel.favor,champion:!!tournament?.champion});
- const result={settlementRules,outcome:surrendered?'surrender':won?'victory':'defeat',surrendered,rewardSuppressed:surrendered&&settlementRules>=2,arenaId:pending.arenaId||'aurelia',arenaTrophy,leagueUpdate,sponsorUpdate,tournament,battleId:pending.id,name:f.name,won,income,stake,stakePayout,appearance,prize:won&&paid?c.prize:0,spectacle,fame,xp,leveled,level:f.level,injuryDays:f.injuryDays,injuryZone:f.injuryZone||null,wear,health:Math.round(f.hp),maxHp:this.maxHp(f),time:duel.time,favor:Math.round(duel.favor),contract:c.name};this.state.pendingBattle=null;this.state.lastResult=result;this.log(`${f.name}: ${surrendered?'поражение · Сдача':won?'победа':'поражение'}, +${income} ден., +${fame} славы, +${xp} опыта.`);return result;}
+ const arenaTrophy=pending.expeditionId?null:this.recordArena(pending,duel,fought);
+ const leagueUpdate=pending.expeditionId?null:this.scoreLeague(pending,duel,fought);
+ const sponsorUpdate=pending.expeditionId?null:this.trackSponsor({contractId:pending.contractId,fullBout:fought&&duel.reason!=='surrender'&&duel.fighters[0].hits>0,won,favor:duel.favor,champion:!!tournament?.champion});
+ const result={settlementRules,outcome:surrendered?'surrender':won?'victory':'defeat',surrendered,rewardSuppressed:surrendered&&settlementRules>=2,arenaId:pending.arenaId||'aurelia',arenaTrophy,leagueUpdate,sponsorUpdate,tournament,battleId:pending.id,name:f.name,won,income,stake,stakePayout,appearance,prize:won&&paid?c.prize:0,spectacle,fame,xp,leveled,level:f.level,injuryDays:f.injuryDays,injuryZone:f.injuryZone||null,wear,health:Math.round(f.hp),maxHp:this.maxHp(f),time:duel.time,favor:Math.round(duel.favor),contract:c.name};if(pending.expeditionId)this.completeWorldJob(pending.expeditionId,won?'won':'failed');this.state.pendingBattle=null;this.state.lastResult={...result,...(pending.expeditionId?{expeditionId:pending.expeditionId}:{})};this.log(`${f.name}: ${surrendered?'поражение · Сдача':won?'победа':'поражение'}, +${income} ден., +${fame} славы, +${xp} опыта.`);return result;}
  enterCup(){this.assertIdle();const old=this.state.cup;requireThat(old?.status!=='active','Текущий турнир ещё не завершён.');requireThat(!old||old.endedDay<this.state.day,'Следующая попытка доступна со следующего дня.');this.spend(80,'arena');this.state.cup={status:'active',round:0,attempt:(old?.attempt||0)+1,startedDay:this.state.day,endedDay:null,results:[]};this.log('Убежище вступает в Кубок Пепла. Взнос 80 ден.');return this.state.cup;}
  cupOffer(){const cup=this.state.cup;requireThat(cup?.status==='active'&&cup.round<3,'Сначала запишись в турнир.');const round=CUP_ROUNDS[cup.round],stats={strength:6+cup.round,technique:6+cup.round,endurance:6+cup.round,agility:6};const opponent=this.makeFighter('cup-opponent',round.rival,round.role,round.head,stats);const profile=this.profile(opponent);profile.maxHp=round.health;profile.hp=round.health;profile.damageScale*=round.scale;if(cup.round===2)profile.boss='lion';return {id:'cup',name:'Кубок: '+round.name,tag:'КУБОК ПЕПЛА',description:round.brief,fee:0,requiredFame:0,...round,opponent,profile,used:this.state.usedContracts.includes('cup'),locked:false};}
  settleCup(pending,won,name){if(pending.contractId!=='cup')return null;const cup=this.state.cup;requireThat(cup?.status==='active'&&cup.round===pending.cupRound,'Раунд турнира не совпадает.');cup.results.push({round:cup.round,won,name,day:this.state.day,opponent:CUP_ROUNDS[cup.round].rival});if(won){cup.round++;if(cup.round===3){cup.status='won';cup.endedDay=this.state.day;this.state.cupsWon++;this.log(`Кубок Пепла завоёван! +${CUP_BONUS.gold} ден. и +${CUP_BONUS.fame} славы.`);}}else{cup.status='lost';cup.endedDay=this.state.day;this.log('Поражение завершает турнир. Новая попытка — со следующего дня.');}return {round:pending.cupRound,status:cup.status,champion:cup.status==='won'};}
@@ -141,4 +145,4 @@ export class School {
  standings(){return this.leagueTable();}
 }
 
-Object.assign(School.prototype,LegacyMethods,JourneyMethods,LeagueMethods,RecruitMethods,ShopMethods,CompanyMethods);
+Object.assign(School.prototype,LegacyMethods,JourneyMethods,LeagueMethods,RecruitMethods,ShopMethods,CompanyMethods,ExpeditionMethods);

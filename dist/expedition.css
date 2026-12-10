@@ -1,0 +1,18 @@
+.world-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:9px; }
+.world-board h1 { margin-bottom:.2em; }
+.world-board h2,.world-camp h2 { margin-block:1em .5em; }
+.world-board details { margin-top:1.2rem; }
+.world-job { display:flex; flex-direction:column; gap:4px; }
+.world-job h3 { margin:0; font-size:1.13rem; }
+.world-job .alpha-actions { margin-top:auto; padding-top:4px; }
+.world-job small { color:#d3ac76; }
+.world-small { font-size:.86em; }
+.campaign-map-marker .world-marker-target { border-color:#e5b75e; color:#e6ba72; }
+.campaign-routes .world-trail { stroke:#dab779; stroke-opacity:.55; stroke-dasharray:2 4; fill:none; }
+.campaign-routes .world-trail:hover { stroke-opacity:1; }
+
+@media(min-width:1051px) { body:has(#screen)>footer { grid-template-columns:repeat(9,minmax(0,1fr)); } }
+body:has(#screen)>footer #road-event[hidden] { display:none !important; }
+.world-board .hero-perk-tier { align-items:stretch; }
+
+@media(min-width:1051px) { body:has(#road-event:not([hidden]))>footer { grid-template-columns:repeat(10,minmax(0,1fr)); } }

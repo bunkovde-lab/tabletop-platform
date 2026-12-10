@@ -1,4 +1,5 @@
-import {TRAITS,TALENTS,innate} from './progression.js';
+import {branchRequirement} from './perk-branches.js';
+import {TRAITS,ALL_TALENTS as TALENTS,innate} from './progression.js?v=expedition1';
 import {Random} from './combat.js';
 export const STATS={strength:'Сила',technique:'Техника',endurance:'Стойкость',agility:'Ловкость',will:'Хладнокровие',breath:'Дыхание'};
 export const STAT_CAP=30;
@@ -20,7 +21,7 @@ export const RecruitMethods={
  traitBonus(f,key){return [f.trait,f.quirk].reduce((n,id)=>n+(TRAITS[id]?.[key]||0),0);},
  perkBonus(f,key){return TALENTS.filter(t=>f.talents.includes(t.id)&&(!t.role||t.role===f.role)).reduce((n,t)=>n+(t[key]||0),0);},
  talentPoints(f){return Math.max(0,Math.min(10,f.level-1)-f.talents.length);},
- learnTalent(id,talentId){this.assertIdle();const f=this.fighter(id),t=TALENTS.find(t=>t.id===talentId);check(t,'Перк не найден.');check(this.talentPoints(f)>0,'Нужно свободное очко перка.');check(!f.talents.includes(talentId),'Этот перк уже изучен.');check(!t.role||t.role===f.role,'Этот перк относится к другому классу.');check(!t.exclusive||!f.talents.includes(t.exclusive),'Этот перк несовместим с уже выбранным.');check(f.talents.length>=t.tier-1,`Сначала потрать ${t.tier-1} очк. на доступные перки.`);f.talents.push(talentId);this.log(`${f.name}: изучен перк «${t.name}».`);return f;},
+ learnTalent(id,talentId){this.assertIdle();const f=this.fighter(id),t=TALENTS.find(t=>t.id===talentId);check(t,'Перк не найден.');check(this.talentPoints(f)>0,'Нужно свободное очко перка.');check(!f.talents.includes(talentId),'Этот перк уже изучен.');check(!t.role||t.role===f.role,'Этот перк относится к другому классу.');const requirement=branchRequirement(t,f,STATS);check(!requirement,requirement);check(!t.exclusive||!f.talents.includes(t.exclusive),'Этот перк несовместим с уже выбранным.');check(f.talents.length>=t.tier-1,`Сначала потрать ${t.tier-1} очк. на доступные перки.`);f.talents.push(talentId);this.log(`${f.name}: изучен перк «${t.name}».`);return f;},
  applyGrowth(id,keys){this.assertIdle();const f=this.fighter(id),g=f.growth[0];check(g,'Нет ожидающих повышений.');const available=Object.keys(STATS).filter(k=>f.stats[k]<STAT_CAP),count=Math.min(3,available.length);check(Array.isArray(keys)&&keys.length===count&&new Set(keys).size===count&&keys.every(k=>available.includes(k)),`Нужно выбрать разных характеристик: ${count}.`);for(const k of keys)f.stats[k]=Math.min(STAT_CAP,f.stats[k]+g.rolls[k]);f.growth.shift();this.log(`${f.name}: характеристики уровня ${g.level} распределены.`);return f;},
  addXp(f,amount){f.xp+=amount;let leveled=false;while(f.level<30&&f.xp>=this.xpGoal(f)){f.xp-=this.xpGoal(f);f.level++;f.growth.push({level:f.level,rolls:growthRolls(f,f.level)});leveled=true;}return leveled;}
 };

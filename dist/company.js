@@ -13,6 +13,7 @@ export const ECONOMY_LABELS = {
   equipment: 'Снаряжение',
   arena: 'Арена и награды',
   patrons: 'Покровители',
+  contracts: 'Поручения',
   events: 'События',
   other: 'Прочее',
 };

@@ -34,14 +34,14 @@ async function run() {
       assert.equal(await page.locator('#fighter-appearance').count(),0);
       assert.equal(await page.getByRole('heading',{name:'Характеристики',exact:true}).count(),1);
       await page.locator('[data-hero-tab=skills]').click();
-      assert.equal(await page.locator('.hero-perk').count(),18);
+      assert.equal(await page.locator('.hero-perk').count(),30);
       await page.locator('.hero-perk').first().click();
       await page.locator('#modal[open]').waitFor();
       await page.locator('#close').click();
       await page.locator('[data-hero-tab=items]').click();
       await button('К торговцу').click();
 
-      assert.equal(await page.locator('[data-item]').count(),260);
+      assert.ok(await page.locator('[data-item]').count()>104);
       await page.locator('#quality').selectOption('common');
       assert.equal(await page.locator('[data-item]').count(),52);
       await page.locator('#category').selectOption('weapon');

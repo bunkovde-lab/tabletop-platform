@@ -3,7 +3,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {School} from '../dist/school.js';
 import {ARENAS} from '../dist/journey.js';
 import {campaignMapView,routeStatus} from '../dist/campaign-map.js';
-import {MAP_WIDTH,MAP_HEIGHT,WORLD_POINTS,ROAD_SEGMENTS,roadRoute,pointPercent} from '../dist/world-map-data.js';
+import {MAP_WIDTH,MAP_HEIGHT,WORLD_POINTS,ROAD_SEGMENTS,roadRoute,pointPercent,worldRoute} from '../dist/world-map-data.js';
 const s=new School(),first=s.state.roster[0];
 assert.equal(routeStatus(s,'invalid').allowed,false);
 assert.equal(routeStatus(s,'aurelia').current,true);
@@ -24,7 +24,7 @@ assert.equal((html.match(/data-map-select=/g)||[]).length,Object.keys(WORLD_POIN
 assert.match(html,/world-map\.webp/);assert.match(html,/viewBox="0 0 1672 941"/);
 for(const a of ARENAS)for(const b of ARENAS){const route=roadRoute(a.id,b.id);if(a.id===b.id){assert.equal(route.length,0);continue;}assert(route.length>5);assert.deepEqual(route[0],WORLD_POINTS[a.id].point);assert.deepEqual(route.at(-1),WORLD_POINTS[b.id].point);assert.deepEqual(route,[...roadRoute(b.id,a.id)].reverse());}
 for(const points of Object.values(ROAD_SEGMENTS))for(const p of points){assert(p[0]>=0&&p[0]<=MAP_WIDTH&&p[1]>=0&&p[1]<=MAP_HEIGHT);assert(pointPercent(p).every(v=>v>=0&&v<=100));}
-const preview=campaignMapView({school:s,chosen:'kard',selected:first.id,canvas:()=>''});assert.match(preview,/Кард/);assert.match(preview,/посещение пока недоступно/);assert(!preview.includes('data-map-travel='));assert.deepEqual(roadRoute('aurelia','kard'),[]);
+const preview=campaignMapView({school:s,chosen:'kard',selected:first.id,canvas:()=>''});assert.match(preview,/Кард/);assert.match(preview,/data-map-travel="kard"/);assert.deepEqual(worldRoute('aurelia','kard').stops,['ford','kard']);
 assert.equal((html.match(/data-select=/g)||[]).length,s.state.roster.length);
 assert.deepEqual(s.export(),initial,'Rendering and route preview must not mutate the save');
 const day=s.state.day,gold=s.state.gold;s.travel('lyssa');
@@ -51,4 +51,4 @@ for(const name of ['button-active','button','compass','icon-arena','icon-camp','
 }
 const index=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 assert.match(index,/data-view="map"/);assert.match(index,/campaign-map.css/);
-console.log('Campaign map: real School travel, price and lock gates, non-mutating render, save roundtrip, pending battle guard, escaping, 27 AI WebP, six points and traced road geometry PASS');
+console.log('Campaign map: real School travel, price and lock gates, non-mutating render, save roundtrip, pending battle guard, escaping, 27 AI WebP, expanded route graph and traced road geometry PASS');

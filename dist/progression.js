@@ -1,3 +1,4 @@
+import {BRANCH_TALENTS} from './perk-branches.js';
 import {PERKS} from './perks.js';
 // Data shared by the campaign model and UI. No dependency on the renderer.
 export const TRAITS={
@@ -14,6 +15,7 @@ export const TRAITS={
  diligent:{name:'Способный ученик',description:'+12% получаемого опыта за бои.',xp:.12}
 };
 export const TALENTS=PERKS;
+export const ALL_TALENTS=[...PERKS,...BRANCH_TALENTS];
 export function innate(id){let hash=0;for(const c of id)hash=(hash*31+c.charCodeAt(0))>>>0;return Object.keys(TRAITS)[hash%6];}
 export const CUP_ROUNDS=[
  {name:'Отборочный бой',rival:'Тит «Красный песок»',role:'murmillo',head:'head1',scale:.85,health:100,appearance:50,prize:70,fame:5,xp:24,danger:0,brief:'Щитоносец выдерживает удары. Сохрани силы и ищи момент для натиска.'},
