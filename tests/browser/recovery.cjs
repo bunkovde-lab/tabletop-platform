@@ -189,7 +189,8 @@ async function main() {
       await game.locator('footer [data-view=map]').click();
       await game.locator('.campaign-map-stage').waitFor();
       await game.locator('.campaign-map-stage img').first().evaluate(img=>img.decode());
-      await game.locator('footer [data-view=gear]').click();
+      await game.locator('footer [data-view=company]').click();
+      await game.locator('#screen .roster-choice[data-open-hero]').first().click();
       await game.locator('#screen[data-view=gear] canvas').first().waitFor();
       await game.locator('[data-hero-tab=items]').click();
       assert.equal(await game.locator('#fighter-face').count(),0);

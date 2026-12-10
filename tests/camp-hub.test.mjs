@@ -23,3 +23,16 @@ assert.match(render('stock'),/data-camp-go="items"/);
 const manifest=JSON.parse(readFileSync(new URL('../dist/assets/camp-ui/manifest.json',import.meta.url),'utf8'));
 for(const name of manifest.files)assert.ok(existsSync(new URL('../dist/assets/camp-ui/'+name,import.meta.url)),name);
 console.log('Camp hub: nine zones, live injury and actions, escaping and generated asset manifest passed.');
+
+// The Company roster opens the hero; other roster pickers keep their selection-only behaviour.
+const {companyView,rosterPicker}=await import('../dist/company-ui.js');
+const navSchool=School.foundCompany({name:'Проверка',role:'murmillo',origin:'pit'});
+const navFighter=navSchool.state.roster[0];
+const pickerArgs={school:navSchool,selected:navFighter.id,portrait:()=>'<canvas></canvas>'};
+assert.match(companyView(pickerArgs),/data-select="[^"]+" data-open-hero/);
+assert.doesNotMatch(rosterPicker(pickerArgs),/data-open-hero/);
+const indexText=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+const footerText=indexText.split('<footer')[1].split('</footer>')[0];
+assert.doesNotMatch(footerText,/data-view="(?:gear|skills)"/);
+assert.match(footerText,/data-view="company"/);
+console.log('Company navigation: portrait opens hero, selection-only pickers unchanged, no duplicate tabs.');

@@ -31,7 +31,8 @@ async function run() {
       await button('Новая игра').click();
       await page.locator('select[name=headVariant]').selectOption('face_soren',{force:true});
       await button('Основать компанию').click();
-      await page.locator('[data-view=gear]').click();
+      await page.locator('footer [data-view=company]').click();
+      await page.locator('#screen .roster-choice[data-open-hero]').first().click();
       assert.equal(await page.locator('#fighter-appearance').count(),0);
       assert.equal(await page.getByRole('heading',{name:'Характеристики',exact:true}).count(),1);
       await page.locator('[data-hero-tab=skills]').click();

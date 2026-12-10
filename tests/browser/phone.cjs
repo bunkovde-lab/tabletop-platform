@@ -47,7 +47,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=camp-arena1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=roster-nav1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -90,11 +90,16 @@ async function run() {
       const contrast = await roster.first().locator('canvas').evaluate(node=>
         node.getContext('2d').getImageData(0,0,node.width,node.height).data.some((value,index)=>index%4===3&&value>200));
       assert.equal(contrast,true);
-      await roster.last().tap();
-      assert.equal(await roster.last().getAttribute('aria-pressed'),'true');
-      assert.equal(await screen('company').locator('.company-member h2').textContent(),'Корен');
       await capture('roster');
-      await screen('company').locator('[data-do=gear]').tap();
+      assert.equal(await page.locator('footer > button').count(),5);
+      assert.equal(await page.locator('footer [data-view=gear], footer [data-view=skills]').count(),0);
+      await roster.last().tap();
+      await screen('gear').waitFor();
+      assert.equal(await page.locator('footer [data-view=company]').getAttribute('aria-current'),'page');
+      await page.getByRole('button',{name:'Назад к отряду'}).tap();
+      await screen('company').waitFor();
+      assert.equal(await roster.last().getAttribute('aria-pressed'),'true');
+      await roster.last().tap();
       await screen('gear').waitFor();
       assert.equal(await screen('gear').locator('h1').textContent(),'Корен');
       assert.equal(await screen('gear').locator('select#fighter-select, canvas:not(.fighter-portrait)').count(),0);

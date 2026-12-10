@@ -52,7 +52,7 @@
 .camp-hub .camp-hotspot{max-width:31%;overflow:hidden}
 .camp-hub .camp-hotspot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .camp-hub .camp-hotspot[aria-pressed=true]{box-shadow:0 0 12px #f2ac4eae}
-body:has(#screen) > footer{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:4px;min-height:55px;background:#161311;border-top:1px solid #96754a}
+body:has(#screen) > footer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;min-height:55px;background:#161311;border-top:1px solid #96754a}
 body:has(#screen) > footer > button{display:flex;min-height:48px;min-width:0;padding:3px 1px;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;background:#201812 url(assets/camp-ui/button.webp) center/100% 100%;color:#efdbb8;font-size:clamp(10px,1.55vw,14px);white-space:nowrap}
 body:has(#screen) > footer > button[aria-current=page]{background-image:url(assets/camp-ui/button-active.webp);box-shadow:0 0 8px #d9a04a55}
 body:has(#screen) > footer .campaign-icon{width:25px;height:25px;object-fit:contain}
@@ -72,3 +72,8 @@ body:has(#screen) > header{background:#181411 url(assets/camp-ui/panel.webp) cen
 #screen:not([data-view=school]) :is(.alpha-actions,.hero-tabs,.alpha-menu-actions)>button:is(.alpha-primary,[aria-pressed=true],[aria-current=page]),
 #modal #actions > button:first-child:not(:disabled){background-image:url(assets/camp-ui/button-active.webp)}
 #modal[open]{background:#221a16 url(assets/camp-ui/panel.webp) center/100% 100%;border-color:#a38355}
+
+/* The hero screen is a child of Company; the five main tabs share the available width. */
+body:has(#screen) > footer > button{font-size:clamp(12px,2vw,15px)}
+@media(max-width:360px){body:has(#screen)>footer>button{font-size:11px}}
+#screen .hero-heading .hero-back{min-height:44px;margin:0 0 5px;padding:5px 13px;color:#f1dbb8;background:#211914 url(assets/camp-ui/button.webp) center/100% 100%;border-color:#96754a}

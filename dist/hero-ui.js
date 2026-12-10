@@ -4,7 +4,7 @@ import {STAT_NAMES,ROLES} from './school.js?v=expedition1';
 import {BACKGROUNDS} from './recruits.js?v=expedition1';
 import {TRAITS,ALL_TALENTS} from './progression.js?v=expedition1';
 import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=expedition1';
-import {escapeText as e} from './company-ui.js?v=arena1';
+import {escapeText as e} from './company-ui.js?v=roster-nav1';
 import {armoryIcon,slotIcon} from './armory-icons.js';
 
 const labelSlot = (fighter,slot) => slot==='offhand' ?
@@ -79,7 +79,7 @@ export function heroView(options) {
   const {school,fighter,canvas,selectBar,tab}=options;
   const points = school.talentPoints(fighter);
   return `<section class="alpha-page hero-page">
-    <header class="hero-heading"><div><h1>${e(fighter.name)}</h1>
+    <header class="hero-heading"><div><button class="hero-back" data-do="company" aria-label="Назад к отряду">‹ Отряд</button><h1 tabindex="-1">${e(fighter.name)}</h1>
       <p>${ROLES[fighter.role]} · Уровень ${fighter.level} · Опыт ${fighter.xp}/${school.xpGoal(fighter)} · Очки перков ${points}</p>
       <p>${e(school.status(fighter))} · Усталость ${fighter.fatigue}%</p></div></header>
     ${selectBar()}

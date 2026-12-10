@@ -40,7 +40,9 @@ async function run(){
    await p.getByRole('heading',{name:'Стоянка · 1/2'}).waitFor();
    await p.locator('[data-world-action=camp][data-id=rest]').click();
    await button('Подтвердить').click();
-   await nav('gear');
+   await nav('company');
+   await p.locator('#screen .roster-choice[data-open-hero]').first().click();
+   await screen('gear').waitFor();
    await p.locator('[data-hero-tab=skills]').click();
    await p.locator('[data-perk=edge-tempo]').click();
    await p.locator('#modal').getByText('Изучить «Чтение дистанции»').waitFor();

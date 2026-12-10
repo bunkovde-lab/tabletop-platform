@@ -50,7 +50,7 @@ export function creatorView({draft, preview, portrait, faces}) {
   </section>`;
 }
 
-export function rosterPicker({school, selected, portrait, showCondition=false}) {
+export function rosterPicker({school, selected, portrait, showCondition=false, openHero=false}) {
   return `<div class="roster-picker${showCondition?' arena-roster':''}" role="group" aria-label="Выбрать бойца">${school.state.roster.map((member,index) => {
     const commander = index === 0;
     const role = ROLES[member.role];
@@ -63,8 +63,8 @@ export function rosterPicker({school, selected, portrait, showCondition=false}) 
       <progress value="${hp}" max="${maxHp}" aria-label="Здоровье"></progress>
       <small class="arena-roster-status" data-ready="${school.available(member)}">${escapeText(status)}</small>
     </span>`:'';
-    return `<button type="button" class="roster-choice" data-select="${escapeText(member.id)}"
-      aria-pressed="${member.id===selected}" aria-label="${escapeText([member.name,commander?'Командир':null,role,status,showCondition?'Здоровье '+hp+'/'+maxHp:null].filter(Boolean).join(' · '))}">
+    return `<button type="button" class="roster-choice" data-select="${escapeText(member.id)}"${openHero?' data-open-hero':''}
+      aria-pressed="${member.id===selected}" aria-label="${escapeText([openHero?'Открыть героя':null,member.name,commander?'Командир':null,role,status,showCondition?'Здоровье '+hp+'/'+maxHp:null].filter(Boolean).join(' · '))}">
       <span class="roster-face ${member.role}" aria-hidden="true">${portrait(member)}
         <img class="roster-emblem" src="assets/ui/${commander?'fame':member.role==='murmillo'?'guard':'attack'}.svg" alt="">
       </span>
@@ -86,13 +86,14 @@ export function companyView({school, selected, portrait}) {
       <div><h1>Вольная компания</h1><p>Состав ${members.length}/6 · Жалование ${wages} ден. · Лагерь ${camp} ден. в день</p></div>
       <button data-extra="recruit" class="alpha-primary">Нанять бойца</button>
     </div>
-    ${rosterPicker({school,selected,portrait})}
+    <p class="alpha-muted">Выберите портрет бойца, чтобы открыть его характеристики, снаряжение и навыки.</p>
+    ${rosterPicker({school,selected,portrait,openHero:true})}
     <article class="alpha-panel company-member">
       <h2>${e(member.name)}</h2>
       <p>${commander?'Командир · ':''}${ROLES[member.role]} · Ур. ${member.level}</p>
       <p>${e(school.status(member))} · Усталость ${member.fatigue}%</p>
       <div class="alpha-actions">
-        <button data-do="gear">Герой</button><button data-do="clinic">Лечение</button>
+        <button data-do="clinic">Лечение</button>
         <button data-do="train">Обучение</button>${commander?'':'<button data-do="dismiss"'+(member.task?' disabled':'')+'>Отпустить</button>'}
       </div>
       ${fighterVitals(school,member)}
