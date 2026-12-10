@@ -1,7 +1,7 @@
 import {CLASSIC_BODY,classicEquipment} from '../classic-loadout.js';
 import {library, prepareAnimationLibrary} from './library.js?v=classic-armory';
 import {AnimationController} from './controller.js?v=arena-outfits';
-import {anatomyResource, findMutation, heldItemTransform, shieldTransform, spriteTransform} from './anatomy.js?v=arena-outfits';
+import {anatomyResource, classicHelmetTransform, findMutation, heldItemTransform, shieldTransform, spriteTransform} from './anatomy.js?v=helmet-fit1';
 
 const images = new Map();
 const tintedFrames = new Map();
@@ -20,8 +20,10 @@ export async function preparePreviews() {
  return loaded;
 }
 
-function drawFrame(ctx, part, frame, image, scale, equipment) {
+function drawFrame(ctx, part, frame, image, transform, equipment) {
   const [x,y,w,h] = frame.rect;
+  const width = w * (transform.scaleX ?? transform.scale);
+  const height = h * (transform.scaleY ?? transform.scale);
   if (equipment?.condition < 30) ctx.globalAlpha *= .7;
   const tint = equipment?.tint;
   if (tint && tint.some(channel=>channel!==255)) {
@@ -39,8 +41,8 @@ function drawFrame(ctx, part, frame, image, scale, equipment) {
     ink.drawImage(image,x,y,w,h,0,0,w,h);
     tintedFrames.set(key,layer);
    }
-   ctx.drawImage(tintedFrames.get(key),0,0,w*scale,h*scale);
-  } else ctx.drawImage(image,x,y,w,h,0,0,w*scale,h*scale);
+   ctx.drawImage(tintedFrames.get(key),0,0,width,height);
+  } else ctx.drawImage(image,x,y,w,h,0,0,width,height);
 }
 
 export function drawPortrait(canvas, fighter, atlas = id=>images.get(id), facing = 1) {
@@ -52,16 +54,16 @@ export function drawPortrait(canvas, fighter, atlas = id=>images.get(id), facing
  const head = library.heads.get(fighter.headVariant) || pack.byAnatomy.get('head');
  const layers = helmetPart?.coversAnatomy ? [[helmetPart,helmet]] : [[head], [helmetPart,helmet]];
  // The neck socket gives every atlas face the same framing, including equipped helmets.
- const scale = canvas.height / 176;
- ctx.setTransform(facing*scale, 0, 0, scale, canvas.width * (facing===1?.39:.61), canvas.height * .85);
+ const scale = Math.min(canvas.width / 190, canvas.height / 230);
+ ctx.setTransform(facing*scale, 0, 0, scale, canvas.width / 2 - facing * 10 * scale, canvas.height / 2 + 42 * scale);
  for (const [part, equipment] of layers) {
   if (!part) continue;
   const frame = library.packs.get(part.packId).frames[part.id];
-  const t = spriteTransform(part, frame);
+  const t = equipment ? classicHelmetTransform(part, frame) : spriteTransform(part, frame);
   ctx.save();
   ctx.translate(t.x, t.y);
   ctx.rotate(t.angle);
-  drawFrame(ctx, part, frame, atlas(part.packId), t.scale, equipment);
+  drawFrame(ctx, part, frame, atlas(part.packId), t, equipment);
   ctx.restore();
  }
  ctx.resetTransform();
@@ -95,6 +97,7 @@ export function drawPreview(canvas, fighter) {
   const held = slot?.startsWith('weapon_');
   const t = slot === 'shield' ? shieldTransform(part, frame, controller)
    : held ? heldItemTransform(part, frame, slot, controller)
+   : slot === 'helmet' ? classicHelmetTransform(part, frame)
    : spriteTransform(part, frame, part.anatomy ? controller.lengths[boneId] : 0);
   ctx.save();
   if (slot !== 'shield') {
@@ -103,24 +106,30 @@ export function drawPreview(canvas, fighter) {
   }
   ctx.translate(t.x, t.y);
   ctx.rotate(t.angle);
-  drawFrame(ctx, part, frame, image, t.scale, equipment);
+  drawFrame(ctx, part, frame, image, t, equipment);
   ctx.restore();
  }
 
  const slots = classicEquipment(fighter);
  function visit(bone) {
-  const gear = Object.entries(slots).filter(([slot, item]) =>
-   item && slot !== 'shield' && rig.slots[slot] === bone.id && !mutation?.hideSlots?.includes(slot));
-  const entries = rig.bones.filter(child => child.parent === bone.id);
-  if (bone.anatomy && !gear.some(([, item]) => resource(item.id)?.coversAnatomy)) entries.unshift(bone);
-  entries.sort((a, b) => a.depth - b.depth);
-  for (const entry of entries) {
-   if (entry === bone) {
-    const head = bone.id === 'head' ? library.heads.get(fighter.headVariant) : null;
-    draw(resource(mutation?.replacements?.[bone.id]) || head || anatomyResource(pack, fallback, bone), bone.id);
-   } else visit(entry);
+  const gear = Object.entries(slots)
+   .filter(([slot, item]) => item && slot !== 'shield' &&
+    rig.slots[slot] === bone.id && !mutation?.hideSlots?.includes(slot))
+   .map(([slot, equipment]) => ({slot, equipment, part:resource(equipment.id)}))
+   .filter(layer => layer.part);
+  const layers = rig.bones.filter(child => child.parent === bone.id)
+   .map(child => ({child, depth:child.depth}));
+  if (bone.anatomy && !gear.some(({part}) => part.coversAnatomy)) {
+   const head = bone.id === 'head' ? library.heads.get(fighter.headVariant) : null;
+   const part = resource(mutation?.replacements?.[bone.id]) || head || anatomyResource(pack, fallback, bone);
+   layers.unshift({part, depth:bone.depth});
   }
-  for (const [slot, item] of gear) draw(resource(item.id),bone.id,slot,item);
+  for (const layer of gear) layers.push({...layer, depth:layer.part.depth ?? 10});
+  layers.sort((a, b) => a.depth - b.depth);
+  for (const {child, part, slot, equipment} of layers) {
+   if (child) visit(child);
+   else draw(part, bone.id, slot, equipment);
+  }
  }
 
  visit(rig.bones[0]);

@@ -57,7 +57,7 @@
   <script type="module">
     const retry = document.getElementById('arrival-retry');
     retry.onclick = () => location.reload();
-    import('./sample.js?v=mobile-alpha1').catch(error => {
+    import('./sample.js?v=helmet-fit1').catch(error => {
       document.getElementById('arrival-message').textContent = 'Не удалось загрузить кампанию. Проверь соединение.';
       document.getElementById('arrival-progress').hidden = true;
       retry.hidden = false;

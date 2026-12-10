@@ -5,7 +5,7 @@ import {WORLD_POINTS} from './world-map-data.js?v=expedition1';
 import {library} from './animation/library.js?v=classic-armory';
 import {heroView} from './hero-ui.js?v=roster-nav1';
 import {armoryIcon as art} from './armory-icons.js';
-import {preparePreviews,drawPreview,drawPortrait} from './animation/canvas-preview.js?v=portraits1';
+import {preparePreviews,drawPreview,drawPortrait} from './animation/canvas-preview.js?v=helmet-fit1';
 import {MUTATIONS} from './asset-standard.js?v=1.1.1-r2';
 import {equipmentVisuals} from './visual-loadout.js?v=classic-armory';
 import {installExtras} from './interface-extras.js?v=mobile-alpha1';
