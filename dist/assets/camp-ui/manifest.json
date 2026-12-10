@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "background": "camp-dusk.webp",
+  "source": "New AI environment, UI frames and icons extracted from approved AI concept",
+  "hotspots": {
+    "hq": [
+      50,
+      22
+    ],
+    "clinic": [
+      18,
+      31
+    ],
+    "barracks": [
+      19,
+      49
+    ],
+    "forge": [
+      82,
+      31
+    ],
+    "training": [
+      81,
+      51
+    ],
+    "stock": [
+      17,
+      76
+    ],
+    "contracts": [
+      50,
+      77
+    ],
+    "ritual": [
+      82,
+      77
+    ],
+    "road": [
+      50,
+      94
+    ]
+  },
+  "files": [
+    "alert.webp",
+    "button-active.webp",
+    "button.webp",
+    "camp-dusk.webp",
+    "icon-arena.webp",
+    "icon-blood.webp",
+    "icon-camp.webp",
+    "icon-clinic.webp",
+    "icon-coins.webp",
+    "icon-company.webp",
+    "icon-contracts.webp",
+    "icon-day.webp",
+    "icon-fame.webp",
+    "icon-forge.webp",
+    "icon-gear.webp",
+    "icon-hq.webp",
+    "icon-journal.webp",
+    "icon-ritual.webp",
+    "icon-skills.webp",
+    "icon-stock.webp",
+    "icon-training.webp",
+    "panel.webp",
+    "parchment.webp"
+  ]
+}

@@ -47,7 +47,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=arena-season',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=camp-arena1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -58,15 +58,16 @@ async function run() {
       await page.getByRole('button',{name:'Новая игра'}).tap();
       await screen('creator').waitFor();
       await page.getByRole('button',{name:'Основать компанию'}).tap();
-      await screen('map').waitFor();
+      await screen('school').waitFor();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       const header = await inFrame(page.locator('body>header'));
       const footer = await inFrame(page.locator('body>footer'));
-      assert.ok(header.height<=58&&footer.height<=62,JSON.stringify({width,header,footer}));
+      assert.ok(header.height<=85&&footer.height<=70,JSON.stringify({width,header,footer}));
       await page.getByRole('button',{name:'Открыть событие'}).tap();
       await page.locator('#modal[open]').waitFor();
       await close();
 
+      await navigate('map');
       if (width <= 720) {
         await choose('map-point','lyssa');
         assert.equal(await page.locator('[data-map-select=lyssa]').getAttribute('aria-pressed'),'true');
@@ -77,7 +78,7 @@ async function run() {
       await page.locator('.settlement-service[data-extra=council]').tap();
       await page.getByRole('heading',{name:'Дела компании',exact:true}).waitFor();
       const color = await page.locator('#modal').evaluate(node=>getComputedStyle(node).backgroundImage);
-      assert.match(color,/43, 37, 33/);
+      assert.match(color,/camp-ui\/panel\.webp/);
       await capture('council');
       await close();
 
@@ -85,7 +86,7 @@ async function run() {
       const roster = screen('company').locator('.roster-choice');
       assert.equal(await roster.count(),2);
       assert.equal(await screen('company').locator('canvas:not(.fighter-portrait)').count(),0);
-      assert.equal(await screen('company').locator('.company-member').evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(40, 34, 30)');
+      assert.match(await screen('company').locator('.company-member').evaluate(node=>getComputedStyle(node).backgroundColor),/rgb\((40, 34, 30|33, 25, 20)\)/);
       const contrast = await roster.first().locator('canvas').evaluate(node=>
         node.getContext('2d').getImageData(0,0,node.width,node.height).data.some((value,index)=>index%4===3&&value>200));
       assert.equal(contrast,true);
@@ -191,7 +192,7 @@ async function run() {
       await page.locator('#confirm-surrender').tap();
       await page.locator('#result-dialog').waitFor();
       await page.locator('#close-result').tap();
-      await screen('map').waitFor();
+      await screen('school').waitFor();
       if(width === 430) {
         await page.evaluate(async()=>{
           const {School,SAVE_KEY}=await import('./school.js');

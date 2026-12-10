@@ -14,7 +14,7 @@ async function run(){
    await p.goto(base+'/index.html');
    await button('Новая игра').click();
    await button('Основать компанию').click();
-   await p.locator('#screen[data-view=map]').waitFor();
+   await p.locator('#screen[data-view=school]').waitFor();
    const screen=id=>p.locator('#screen[data-view='+id+']');
    const nav=async id=>{
     const target=p.locator('footer [data-view='+id+']');
@@ -34,7 +34,9 @@ async function run(){
    await p.locator('[data-do=settlement-market]').click();
    await p.getByRole('heading',{name:'Ярмарка садов'}).waitFor();
    await nav('school');
+   await p.locator('.camp-works summary').click();
    await p.locator('[data-world-action=upgrade][data-id=bunks]').click();
+   if(!await p.locator('.camp-works').evaluate(node=>node.open))await p.locator('.camp-works summary').click();
    await p.getByRole('heading',{name:'Стоянка · 1/2'}).waitFor();
    await p.locator('[data-world-action=camp][data-id=rest]').click();
    await button('Подтвердить').click();
