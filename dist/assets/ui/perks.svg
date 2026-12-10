@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="edge-read" viewBox="0 0 32 32"><path d="M3 13q13-15 26 0-13 15-26 0Z"/><circle cx="16" cy="13" r="4"/><path d="M6 27h20m-17-3v6m7-5v4m7-5v6"/></symbol>
+  <symbol id="edge-tempo" viewBox="0 0 32 32"><path d="m11 22 13-15 5-2-1 6-14 14m-6-5 7 7m-4-3-4 5m-3-12 8-8m-9 2 6-6"/></symbol>
+  <symbol id="edge-close" viewBox="0 0 32 32"><path d="M4 5v7h7m17-7v7h-7M4 27v-7h7m17 7v-7h-7M4 12l6-6m18 6-6-6M4 20l6 6m18-6-6 6m-6-16 5 5-5 5-5-5Z"/></symbol>
+  <symbol id="wall-base" viewBox="0 0 32 32"><path d="m16 4 9 4v7q-1 7-9 11-8-4-9-11V8Zm0 4v12M4 27h24m-21 3h18"/></symbol>
+  <symbol id="wall-turn" viewBox="0 0 32 32"><path d="M6 15v-5a10 10 0 0 1 15-5l4 4m-6 0h6V3m1 14v5a10 10 0 0 1-15 5l-4-4m6 0H7v6m10-18 3 2-1 5-3 3-3-3-1-5Z"/></symbol>
+  <symbol id="wall-hold" viewBox="0 0 32 32"><path d="M5 27V9h5v5h4V9h4v5h4V9h5v18Zm8 0v-7h6v7M3 5h6m14 0h6M3 30h26"/></symbol>
+  <symbol id="breath-reset" viewBox="0 0 32 32"><path d="M4 16h15a5 5 0 1 0-5-5M4 21h21a3 3 0 1 1-3 3M7 11h3"/></symbol>
+  <symbol id="breath-pace" viewBox="0 0 32 32"><path d="M2 18h5l3-7 6 15 5-18 3 10h6M4 5h24M4 29h24"/></symbol>
+  <symbol id="breath-return" viewBox="0 0 32 32"><path d="M26 10a12 12 0 1 0 1 13M21 11h6V5m-12 5-5 8h6l-1 6 8-10h-7Z"/></symbol>
+  <symbol id="renown-voice" viewBox="0 0 32 32"><path d="M4 13h6l12-6v18l-12-6H4Zm7 6 3 8H9l-3-8m20-8 3-3m-3 8h4m-4 5 3 3"/></symbol>
+  <symbol id="renown-composure" viewBox="0 0 32 32"><path d="M6 10h20l-3 11-7 6-7-6Zm4 6 4 1m8-1-4 1m-5 5h6M10 6l2-3m10 3-2-3"/></symbol>
+  <symbol id="renown-master" viewBox="0 0 32 32"><path d="M4 6h24v17H4Zm4 17v5m16-5v5M16 9l1.7 3.5 4 .5-2.8 2.8.6 4-3.5-1.9-3.5 1.9.6-4-2.8-2.8 4-.5Z"/></symbol>
+  <symbol id="power" viewBox="0 0 32 32"><path d="M8 14V7q2-4 5 0v6-8q2-4 5 0v8-7q2-3 4 0v7-4q2-3 4 0v13l-4 6H12l-7-8q-2-4 3-4l4 3m7 5v4"/></symbol>
+  <symbol id="defender" viewBox="0 0 32 32"><path d="M16 4 27 8v8q0 7-11 12Q5 23 5 16V8Zm-5 11h10m-5-5v10"/></symbol>
+  <symbol id="performer" viewBox="0 0 32 32"><path d="m16 3 3 8 9 1-7 6 2 9-7-5-7 5 2-9-7-6 9-1Z"/></symbol>
+  <symbol id="student" viewBox="0 0 32 32"><path d="M16 8q-6-5-13-2v18q7-2 13 3 6-5 13-3V6q-7-3-13 2Zm0 0v19m-9-15 5 2m-5 3 5 2m13-7-5 2m5 3-5 2"/></symbol>
+  <symbol id="breathing" viewBox="0 0 32 32"><path d="M16 4v10m-5-6Q5 9 4 23l3 3 7-3V12m7-4q6 1 7 15l-3 3-7-3V12m-5 6 3-4 3 4"/></symbol>
+  <symbol id="vigilant" viewBox="0 0 32 32"><path d="M5 16q11-12 22 0-11 12-22 0Zm11 0h.1M15 4h2m-1 25v-2M2 12l3 1m25-1-3 1"/><circle cx="16" cy="16" r="4"/></symbol>
+  <symbol id="swordmaster" viewBox="0 0 32 32"><path d="m10 20 13-14 5-2-2 6-13 13m-7-6 9 9m-5-5-6 7m14-21 1-4m4 18 5-2"/></symbol>
+  <symbol id="netmaster" viewBox="0 0 32 32"><path d="M16 3 29 16 16 29 3 16Zm-8 8 13 13m-10-16 13 13M8 21 21 8m-10 16L24 11"/></symbol>
+  <symbol id="brawny" viewBox="0 0 32 32"><path d="M16 7q-2-1-4-4L4 7l3 9 3-1v13h12V15l3 1 3-9-8-4q-2 3-4 4Zm-6 11h12m-12 4h12"/></symbol>
+  <symbol id="colossus" viewBox="0 0 32 32"><path d="M16 27 5 17C-1 5 12 3 16 11c4-8 17-6 11 6Zm-7-10h4l2-4 3 8 2-4h3"/></symbol>
+  <symbol id="duelist" viewBox="0 0 32 32"><path d="M4 16h24M4 16l5-5m-5 5 5 5m19-5-5-5m5 5-5 5M16 4v8m0 8v8m-4-4h8"/></symbol>
+  <symbol id="showman" viewBox="0 0 32 32"><path d="M6 23V9l6 5 4-7 4 7 6-5v14ZM6 27h20M3 5l2 2m24-2-2 2m-11-6v2"/></symbol>
+  <symbol id="nimble" viewBox="0 0 32 32"><path d="M7 27c1-13 8-22 22-24-2 15-11 22-22 24Zm-4 3L23 9m-11 12 7 1m-3-4-1-5m5 1 4 1"/></symbol>
+  <symbol id="forged" viewBox="0 0 32 32"><path d="M3 10h26l-4 7h-6v5l6 3H7l5-3v-5H8Zm5 17h16M13 4l2 3m6-4-1 4"/></symbol>
+  <symbol id="secondwind" viewBox="0 0 32 32"><path d="M19 5a11 11 0 1 1-9 1m-6 1 6-2 1 6m7 1-6 8m4-8h5l-3 8m-7 4h11"/></symbol>
+  <symbol id="relentless" viewBox="0 0 32 32"><path d="M16 29C7 29 4 24 5 17q3 3 5 1-2-6 7-15-1 7 4 10 3-1 3-4c7 11 4 20-8 20Zm0 0c-4-2-5-5 1-11 0 4 5 5-1 11Z"/></symbol>
+  <symbol id="champion" viewBox="0 0 32 32"><path d="M10 4h12v10q0 5-6 6-6-1-6-6Zm0 4H4v3q0 5 6 5m12-8h6v3q0 5-6 5m-6 4v7m-6 0h12"/></symbol>
+  <symbol id="enduring" viewBox="0 0 32 32"><path d="M4 26h24M7 22l6-8 4 4 5-7 5 11M17 4v10m0-10 8 3-8 3M8 5v10m-4 0h8"/></symbol>
+  <symbol id="status-locked" viewBox="0 0 16 16"><rect x="4" y="7" width="8" height="6" rx="1"/><path d="M6 7V5a2 2 0 0 1 4 0v2"/></symbol>
+  <symbol id="status-available" viewBox="0 0 16 16"><path d="M8 12V4M4 8l4-4 4 4"/></symbol>
+  <symbol id="status-learned" viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></symbol>
+</svg>

@@ -17,3 +17,4 @@
 | Компактный отряд и портреты бойцов | Проверка интеграции | [Задача #19](https://github.com/bunkovde-lab/tabletop-platform/issues/19), [сценарии](docs/folmer/MOBILE.md) |
 | Тёмные панели кампании и компактная афиша | Проверка интеграции | [Задача #21](https://github.com/bunkovde-lab/tabletop-platform/issues/21) |
 | Арены, соперники и лига | Проверка интеграции | [Арты, сложность, ротация и сезон](docs/folmer/ARENAS.md) |
+| Дерево навыков и статусы узлов | Проверка интеграции | [Задача #23](https://github.com/bunkovde-lab/tabletop-platform/issues/23) |
