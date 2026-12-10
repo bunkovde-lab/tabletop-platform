@@ -1,4 +1,4 @@
-import {PaintedFighter} from './folmer-rig.js?v=arena-outfits';import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames,library,loadRuntimePack} from './animation/library.js?v=arena-outfits';import {importFiles} from './animation/browser-import.js?v=arena-outfits';
+import {PaintedFighter} from './folmer-rig.js?v=arena-recovery';import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames,library,loadRuntimePack} from './animation/library.js?v=arena-outfits';import {importFiles} from './animation/browser-import.js?v=arena-outfits';
 import {matchesBone} from './animation/anatomy.js?v=arena-outfits';
 const $=id=>document.getElementById(id);let scene,paused=false,step=false,activePack;
 const report=x=>$('report').textContent=typeof x==='string'?x:JSON.stringify(x,null,2);
@@ -78,9 +78,13 @@ class Lab extends Phaser.Scene{
   const width = this.scale.width / columns;
   const height = this.scale.height / rows;
   const motion = $('animation').value;
-  const armed = $('profile').value !== 'unarmed';
-  const widePose = motion === 'fall' || library.motions[motion]?.attack;
-  const frameWidth = widePose ? (armed ? 1100 : 920) : (armed ? 790 : 480);
+  const profile = $('profile').value;
+  const armed = profile !== 'unarmed';
+  // The falling silhouette swings away from the feet, so it needs a wider
+  // frame than even a full weapon extension. Keep the margin on both sides.
+  const frameWidth = motion === 'fall' ? 1680
+   : library.motions[motion]?.attack ? (profile === 'spear' ? 1460 : armed ? 1260 : 980)
+   : armed ? 860 : 540;
   const fit = Math.min(width / frameWidth, height / (armed ? 985 : 900));
   this.bg.setScale(Math.max(this.scale.width / this.bg.width, this.scale.height / this.bg.height));
   for (const [index, fighter] of this.rigs.entries()) {

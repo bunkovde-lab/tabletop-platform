@@ -1,6 +1,6 @@
 import {EffectPool} from './animation/effect-pool.js?v=1.1.1-r2';
 import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=arena-outfits';
-import {PaintedFighter} from './folmer-rig.js?v=arena-outfits';
+import {PaintedFighter} from './folmer-rig.js?v=arena-recovery';
 import {mutationParts} from './asset-standard.js?v=1.1.1-r2';
 import {installBattleUI} from './folmer-ui.js?v=1.1.1-r2';
 import {RIG_ART} from './visual-loadout.js?v=1.1.1-r2';
@@ -59,7 +59,19 @@ class ArenaScene extends Phaser.Scene {
     const observer=new ResizeObserver(()=>this.layout());for(const el of [document.querySelector('.fighters-hud'),$('battle-controls'),$('preparation')])observer.observe(el);window.addEventListener('lanista-layout',()=>requestAnimationFrame(()=>this.layout()));
     folmerUI=installBattleUI(()=>duel,()=>campaign.checkpoint(duel));new ResizeObserver(()=>this.layout()).observe(document.getElementById('folmer-dock'));syncUI();this.layout();
   }
-  layout(){const w=this.scale.width,h=this.scale.height;const image=this.bg.texture.getSourceImage(),area=ARENAS.find(a=>a.asset===this.bg.texture.key),focus=area?.composition||{x:.5,y:.5},frame=coverFrame(w,h,image.width,image.height,focus);this.bg.setScale(frame.scale).setPosition(frame.x,frame.y);const hud=document.querySelector('.fighters-hud'),controls=document.getElementById('folmer-dock')||document.getElementById(duel.phase==='ready'?'preparation':'battle-controls'),top=campaign.view==='arena'?hud.getBoundingClientRect().bottom+6:130,bottom=campaign.view==='arena'&&!controls.hidden?controls.getBoundingClientRect().top-12:h-120;this.arenaFoot=Math.max(top+50,bottom);const groundScale=Math.max(w/image.width,this.arenaFoot/(image.height*.70));this.bg.setScale(groundScale).setPosition((w-image.width*groundScale)/2,this.arenaFoot-image.height*.70*groundScale);document.documentElement.style.setProperty('--hud-bottom',Math.max(100,hud.getBoundingClientRect().bottom)+'px');this.fit=Math.max(.12,Math.min(w/880,(this.arenaFoot-top)/470));this.offset=0;for(let i=0;i<2;i++)this.fighters[i].layout(duel.fighters[i],w,h,this.fit,0);}
+  layout(){const w=this.scale.width,h=this.scale.height;const image=this.bg.texture.getSourceImage(),area=ARENAS.find(a=>a.asset===this.bg.texture.key),focus=area?.composition||{x:.5,y:.5},frame=coverFrame(w,h,image.width,image.height,focus);this.bg.setScale(frame.scale).setPosition(frame.x,frame.y);const hud=document.querySelector('.fighters-hud'),controls=document.getElementById('folmer-dock')||document.getElementById(duel.phase==='ready'?'preparation':'battle-controls'),top=campaign.view==='arena'?hud.getBoundingClientRect().bottom+6:130,bottom=campaign.view==='arena'&&!controls.hidden?controls.getBoundingClientRect().top-12:h-120;this.arenaFoot=Math.max(top+50,bottom);const groundScale=Math.max(w/image.width,this.arenaFoot/(image.height*.70));this.bg.setScale(groundScale).setPosition((w-image.width*groundScale)/2,this.arenaFoot-image.height*.70*groundScale);document.documentElement.style.setProperty('--hud-bottom',Math.max(100,hud.getBoundingClientRect().bottom)+'px');this.stageFit=Math.max(.12,Math.min(w/880,(this.arenaFoot-top)/470));this.offset=0;this.frameFighters(w,h);}
+  frameFighters(w,h){
+    const [first,second]=duel.fighters;
+    const left=Math.min(first.x,second.x),right=Math.max(first.x,second.x);
+    const margin=Math.min(w*.045,35);
+    const reach=first.down||second.down?460:220;
+    // Reserve space for the silhouette beyond each simulation position.
+    this.fit=Math.min(this.stageFit,(w-2*margin)/(right-left+2*reach));
+    const available=(w/2-margin)/this.fit-reach;
+    const target=((left+right)/2-800)*.65;
+    this.offset=clamp(mix(this.offset,target,.045),right-800-available,left-800+available);
+    for(let i=0;i<2;i++)this.fighters[i].layout(duel.fighters[i],w,h,this.fit,this.offset);
+  }
   update(t,delta){
     if(!this.fighters)return;
     const now=performance.now();const dt=Math.min(.25,Math.max(0,(now-(this.lastTick??now-16.667))/1000));this.lastTick=now;this.ambientT+=dt;
@@ -67,10 +79,9 @@ class ArenaScene extends Phaser.Scene {
     duel.step(dt);
     for(const event of duel.drain())handleEvent(event);
     const animDelta=duel.paused?0:dt*(duel.phase==='fighting'?duel.speed:1);
-    const average=(duel.fighters[0].x+duel.fighters[1].x)/2-800;
-    this.offset=mix(this.offset,average*.65,.045);
     const w=this.scale.width,h=this.scale.height;
-    for(let i=0;i<2;i++){this.fighters[i].pose(duel.fighters[i],animDelta,this.ambientT,i===0?duel.mode:'');this.fighters[i].layout(duel.fighters[i],w,h,this.fit,this.offset);}
+    for(let i=0;i<2;i++)this.fighters[i].pose(duel.fighters[i],animDelta,this.ambientT,i===0?duel.mode:'');
+    this.frameFighters(w,h);
     for(const p of this.ambient){p.sprite.x+=Math.sin(this.ambientT*.4+p.phase)*dt*6;p.sprite.y-=p.speed*dt;if(p.sprite.y<0){p.sprite.y=h;p.sprite.x=Math.random()*w;}}
     for(let i=this.fx.length-1;i>=0;i--){const f=this.fx[i];f.life-=animDelta;if(f.life<=0){this.effectPool.release(f.obj);this.fx.splice(i,1);continue;}f.obj.x+=f.vx*animDelta;f.obj.y+=f.vy*animDelta;f.vy+=f.gravity*animDelta;f.obj.alpha=Math.min(1,f.life/f.fade)*f.alpha;}
     if(duel.phase==='fighting'&&!duel.paused&&!reduced&&Math.random()<dt*7){const i=duel.fighters[0].moving?0:1;if(duel.fighters[i].moving)this.dust(i,3);}
