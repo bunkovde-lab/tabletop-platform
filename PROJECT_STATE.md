@@ -29,3 +29,5 @@
 Запуск, сборка и проверки описаны в [TESTING.md](TESTING.md). Актуальные дефекты перечислены в [KNOWN_BUGS.md](KNOWN_BUGS.md). Массовая генерация модульной брони ожидает художественной приёмки по [решению](DECISIONS.md).
 
 UI-CAMP-001: новый главный экран кампании — лагерь; карта доступна через меню. См. [регламент](docs/folmer/UI-CAMP-001.md) и [PR #26](https://github.com/bunkovde-lab/tabletop-platform/pull/26). Сохранены арены и дерево навыков.
+
+Продвинутые приёмы, совместимость рига и баланс описаны в [TECHNIQUES.md](docs/folmer/TECHNIQUES.md).

@@ -31,12 +31,29 @@ VARIANTS = [
     ("armory-tower", "shield", "tower"),
     ("armory-hook", "buckler", "hook"),
     ("armory-open", "helmet", "open"),
+    ("armory-mace", "sword", "mace"),
 ]
 
 
 def reshape(resource, source, transform):
     width, height = source.size
     px, py = resource["pivot"]
+    if transform == "mace":
+        image = Image.new("RGBA", source.size)
+        draw = ImageDraw.Draw(image)
+        top, neck = round(py * .19), round(py * .43)
+        half = round(width * .28)
+        draw.rounded_rectangle((px - half * .25, neck, px + half * .25, py), radius=3,
+                               fill="#66523f", outline="#2b2723", width=2)
+        draw.polygon([(px-half,top+9),(px-half*.54,top),(px+half*.54,top),
+                      (px+half,top+9),(px+half*.86,neck),(px-half*.86,neck)],
+                     fill="#575953", outline="#272823", width=2)
+        draw.polygon([(px-half*.42,top+3),(px+half*.1,top+3),(px+half*.08,neck-3),
+                      (px-half*.5,neck-3)], fill="#a3a399")
+        draw.line((px+half*.5,top+7,px+half*.43,neck-3),fill="#323830",width=3)
+        grip_start = round(py * .84)
+        image.alpha_composite(source.crop((0, grip_start, width, height)), (0, grip_start))
+        return image
     if transform in ("curved", "heavy"):
         pad = width // 2
         image = Image.new("RGBA", (width + 2 * pad, height))
@@ -120,7 +137,7 @@ def build_pack():
         SOURCES[name] = resource, image
     atlas.crop((0, 0, atlas.width, top + shelf + 2)).save(OUTPUT / "atlas.webp", lossless=True, method=6)
     manifest = {"id": "folmer-classic-armory-v1", "standard": "FOLMER_HUMANOID_V1",
-                "kind": "equipment", "version": 1, "revision": 2, "atlas": "atlas.webp",
+                "kind": "equipment", "version": 1, "revision": 3, "atlas": "atlas.webp",
                 "displayName": "Оружейная классического бойца", "equipment": resources,
                 "parts": [], "resourceCount": len(resources), "frames": frames}
     (OUTPUT / "manifest.runtime.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")

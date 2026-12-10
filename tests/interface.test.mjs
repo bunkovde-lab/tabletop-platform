@@ -13,6 +13,6 @@ const perkSymbols=[...perkSprite.matchAll(/<symbol id="([^"]+)"/g)].map(match=>m
 assert.deepEqual(new Set(perkSymbols),new Set([...TALENTS.map(perk=>perk.id),'status-locked','status-available','status-learned']));
 const s=new School(),p=s.begin('g1','practice'),plain=structuredClone(p.profiles);plain.forEach(f=>delete f.visualEquipment);const run=profiles=>{const d=new Duel(p.seed,profiles);d.start();while(d.phase==='fighting')d.step(1/60);return {winner:d.winner,time:d.time,hp:d.fighters.map(f=>f.hp)}};assert.deepEqual(run(p.profiles),run(plain));
 const old=JSON.parse(readFileSync(new URL('./fixtures/stage2-save.json',import.meta.url)));const migrated=new School(old);assert.equal(migrated.state.gold,old.gold);assert(migrated.state.pendingBattle);assert.deepEqual(migrated.state.pendingBattle.checkpoint,old.pendingBattle.checkpoint);
-console.log('Interface: 52 equipment mappings, five-slot removal/roundtrip, both classes and 30 perk gates, unchanged seeded combat, legacy pending battle PASS');
+console.log('Interface: 53 equipment mappings, five-slot removal/roundtrip, both classes and 30 perk gates, unchanged seeded combat, legacy pending battle PASS');
 
 for(const key of VISUAL_KEYS){const art=RIG_ART[key];assert(art);assert(art.w>0&&art.h>0);if(art.rect){const [x,y,w,h]=art.rect;assert(x>=0&&y>=0&&x+w<=1280&&y+h<=1280);}else assert(JSON.parse(readFileSync(new URL(`../dist/assets/${art.source}-frames.json`,import.meta.url)))[art.frame]);}

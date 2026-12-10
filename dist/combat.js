@@ -30,12 +30,15 @@ export class Duel {
     let remaining=Math.min(realDelta,.25)*this.speed;
     while(remaining>0&&this.phase==='fighting'){const dt=Math.min(remaining,1/60);remaining-=dt;this.tick(dt);}
   }
+  beginAttack(f){f.attack=f.duration;}
+  attackReach(f){return (f.heavy?205:290)+35;}
   tick(dt){
     this.time+=dt;this.modeLeft=Math.max(0,this.modeLeft-dt);if(!this.modeLeft)this.mode='';
     const order=this.rng.next()<.5?[0,1]:[1,0];
     for(const i of order){
       const f=this.fighters[i],e=this.fighters[1-i];
       if(f.hp<=0||e.hp<=0)continue;
+      if(f.stun>0){f.moving=0;continue;}
       f.hurt=Math.max(0,f.hurt-dt*3.5);f.block=Math.max(0,f.block-dt*3);f.net=Math.max(0,f.net-dt);f.cooldown-=dt;
       const guarding=i===0&&this.mode==='guard';
       f.stamina=Math.min(100,f.stamina+dt*((guarding?8:5)+(f.regenBonus||0)));f.moving=0;
@@ -43,7 +46,7 @@ export class Duel {
       if(f.attack>0){
         f.attack=Math.max(0,f.attack-dt);
         const p=1-f.attack/f.duration;
-        if(p>=.48&&!f.hit){f.hit=true;this.resolve(i,dist<reach+35);}
+        if(p>=.48&&!f.hit){f.hit=true;this.resolve(i,dist<this.attackReach(f));}
         f.action='attack';
       }else{
         if(dist>reach-5){f.moving=sign;f.x+=sign*dt*(f.heavy?93:65)/f.tempo*(f.net>0?.3:1);}
@@ -51,7 +54,7 @@ export class Duel {
         f.x=Math.max(270,Math.min(1330,f.x));
         f.action=guarding?'guard':f.moving?'walk':'idle';
         if(f.cooldown<=0&&dist<reach+8&&f.stamina>16){
-          f.attack=f.duration;f.hit=false;f.attackIndex++;
+          this.beginAttack(f,dist);f.hit=false;f.attackIndex++;
           f.stamina=Math.max(0,f.stamina-(i===0&&this.mode==='attack'?21:17));
           f.cooldown=this.rng.between(f.heavy?2.2:2.0,f.heavy?3.0:2.8)*(i===0&&this.mode==='attack'?.68:1)*f.tempo;
           this.emit('swing',{i});
@@ -65,7 +68,7 @@ export class Duel {
   resolve(i,inRange){
     const f=this.fighters[i],e=this.fighters[1-i];if(!inRange){this.emit('miss',{i,target:1-i});return;}
     const guard=(1-i)===0&&this.mode==='guard';
-    const chance=Math.max(.04,Math.min(.72,(e.heavy?.30:.20)+e.blockBonus+(guard?.29:0)-(e.stamina<20?.12:0)));
+    const chance=Math.max(.04,Math.min(.72,(e.heavy?(e.shieldIntegrity===0?.13:.30):.20)+e.blockBonus+(guard?.29:0)-(e.stamina<20?.12:0)));
     if(this.rng.next()<chance){e.blocks++;e.block=1;e.stamina=Math.max(0,e.stamina-5);this.favor=Math.min(100,this.favor+1.8);this.emit('block',{i,target:1-i});return;}
     let damage=this.rng.between(f.heavy?5.8:6.2,f.heavy?8.9:9.6);
     damage*=f.damageScale*(1+(f.hp<=f.maxHp*.5?(f.profile.clutchAttack||0):0))*(1-(e.profile.damageReduction||0));

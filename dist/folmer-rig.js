@@ -1,7 +1,7 @@
 import {classicEquipment} from './classic-loadout.js';
 import {library} from './animation/library.js?v=classic-armory';
 import {anatomyResource, findMutation, heldItemTransform, matchesBone, shieldTransform, spriteTransform} from './animation/anatomy.js?v=arena-outfits';
-import {AnimationController} from './animation/controller.js?v=arena-outfits';
+import {AnimationController} from './animation/controller.js?v=techniques1';
 const SCALE=768/450;
 export class PaintedFighter{
  constructor(scene,key,heavy,side=0,profile={}){
@@ -126,7 +126,7 @@ export class PaintedFighter{
  setEquipmentState(slot,state){const e=this.equipment[slot];if(e?.id)this.equip(slot,e.id,{...e,...state});}
  setLoadout(v){
   if(this.profile.classicArmory){
-   this.setWeaponProfile(this.heavy?'shield':'spear');
+   this.setWeaponProfile(v.weapon?.style==='mace'?'mace':this.heavy?'shield':'spear');
    const slots=classicEquipment(this.profile);
    for(const slot of new Set([...Object.keys(this.equipment),...Object.keys(slots)])){
     const resource=slots[slot];
@@ -148,9 +148,14 @@ export class PaintedFighter{
   }
   if(this.profile.armor && !starter){for(const side of ['l','r']){this.equip('shoulder_armor_'+side,'shoulder');this.equip('bracer_'+side,'bracer');this.equip('thigh_armor_'+side,'thigh_guard');this.equip('boot_'+side,'boot');}}
  }
- setWeaponProfile(id){this.controller.setProfile(id);if(id==='unarmed'){this.equip('weapon_r',null);this.equip('shield',null)}else if(id==='spear'){this.equip('weapon_r','spear');this.equip('shield',null)}else if(id==='shield'){this.equip('weapon_r','sword');this.equip('shield','shield')}else{this.equip('weapon_r','sword');this.equip('shield',null)}this.weapon=this.equipment.weapon_r?.image||this.sprites.hand_r;this.offhand=this.equipment.shield?.image||this.sprites.hand_l;}
+ setWeaponProfile(id){this.controller.setProfile(id);if(id==='unarmed'){this.equip('weapon_r',null);this.equip('shield',null)}else if(id==='spear'){this.equip('weapon_r','spear');this.equip('shield',null)}else if(id==='mace'){this.equip('weapon_r','armory-mace');this.equip('shield',null)}else if(id==='shield'){this.equip('weapon_r','sword');this.equip('shield','shield')}else{this.equip('weapon_r','sword');this.equip('shield',null)}this.weapon=this.equipment.weapon_r?.image||this.sprites.hand_r;this.offhand=this.equipment.shield?.image||this.sprites.hand_l;}
  onCombatEvent(e,index){if(e.target===index&&['hit','miss','block','parry'].includes(e.type))this.controller.eventSignal(e.type);if(e.i===index&&e.type==='disarm'){this.equip(e.hand==='l'?'weapon_l':'weapon_r',null);this.controller.eventSignal('disarm');}if(e.i===index&&e.type==='injury')this.controller.eventSignal('injury');if(e.i===index&&e.type==='ability'&&e.skill==='mutation')this.controller.eventSignal('mutation');}
- pose(f,dt){this.lastState=f;if(f.anatomyDamage)for(const [id,value] of Object.entries(f.anatomyDamage))this.controller.setDamage(id,value);if(f.zones&&!f.anatomyDamage)for(const side of ['l','r']){this.controller.setDamage('arm_'+side+'_lower',f.zones.arms/3);this.controller.setDamage('leg_'+side+'_lower',f.zones.legs/3);}this.controller.update({...f,equipmentMass:1+(this.profile.weight||0)/30},dt,(f.x??800)*SCALE,this.side===0?1:-1);for(const b of this.spec.bones){if(b.id==='root')continue;const l=this.controller.local[b.id],node=this.nodes[b.id];node.setPosition(l.x,l.y).setRotation(l.angle);}
+ pose(f,dt){this.lastState=f;
+  const shield=this.equipment.shield;
+  if (this.heavy&&shield?.id&&f.shieldDamage>0&&shield.condition!==f.shieldIntegrity) {
+   this.setEquipmentState('shield',{condition:f.shieldIntegrity,destroyed:f.shieldIntegrity===0});
+  }
+  if(f.anatomyDamage)for(const [id,value] of Object.entries(f.anatomyDamage))this.controller.setDamage(id,value);if(f.zones&&!f.anatomyDamage)for(const side of ['l','r']){this.controller.setDamage('arm_'+side+'_lower',f.zones.arms/3);this.controller.setDamage('leg_'+side+'_lower',f.zones.legs/3);}this.controller.update({...f,equipmentMass:1+(this.profile.weight||0)/30},dt,(f.x??800)*SCALE,this.side===0?1:-1);for(const b of this.spec.bones){if(b.id==='root')continue;const l=this.controller.local[b.id],node=this.nodes[b.id];node.setPosition(l.x,l.y).setRotation(l.angle);}
   for (const [slot, equipment] of Object.entries(this.equipment)) {
    if (!equipment.id) continue;
    const resource = this.resource(equipment.id);

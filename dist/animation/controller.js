@@ -25,7 +25,10 @@ export class AnimationController{
   let id='idle',phase=(this.clock/this.motions.idle.duration)%1;
   if(state.animOverride){id=state.animOverride;phase=state.animPhase??(this.clock/this.motions[id].duration)%1;}
   else if(state.down){this.fallTime+=dt;id='fall';phase=clamp(this.fallTime/this.motions.fall.duration,0,1);}
-  else if(state.stun>0){id='stagger';phase=clamp(1-state.stun/.8,0,1);}
+  else if(state.trip>0){id='trip_recover';phase=clamp(1-state.trip/1.15,0,1);}
+  else if(Math.abs(state.pushVelocity||0)>16){id='push_recoil';phase=clamp(1-state.stun/.32,0,1);}
+  else if(state.stun>0){id=this.motions.stun_buckle?'stun_buckle':'stagger';phase=clamp(1-state.stun/.8,0,1);}
+  else if(state.attack>0&&this.motions[state.technique]?.attack){id=state.technique;phase=clamp(1-state.attack/state.duration,0,1);}
   else if(this.event&&this.event.time<this.event.duration){id=this.event.id;phase=this.event.time/this.event.duration;}
   else if(state.attack>0){id=this.profile.motions[(state.attackIndex||0)%this.profile.motions.length];phase=clamp(1-state.attack/Math.max(.001,state.duration),0,1);}
   else if(state.moving){id=state.moving*facing>0?'walk_forward':'walk_back';phase=(this.clock/this.motions[id].duration)%1;}
@@ -35,7 +38,8 @@ export class AnimationController{
   if(motion.attack){const base=this.motions.idle.keys[0];for(const k of ['pelvisX','pelvisY','lean','rightX','rightY','leftX','leftY'])target[k]=base[k]+(target[k]-base[k])*(k.includes('X')||k.includes('Y')?clamp(this.profile.amplitude,.98,1.02):this.profile.amplitude);}
   if(id!==this.lastMode){Object.assign(this.from,this.current);this.transition=0;}this.transition+=dt;const blend=this.lastMode?smooth(this.transition/(motion.blend||.12)):1;
   for(const key in target)this.current[key]=(this.from[key]??target[key])+(target[key]-(this.from[key]??target[key]))*blend;
-  this.roll=id==='fall'?-1.5*smooth(phase):damp(this.roll,0,12,dt);this.dropY=id==='fall'?-80*smooth(phase):damp(this.dropY,0,12,dt);
+  const tumble=id==='trip_recover'?Math.sin(Math.PI*smooth(phase)):0;
+  this.roll=tumble?-.91*tumble:id==='fall'?-1.5*smooth(phase):damp(this.roll,0,12,dt);this.dropY=tumble?42*tumble:id==='fall'?-80*smooth(phase):damp(this.dropY,0,12,dt);
   this.lastMode=id;this.impulse=damp(this.impulse,0,12,dt);this.current.lean+=this.impulse*dt;
   // Limited second-order secondary movement, independent of combat and driven only by animation time.
   const mass=clamp(state.equipmentMass||1,.5,3),desired=this.current.weaponAngle,stiffness=this.profile.inertia*14/mass;

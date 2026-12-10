@@ -1,4 +1,5 @@
 export const ARMORY_STOCK = [
+  {id:'guard-mace',name:'Гранёная булава',slot:'weapon',role:'murmillo',price:205,weight:5,fame:8,attack:.16,tempo:1.12,style:'mace',finish:'iron',description:'С навыком «Контроль сближения» повреждает щит при удачном блоке соперника.'},
   {id:'militia-blade', name:'Рельмский клинок', slot:'weapon', role:'murmillo', price:95, weight:2, fame:0, attack:.05, block:.015},
   {id:'duelist-sica', name:'Сика дуэлянта', slot:'weapon', role:'murmillo', price:265, weight:2, fame:12, attack:.13, tempo:.88, critResist:.015, style:'sica', finish:'silver'},
   {id:'foundry-falx', name:'Фалькс литейщика', slot:'weapon', role:'murmillo', price:345, weight:7, fame:28, attack:.32, tempo:1.13, style:'falx', finish:'iron'},

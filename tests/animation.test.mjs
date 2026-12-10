@@ -6,7 +6,7 @@ import {validateManifest,library,registerPack} from '../dist/animation/library.j
 import {PaintedFighter} from '../dist/folmer-rig.js';
 const json=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
 const rig=json('assets/rigs/humanoid_v1.json'),motions=json('assets/animations/humanoid_motions_v1.json').motions,profiles=json('assets/animations/weapon_profiles_v1.json').profiles,manifest=json('assets/packs/reference/manifest.runtime.json');
-assert.equal(rig.bones.filter(b=>b.anatomy).length,15);assert.equal(manifest.parts.length,9);assert.equal(Object.keys(motions).length,16);assert.equal(Object.keys(profiles).length,8);
+assert.equal(rig.bones.filter(b=>b.anatomy).length,15);assert.equal(manifest.parts.length,9);assert.equal(Object.keys(motions).length,22);assert.equal(Object.keys(profiles).length,8);
 for(let i=0;i<360;i+=3)for(const bend of [-1,1]){const a=i*Math.PI/180,x=Math.cos(a)*150,y=Math.sin(a)*150,r=solveTwoBone(x,y,100,80,bend);assert(r.error<.00001);assert.equal(Math.sign(r.lower),bend);}
 for(const target of [[0,0],[10000,5000],[-10000,-9000]]){const r=solveTwoBone(...target,100,80,1,{upper:[-1,1],lower:[.02,2.4]});assert(Number.isFinite(r.upper));assert(r.upper>=-1&&r.upper<=1);assert(r.lower>=.02&&r.lower<=2.4);assert(Math.hypot(r.x,r.y)<=180.00001);}
 assert.throws(()=>solveTwoBone(0,0,0,12));
@@ -207,4 +207,4 @@ for (const spec of CATALOG) {
   if(['helmet','armor','legs'].includes(spec.slot))assert.deepEqual(classicEquipment(broken),classicEquipment({...broken,visualEquipment:{...broken.visualEquipment,[spec.slot]:null}}));
  }
 }
-console.log('Classic armory: 260 variants, slots, tint data, both orientations, breakage and open helmets PASS');
+console.log('Classic armory: 265 variants, slots, tint data, both orientations, breakage and open helmets PASS');

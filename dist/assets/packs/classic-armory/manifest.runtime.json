@@ -3,7 +3,7 @@
   "standard": "FOLMER_HUMANOID_V1",
   "kind": "equipment",
   "version": 1,
-  "revision": 2,
+  "revision": 3,
   "atlas": "atlas.webp",
   "displayName": "Оружейная классического бойца",
   "equipment": [
@@ -194,10 +194,39 @@
       "depth": 10,
       "sockets": {},
       "coversAnatomy": false
+    },
+    {
+      "id": "armory-mace",
+      "image": "../../equipment/armor/reference/sword.png",
+      "slots": [
+        "weapon_r",
+        "weapon_l"
+      ],
+      "pivot": [
+        44,
+        251
+      ],
+      "sourceSize": [
+        88,
+        303
+      ],
+      "scale": 0.95,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {
+        "grip": [
+          44,
+          251
+        ]
+      }
     }
   ],
   "parts": [],
-  "resourceCount": 7,
+  "resourceCount": 8,
   "frames": {
     "armory-sica": {
       "rect": [
@@ -309,6 +338,22 @@
       "sourceSize": [
         234,
         326
+      ]
+    },
+    "armory-mace": {
+      "rect": [
+        567,
+        394,
+        88,
+        303
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        88,
+        303
       ]
     }
   }
