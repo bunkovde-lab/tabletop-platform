@@ -1,9 +1,9 @@
 import {CLASSIC_BODY} from './classic-loadout.js';
-import {INJURY_LABELS,applyBattleWear,worstZone} from './battle-consequences.js';
+import {INJURY_LABELS,applyBattleWear,worstZone} from './battle-consequences.js?v=classic-armory';
 import {MANUALS} from './company-knowledge.js';
 import {CompanyMethods,validateLedger} from './company.js';
-import {equipmentVisuals} from './visual-loadout.js';
-import {CATALOG,QUALITIES,SIGNATURES,SLOTS,itemSpec,ShopMethods} from './shop.js';
+import {equipmentVisuals} from './visual-loadout.js?v=classic-armory';
+import {CATALOG,QUALITIES,SIGNATURES,SLOTS,itemSpec,ShopMethods} from './shop.js?v=classic-armory';
 import {STATS,STAT_CAP,BACKGROUNDS,enrichFighter,validateRecruit,RecruitMethods} from './recruits.js';
 import {LeagueMethods,newLeague,validateLeague} from './league.js';
 import {JourneyMethods,newCircuit,validateCircuit} from './journey.js';
@@ -13,7 +13,7 @@ import {Random,Duel} from './combat.js';
 export const SAVE_KEY='lanista-school-v2';
 export const STAT_NAMES=STATS;
 export const ROLES={murmillo:'Щитоносец',retiarius:'Копейщик'};
-export {CATALOG} from './shop.js';
+export {CATALOG} from './shop.js?v=classic-armory';
 export const CONTRACTS=[
  {id:'practice',name:'Учебный круг',tag:'БЕЗОПАСНОЕ НАЧАЛО',description:'Спокойное выступление против неопытного соперника. Подходит для заработка и восстановления убежища.',fee:0,appearance:45,prize:35,fame:2,xp:12,danger:0,scale:.72,requiredFame:0},
  {id:'duel',name:'Провинциальная дуэль',tag:'РЕЙТИНГОВЫЙ БОЙ',description:'Полноценный поединок местных школ. Хороший баланс награды, опыта и риска.',fee:0,appearance:60,prize:130,fame:10,xp:30,danger:1,scale:1,requiredFame:0},

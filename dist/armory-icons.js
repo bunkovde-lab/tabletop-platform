@@ -1,5 +1,5 @@
 import {ICON_IDS,ICON_ROWS} from './armory-icon-layout.js';
-import {QUALITIES} from './shop.js';
+import {QUALITIES} from './shop.js?v=classic-armory';
 
 const positions = new Map(ICON_IDS.map((id,index)=>[id,index]));
 export function armoryIcon(spec) {

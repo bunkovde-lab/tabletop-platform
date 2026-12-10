@@ -1,9 +1,9 @@
-import {STAT_NAMES,ROLES} from './school.js';
+import {STAT_NAMES,ROLES} from './school.js?v=classic-armory';
 import {BACKGROUNDS} from './recruits.js';
 import {TRAITS,TALENTS} from './progression.js';
-import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js';
-import {perkStatus} from './interface-extras.js';
-import {escapeText as e} from './company-ui.js';
+import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=classic-armory';
+import {perkStatus} from './interface-extras.js?v=classic-armory';
+import {escapeText as e} from './company-ui.js?v=classic-armory';
 import {armoryIcon,slotIcon} from './armory-icons.js';
 
 const labelSlot = (fighter,slot) => slot==='offhand' ?

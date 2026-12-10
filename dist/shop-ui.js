@@ -1,5 +1,5 @@
 import {armoryIcon} from './armory-icons.js';
-import {CATALOG,QUALITIES,SLOTS,itemSpec,effectsText} from './shop.js';
+import {CATALOG,QUALITIES,SLOTS,itemSpec,effectsText} from './shop.js?v=classic-armory';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const disabled=b=>b?' disabled':'';
 export function itemArt(spec){return armoryIcon(spec);}

@@ -1,7 +1,7 @@
 import {armoryIcon} from './armory-icons.js';
 import {BACKGROUNDS} from './recruits.js';
 import {ARENAS} from './journey.js';
-import {ROLES, STAT_NAMES} from './school.js';
+import {ROLES, STAT_NAMES} from './school.js?v=classic-armory';
 import {ECONOMY_LABELS} from './company.js';
 
 export const escapeText = value => String(value ?? '').replace(/[&<>"']/g, char =>

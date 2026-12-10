@@ -1,11 +1,11 @@
 import {armoryIcon} from './armory-icons.js';
-import {SLOTS,itemSpec,effectsText} from './shop.js';
-import {STAT_NAMES,ROLES,SAVE_KEY} from './school.js';
+import {SLOTS,itemSpec,effectsText} from './shop.js?v=classic-armory';
+import {STAT_NAMES,ROLES,SAVE_KEY} from './school.js?v=classic-armory';
 import {TALENTS,TRAITS,EVENTS} from './progression.js';
 import {DOCTRINES,SPONSORS} from './legacy.js';
 import {ARENAS} from './journey.js';
 import {originSummary} from './recruit-ui.js';
-import {comparison} from './shop-ui.js';
+import {comparison} from './shop-ui.js?v=classic-armory';
 import {trainingView} from './training-ui.js';
 const icon=(name)=>`<img class="icon" src="assets/ui/${name}.svg" alt="">`;
 export function perkStatus(s,f,t){if(f.talents.includes(t.id))return {allowed:false,label:'Изучен',state:'learned'};if(t.role&&t.role!==f.role)return{allowed:false,label:'Нужен класс: '+ROLES[t.role],state:'locked'};if(t.exclusive&&f.talents.includes(t.exclusive))return{allowed:false,label:'Несовместим с «'+TALENTS.find(p=>p.id===t.exclusive).name+'»',state:'locked'};if(f.talents.length<t.tier-1)return{allowed:false,label:'Нужно потратить '+(t.tier-1)+' очк.; потрачено '+f.talents.length,state:'locked'};if(!s.talentPoints(f))return{allowed:false,label:'Нет свободных очков перков',state:'locked'};return{allowed:true,label:'Доступен',state:'available'}}
