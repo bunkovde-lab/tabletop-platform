@@ -1,0 +1,28 @@
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right))
+    max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  background: linear-gradient(#17120e45,#17120eb5 48%,#17120e 94%),
+    #17120e url(assets/folmer/refuge.png) center 47% / cover no-repeat;
+  color: #f2dec0;
+  text-align: center;
+}
+.arrival[hidden] { display: none; }
+.arrival-panel { display: grid; justify-items: center; gap: 12px; width: min(100%,380px); }
+.arrival .arrival-emblem { width: clamp(54px,15vw,94px); height: auto; filter: drop-shadow(0 4px 12px #120c06); }
+.arrival .arrival-title { font: 700 clamp(32px,7vw,58px)/1.1 Folmer,Georgia,serif !important; margin: 0; color: #efd7b3; }
+.arrival .arrival-status { font: 16px/1.4 system-ui,sans-serif !important; margin: 0; color: #ead9bc; }
+.arrival-progress { width: min(100%,240px); height: 6px; display: block; appearance: none; border: 0; background: #ede0ca38; overflow: hidden; }
+.arrival-progress::-webkit-progress-bar { background: #ede0ca38; }
+.arrival-progress::-webkit-progress-value { background: #dbac69; }
+.arrival-progress::-moz-progress-bar { background: #dbac69; }
+.arrival-progress:indeterminate { background: linear-gradient(90deg,#ede0ca38 20%,#dcb477 48%,#ede0ca38 76%) 200% center / 220% 100%; animation: arrival-progress 2s linear infinite; }
+.arrival-progress:indeterminate::-webkit-progress-bar { background: transparent; }
+.arrival [hidden] { display: none !important; }
+.arrival [data-retry] { min-height: 44px; padding-inline: 18px; }
+@keyframes arrival-progress { to { background-position: -20% center; } }
+@media(prefers-reduced-motion:reduce) { .arrival-progress:indeterminate { animation: none; } }

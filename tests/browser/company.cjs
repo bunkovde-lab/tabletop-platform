@@ -27,6 +27,10 @@ async function run() {
       });
       const screen = view => page.locator('#screen[data-view='+view+']');
       const nav = view => page.locator('footer [data-view='+view+']');
+      const openSection = async view => {
+        if (!await nav(view).isVisible()) await page.locator('#sections-toggle').click();
+        await nav(view).click();
+      };
       const button = name => page.getByRole('button', {name,exact:true});
       const readSave = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), saveKey);
       const checkWidth = async () => {
@@ -49,7 +53,7 @@ async function run() {
       assert.equal((await readSave()).roster[0].name, 'Ильва <Рельма>');
       await nav('company').click();
       assert.match(await screen('company').textContent(), /Жалование 12/);
-      await nav('school').click();
+      await openSection('school');
       await screen('school').getByRole('heading',{name:'Лагерь компании'}).waitFor();
       await screen('school').getByRole('button',{name:'Магия и мутации'}).click();
       assert.equal(await page.locator('#f-blood').isDisabled(),true);
@@ -57,10 +61,10 @@ async function run() {
       await page.locator('#f-blood').check();
       await button('Сохранить настройки боя').click();
       assert.equal((await readSave()).roster[0].folmer.blood,true);
-      await nav('journal').click();
+      await openSection('journal');
       await screen('journal').getByRole('heading',{name:'Журнал компании'}).waitFor();
       await checkWidth();
-      await nav('settlement').click();
+      await openSection('settlement');
       await screen('settlement').waitFor();
       await page.locator('.settlement-service[data-do="settlement-market"]').click();
       await page.locator('button[data-item="sword-1"][data-quality="common"]').click();
@@ -71,7 +75,7 @@ async function run() {
         await context.close();
         continue;
       }
-      await nav('settlement').click();
+      await openSection('settlement');
       await page.locator('.settlement-service[data-do="arena"]').click();
       await page.locator('[data-contract="practice"]').click();
       await button('Начать бой').click();
@@ -92,11 +96,12 @@ async function run() {
       await page.reload();
       await screen('map').waitFor();
       assert.equal((await readSave()).gold, settled.gold);
+      if(!await page.locator('#day').isVisible())await page.locator('#sections-toggle').click();
       await page.locator('#day').click();
       await page.locator('#modal[open]').waitFor();
       assert.match(await page.locator('#content').textContent(), /Жалование/);
       await page.locator('#close').click();
-      await nav('journal').click();
+      await openSection('journal');
       assert.match(await screen('journal').textContent(), /Жалование/);
       await page.locator('#system').click();
       await button('Новая игра').click();

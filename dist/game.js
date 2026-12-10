@@ -4,7 +4,7 @@ import {EffectPool} from './animation/effect-pool.js?v=1.1.1-r2';
 import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=arena-outfits';
 import {PaintedFighter} from './folmer-rig.js?v=arena-recovery';
 import {mutationParts} from './asset-standard.js?v=1.1.1-r2';
-import {installBattleUI} from './folmer-ui.js?v=1.1.1-r2';
+import {installBattleUI} from './folmer-ui.js?v=mobile2';
 import {RIG_ART} from './visual-loadout.js?v=1.1.1-r2';
 import {coverFrame,lockOverlay,mayResume} from './tablet-ui.js?v=1.1.1-r2';
 import {SurrenderConfirmation} from './surrender.js?v=1.1.1-r2';
@@ -31,7 +31,10 @@ const reduced=localStorage.getItem('lanista-reduce-effects')==='true'||matchMedi
 class ArenaScene extends Phaser.Scene {
   constructor(){super('Arena');this.fx=[];this.ambient=[];this.ambientT=0;}
   preload(){preloadAnimationPacks(this);
-    this.load.on('progress',p=>{$('load-progress').style.width=`${Math.round(p*100)}%`;$('load-text').textContent=p<.5?'Художники готовят арену…':p<.9?'Бойцы надевают доспехи…':'Зрители занимают места…';});
+    this.load.on('progress',p=>{
+      $('load-progress').value=p;
+      if($('reload').hidden)$('load-text').textContent=p<.65?'Загружаем арену и бойцов…':'Готовим поединок…';
+    });
     this.load.on('loaderror',file=>{showError('Не удалось загрузить ресурсы. Проверь соединение и попробуй снова.');console.error('Asset failed',file.key);});
     this.load.image('items','./assets/equipment-atlas.png');this.load.image('arena','./assets/arena.png');this.load.image('arena-lyssa','./assets/arena-lyssa.png');this.load.image('arena-vesper','./assets/arena-vesper.png');this.load.image('ludus','./assets/ludus.png');
     for(const key of ['cassius','nereus','heads']){this.load.image(key,`./assets/${key}.png`);this.load.json(key+'Frames',`./assets/${key}-frames.json`);}
@@ -48,7 +51,7 @@ class ArenaScene extends Phaser.Scene {
     for(let i=0;i<(reduced?12:38);i++){const p=this.add.image(Math.random()*this.scale.width,Math.random()*this.scale.height,'mote').setTint(0xffdf9f).setAlpha(Math.random()*.2).setScale(.05+Math.random()*.11).setDepth(2);this.ambient.push({sprite:p,speed:5+Math.random()*10,phase:Math.random()*6});}
     this.crowd=this.sound.add('crowd',{loop:true,volume:.25});this.drums=this.sound.add('drums',{loop:true,volume:.13});this.sound.mute=!soundEnabled;
     this.scale.on('resize',()=>this.layout());this.layout();
-    $('start').disabled=false;$('app').dataset.phase='ready';$('loader').classList.add('done');setTimeout(()=>$('loader').hidden=true,550);
+    $('start').disabled=false;$('app').dataset.phase='ready';
     this.input.keyboard?.on('keydown',ev=>{if(ev.repeat||modal||campaign.view!=='arena'||!$('campaign-modal').hidden||['SELECT','INPUT'].includes(ev.target.tagName))return;if(ev.code==='Space'){ev.preventDefault();pause();}if(ev.code==='KeyH')toggleCinema();});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)focusEpoch++;if(document.hidden&&duel.phase==='fighting'&&!duel.paused){duel.togglePause();this.sound.pauseAll();campaign.checkpoint(duel);syncUI();}});
     this.game.events.on(Phaser.Core.Events.BLUR,()=>{focusEpoch++;if(duel.phase==='fighting'&&!duel.paused){duel.togglePause();this.sound.pauseAll();campaign.checkpoint(duel);syncUI();}});
@@ -59,10 +62,33 @@ class ArenaScene extends Phaser.Scene {
       if(view!=='arena'){this.crowd.stop();this.drums.stop();$('show-result').hidden=true;if(cinema)toggleCinema();}
     }},this);
     const observer=new ResizeObserver(()=>this.layout());for(const el of [document.querySelector('.fighters-hud'),$('battle-controls'),$('preparation')])observer.observe(el);window.addEventListener('lanista-layout',()=>requestAnimationFrame(()=>this.layout()));
-    folmerUI=installBattleUI(()=>duel,()=>campaign.checkpoint(duel));new ResizeObserver(()=>this.layout()).observe(document.getElementById('folmer-dock'));syncUI();this.layout();
+    folmerUI=installBattleUI(()=>duel,()=>campaign.checkpoint(duel));new ResizeObserver(()=>this.layout()).observe(document.getElementById('folmer-dock'));syncUI();this.layout();$('loader').hidden=true;
   }
-  layout(){const w=this.scale.width,h=this.scale.height;const image=this.bg.texture.getSourceImage(),area=ARENAS.find(a=>a.asset===this.bg.texture.key),focus=area?.composition||{x:.5,y:.5},frame=coverFrame(w,h,image.width,image.height,focus);this.bg.setScale(frame.scale).setPosition(frame.x,frame.y);const hud=document.querySelector('.fighters-hud'),controls=document.getElementById('folmer-dock')||document.getElementById(duel.phase==='ready'?'preparation':'battle-controls'),top=campaign.view==='arena'?hud.getBoundingClientRect().bottom+6:130,bottom=campaign.view==='arena'&&!controls.hidden?controls.getBoundingClientRect().top-12:h-120;this.arenaFoot=Math.max(top+50,bottom);const groundScale=Math.max(w/image.width,this.arenaFoot/(image.height*.70));this.bg.setScale(groundScale).setPosition((w-image.width*groundScale)/2,this.arenaFoot-image.height*.70*groundScale);document.documentElement.style.setProperty('--hud-bottom',Math.max(100,hud.getBoundingClientRect().bottom)+'px');this.stageFit=Math.max(.12,Math.min(w/880,(this.arenaFoot-top)/470));this.offset=0;this.frameFighters(w,h);}
+  layout(){
+    const w=this.scale.width,h=this.scale.height;
+    const image=this.bg.texture.getSourceImage();
+    const area=ARENAS.find(arena=>arena.asset===this.bg.texture.key);
+    const frame=coverFrame(w,h,image.width,image.height,area?.composition||{x:.5,y:.5});
+    this.bg.setScale(frame.scale).setPosition(frame.x,frame.y);
+    const inArena=campaign.view==='arena';
+    const hud=document.querySelector('.fighters-hud').getBoundingClientRect();
+    const dock=document.getElementById('folmer-dock');
+    const controls=dock&&!dock.hidden?dock:$(duel.phase==='ready'?'preparation':'battle-controls');
+    const bounds=controls.getBoundingClientRect();
+    const sideDock=inArena&&dock&&!dock.hidden&&matchMedia('(orientation: landscape) and (max-height: 520px) and (max-width: 1050px)').matches;
+    this.stageWidth=sideDock?bounds.left-8:w;
+    const top=inArena?hud.bottom+6:130;
+    const bottom=!inArena?h-120:sideDock?h-16:!controls.hidden?bounds.top-12:h-56;
+    this.arenaFoot=Math.max(top+38,bottom);
+    const groundScale=Math.max(w/image.width,this.arenaFoot/(image.height*.70));
+    this.bg.setScale(groundScale).setPosition((w-image.width*groundScale)/2,this.arenaFoot-image.height*.70*groundScale);
+    document.documentElement.style.setProperty('--hud-bottom',Math.max(100,hud.bottom)+'px');
+    this.stageFit=Math.max(.12,Math.min(this.stageWidth/880,(this.arenaFoot-top)/470));
+    this.offset=0;
+    this.frameFighters(w,h);
+  }
   frameFighters(w,h){
+    w=this.stageWidth||w;
     const [first,second]=duel.fighters;
     const left=Math.min(first.x,second.x),right=Math.max(first.x,second.x);
     const margin=Math.min(w*.045,35);
@@ -158,7 +184,7 @@ function restoreBattle(p){
   if(duel.phase==='ready')duel.start();duel.drain();
   campaign.prepared={fighterId:p.fighterId,contractId:p.contractId};lineup(p.profiles);if(duel.phase==='fighting')duel.paused=true;
   if(duel.phase==='finished')finish({winner:duel.winner,reason:duel.reason});
-  else notice('Поединок восстановлен. Нажми ▶, когда будешь готов.');syncUI();
+  else if(p.checkpoint)notice('Поединок восстановлен. Нажми ▶, чтобы продолжить.');syncUI();
 }
 function start(){if(!scene||campaign.view!=='arena'||duel.phase!=='ready')return;
   try{const p=campaign.begin();duel=new Duel(p.seed,p.profiles);lineup(p.profiles);}catch(err){notice(err.message);return;}
@@ -191,7 +217,7 @@ function info(kind){
 }
 function toggleCinema(){if(campaign.view!=='arena'&&!cinema)return;cinema=!cinema;$('app').classList.toggle('cinema',cinema);$('return-hud').hidden=!cinema;}
 function toggleSound(){soundEnabled=!soundEnabled;if(scene){scene.sound.mute=!soundEnabled;if(soundEnabled&&duel.phase==='fighting'&&!duel.paused){if(scene.sound.locked)scene.sound.unlock();scene.sound.resumeAll();if(!scene.crowd.isPlaying)scene.crowd.play();if(!scene.drums.isPlaying)scene.drums.play();}}$('sound').classList.toggle('muted',!soundEnabled);$('sound').setAttribute('aria-label',soundEnabled?'Выключить звук':'Включить звук');try{localStorage.setItem('lanista-sound',soundEnabled?'on':'off');}catch{}}
-function showError(text){$('loader').hidden=false;$('loader').classList.remove('done');$('load-text').textContent=text;$('reload').hidden=false;}
+function showError(text){$('loader').hidden=false;$('load-text').textContent=text;$('load-progress').hidden=true;$('reload').hidden=false;}
 $('start').addEventListener('click',start);$('rematch').addEventListener('click',()=>leaveResult(true));$('pause').addEventListener('click',pause);$('speed').addEventListener('click',()=>{duel.toggleSpeed();campaign.checkpoint(duel);syncUI();});$('surrender').addEventListener('click',requestSurrender);$('confirm-surrender').addEventListener('click',confirmSurrender);$('cancel-surrender').addEventListener('click',closeModal);$('close-surrender').addEventListener('click',closeModal);
 for(const b of document.querySelectorAll('[data-order]'))b.addEventListener('click',()=>order(b.dataset.order));
 $('help').addEventListener('click',()=>info('help'));$('inspect-cassius').addEventListener('click',()=>info('cassius'));$('inspect-nereus').addEventListener('click',()=>info('nereus'));
@@ -203,4 +229,4 @@ $('sound').classList.toggle('muted',!soundEnabled);$('sound').setAttribute('aria
 window.addEventListener('pagehide',()=>{if(duel.phase==='finished'&&campaign.school.state.pendingBattle)campaign.settle(duel);else campaign.checkpoint(duel);});
 window.addEventListener('error',e=>{console.error('Game error',e.message);if(!scene)showError('Не удалось открыть арену. Перезагрузи страницу.');});
 async function boot(){await document.fonts.ready;await prepareAnimationLibrary();if(!window.Phaser){showError('Не удалось загрузить движок. Перезагрузи страницу.');return;}new Phaser.Game({type:Phaser.AUTO,parent:'stage',width:innerWidth,height:innerHeight,backgroundColor:'#231e17',transparent:false,antialias:true,powerPreference:'high-performance',scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},audio:{disableWebAudio:false},scene:[ArenaScene],render:{roundPixels:false},fps:{target:60,smoothStep:true}});}
-boot();
+boot().catch(error=>{console.error(error);showError('Не удалось открыть арену. Проверь соединение.');});
