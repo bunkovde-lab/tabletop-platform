@@ -5,15 +5,15 @@ import {WORLD_POINTS} from './world-map-data.js?v=expedition1';
 import {expeditionCamp} from './expedition-ui.js';
 const icon=(id)=>'<img alt="" src="assets/'+id+'">';
 const zones=[
- ['hq','Штаб','campaign-ui/icon-company.webp',50,18,'Управление компанией, покровители и цели.',[['Дела компании','extra','council'],['Открыть отряд','camp-go','company']]],
- ['clinic','Лазарет','ui/clinic.svg',20,29,'Лечение выбранного бойца и расширение лечебницы.',[['Лечить бойца','do','clinic']]],
- ['barracks','Казармы','ui/helmet.svg',22,49,'Состав и восстановление бойцов.',[['Отряд','camp-go','company'],['Отдых отряда','world-action','camp','rest']]],
- ['forge','Кузня','ui/gear.svg',79,29,'Ремонт и обслуживание экипировки.',[['Ремонт снаряжения','extra','workshop'],['Общий ремонт','world-action','camp','repair']]],
- ['training','Тренировка','ui/train.svg',77,49,'Обучение и полевые учения.',[['Обучение','do','train'],['Учения','world-action','camp','drill'],['Навыки','camp-go','skills']]],
- ['stock','Склад','campaign-ui/icon-character.webp',21,73,'Кладовая компании и снаряжение.',[['Открыть кладовую','camp-go','items'],['Экипировка','do','gear']]],
- ['contracts','Контракты','campaign-ui/icon-contract.webp',50,79,'Местные поручения, сроки и награды.',[['Доска поручений','do','contracts'],['Афиша арены','do','arena']]],
- ['ritual','Ритуалы','campaign-ui/icon-knowledge.webp',79,73,'Магия, кровь и мутации.',[['Магия и мутации','do','folmer-build']]],
- ['road','Дороги','campaign-ui/icon-map.webp',50,92,'Путешествия и местные заведения.',[['На карту','do','settlement-map'],['Поселение','do','settlement']]]
+ ['hq','Штаб','camp-ui/icon-hq.webp',50,22,'Управление компанией, покровители и цели.',[['Дела компании','extra','council'],['Открыть отряд','camp-go','company']]],
+ ['clinic','Лазарет','camp-ui/icon-clinic.webp',18,31,'Лечение выбранного бойца и расширение лечебницы.',[['Лечить бойца','do','clinic']]],
+ ['barracks','Казармы','camp-ui/icon-camp.webp',19,49,'Состав и восстановление бойцов.',[['Отряд','camp-go','company'],['Отдых отряда','world-action','camp','rest']]],
+ ['forge','Кузня','camp-ui/icon-forge.webp',82,31,'Ремонт и обслуживание экипировки.',[['Ремонт снаряжения','extra','workshop'],['Общий ремонт','world-action','camp','repair']]],
+ ['training','Тренировка','camp-ui/icon-training.webp',81,51,'Обучение и полевые учения.',[['Обучение','do','train'],['Учения','world-action','camp','drill'],['Навыки','camp-go','skills']]],
+ ['stock','Склад','camp-ui/icon-stock.webp',17,76,'Кладовая компании и снаряжение.',[['Открыть кладовую','camp-go','items'],['Экипировка','do','gear']]],
+ ['contracts','Контракты','camp-ui/icon-contracts.webp',50,77,'Местные поручения, сроки и награды.',[['Доска поручений','do','contracts'],['Афиша арены','do','arena']]],
+ ['ritual','Ритуалы','camp-ui/icon-ritual.webp',82,77,'Магия, кровь и мутации.',[['Магия и мутации','do','folmer-build']]],
+ ['road','Дороги','campaign-ui/icon-map.webp',50,94,'Путешествия и местные заведения.',[['На карту','do','settlement-map'],['Поселение','do','settlement']]]
 ];
 export function campHub({school,fighter,portrait,zone='forge'}){
  const z=zones.find(x=>x[0]===zone)||zones[3], s=school.state;
