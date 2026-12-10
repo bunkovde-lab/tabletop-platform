@@ -3,12 +3,12 @@ import {upgradePickers} from './pickers.js';
 import {contractBoard,expeditionCamp,regionalStanding} from './expedition-ui.js';
 import {WORLD_POINTS} from './world-map-data.js?v=expedition1';
 import {library} from './animation/library.js?v=classic-armory';
-import {heroView} from './hero-ui.js?v=arena1';
+import {heroView} from './hero-ui.js?v=perks1';
 import {armoryIcon as art} from './armory-icons.js';
 import {preparePreviews,drawPreview,drawPortrait} from './animation/canvas-preview.js?v=portraits1';
 import {MUTATIONS} from './asset-standard.js?v=1.1.1-r2';
 import {equipmentVisuals} from './visual-loadout.js?v=classic-armory';
-import {installExtras} from './interface-extras.js?v=arena1';
+import {installExtras} from './interface-extras.js?v=perks1';
 import {School,SAVE_KEY} from './school.js?v=expedition1';
 import {SLOTS} from './shop.js?v=expedition1';
 import {campaignMapView,routeStatus} from './campaign-map.js?v=expedition1';
@@ -100,6 +100,9 @@ $('screen').innerHTML=html;upgradePickers($('screen'));$('screen').dataset.view=
  mapViewport.addEventListener('pointermove',ev=>{if(!drag)return;mapViewport.scrollLeft=drag.left+drag.x-ev.clientX;mapViewport.scrollTop=drag.top+drag.y-ev.clientY});
  const release=()=>{drag=null;mapViewport.classList.remove('dragging')};mapViewport.addEventListener('pointerup',release);mapViewport.addEventListener('pointercancel',release);mapViewport.addEventListener('lostpointercapture',release);
 }$('screen').scrollTop=scrolls[key]||0;for(const id of ['category','quality'])$(id)?.addEventListener('change',ev=>{if(id==='category')category=ev.target.value;else quality=ev.target.value;localStorage.setItem('lanista-ui-v10',JSON.stringify({category,quality}));renderInventory()});$('available-only')?.addEventListener('change',ev=>{availableOnly=ev.target.checked;render()});$('compatible-only')?.addEventListener('change',ev=>{compatibleOnly=ev.target.checked;render()});paint()}
+function focusSkillTree() {
+ if(view==='gear'&&heroTab==='skills')$('screen').querySelector('.hero-tabs')?.scrollIntoView({block:'start'});
+}
 function renderInventory() {
  render();
  document.querySelector('.hero-inventory')?.scrollIntoView({block:'start'});
@@ -124,7 +127,7 @@ $('screen').addEventListener('change',event=>{
  centerMapPin(viewport,viewport.querySelector('[aria-pressed=true]'));
  $('map-point').focus();
 });
-$('screen').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const f=fighter();if(b.dataset.heroTab){heroTab=b.dataset.heroTab;render();return}if(b.dataset.mapSelect){mapChoice=b.dataset.mapSelect;render();return}if(b.dataset.mapZoom){const viewport=document.querySelector('.campaign-map-viewport'),stage=viewport?.querySelector('.campaign-map-stage'),cx=stage?(viewport.scrollLeft+viewport.clientWidth/2)/stage.offsetWidth:.5,cy=stage?(viewport.scrollTop+viewport.clientHeight/2)/stage.offsetHeight:.5;mapZoom=Math.max(1,Math.min(2,mapZoom+Number(b.dataset.mapZoom)*.25));render();const v=document.querySelector('.campaign-map-viewport'),st=v?.querySelector('.campaign-map-stage');if(st){v.scrollTo(cx*st.offsetWidth-v.clientWidth/2,cy*st.offsetHeight-v.clientHeight/2)}return}if(b.dataset.mapTravel){
+$('screen').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const f=fighter();if(b.dataset.heroTab){heroTab=b.dataset.heroTab;render();focusSkillTree();return}if(b.dataset.mapSelect){mapChoice=b.dataset.mapSelect;render();return}if(b.dataset.mapZoom){const viewport=document.querySelector('.campaign-map-viewport'),stage=viewport?.querySelector('.campaign-map-stage'),cx=stage?(viewport.scrollLeft+viewport.clientWidth/2)/stage.offsetWidth:.5,cy=stage?(viewport.scrollTop+viewport.clientHeight/2)/stage.offsetHeight:.5;mapZoom=Math.max(1,Math.min(2,mapZoom+Number(b.dataset.mapZoom)*.25));render();const v=document.querySelector('.campaign-map-viewport'),st=v?.querySelector('.campaign-map-stage');if(st){v.scrollTo(cx*st.offsetWidth-v.clientWidth/2,cy*st.offsetHeight-v.clientHeight/2)}return}if(b.dataset.mapTravel){
  const id=b.dataset.mapTravel,plan=routeStatus(school,id);
  if(!plan.allowed)return;
  modal('Дорога · '+plan.point.name,'<p>'+plan.stops.map(stop=>e(WORLD_POINTS[stop].name)).join(' → ')+'</p><p>'+plan.days+' дн. · '+(plan.freeReturn?'Город оплатит недостачу. Слава снизится, если не хватит на содержание.':'Всего '+plan.total+' ден., включая жалование и лагерь.')+'</p>',
@@ -289,7 +292,7 @@ $('content').addEventListener('click',ev=>{
 $('close').onclick=()=>$('modal').close();$('day').onclick=()=>{showSections(false);try{const report=school.nextDay();save();render();modal('Новый день',report.map(x=>`<p>${e(x)}</p>`).join(''))}catch(err){modal('Недоступно',`<p>${e(err.message)}</p>`)}};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{showSections(false);if(b.dataset.view==='gear'&&view!=='gear'){heroTab='overview';trader=false}view=b.dataset.view;render()});$('system').onclick=()=>{showSections(false);view='menu';render()};$('resources').addEventListener('click',ev=>{if(ev.target.closest('[data-header-event]'))extras.handle({dataset:{extra:'event'}},fighter());});const extras=installExtras({school,$,e,modal,render,fighter,canvas:portrait,paint,save,select:id=>{selected=id},go:v=>{view=v;render()},openInventory});window.addEventListener('hashchange',()=>{
  if(!hasSave)return;
  const target=location.hash.slice(1);
- if(heroRoutes[target]){heroTab=heroRoutes[target];view='gear';render();}
+ if(heroRoutes[target]){heroTab=heroRoutes[target];view='gear';render();focusSkillTree();}
  else if(target==='menu'||campaignViews.includes(target)){view=target;render();}
 });
-if(school.state.pendingBattle&&view!=='menu'){location.replace('battle.html')}else render();
+if(school.state.pendingBattle&&view!=='menu'){location.replace('battle.html')}else{render();focusSkillTree();}

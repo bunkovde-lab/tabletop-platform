@@ -1,10 +1,9 @@
 import {fighterVitals,STAT_HELP} from './fighter-ui.js?v=arena1';
-import {BRANCH_TALENTS,PERK_PATHS} from './perk-branches.js';
+import {perkTree} from './perk-ui.js';
 import {STAT_NAMES,ROLES} from './school.js?v=expedition1';
 import {BACKGROUNDS} from './recruits.js?v=expedition1';
-import {TRAITS,TALENTS,ALL_TALENTS} from './progression.js?v=expedition1';
+import {TRAITS,ALL_TALENTS} from './progression.js?v=expedition1';
 import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=expedition1';
-import {perkStatus} from './interface-extras.js?v=arena1';
 import {escapeText as e} from './company-ui.js?v=arena1';
 import {armoryIcon,slotIcon} from './armory-icons.js';
 
@@ -76,30 +75,18 @@ function overview(school,fighter){
   </section>`;
 }
 
-function skills(school,fighter){
- const card=perk=>{
-  const status=perkStatus(school,fighter,perk);
-  return `<button data-perk="${perk.id}" class="hero-perk ${status.state}"><strong>${e(perk.name)}</strong><small>${e(status.label)}</small></button>`;
- };
- return `<section class="alpha-panel hero-perks"><div class="alpha-heading">
-   <h2>Перки и навыки</h2><button data-do="folmer-build">Трактаты, магия и мутации</button></div>
-   <p>Свободных очков: ${school.talentPoints(fighter)}</p>
-   ${Object.entries(PERK_PATHS).map(([id,path])=>`<h3>${path.name}</h3><p>${path.detail}</p><div class="hero-perk-tier">${BRANCH_TALENTS.filter(perk=>perk.branch===id).map(card).join('')}</div>`).join('')}
-   <details><summary>Общие перки и приёмы школ</summary>
-   ${[...new Set(TALENTS.map(perk=>perk.tier))].map(tier=>`<h3>Ступень ${tier}</h3><div class="hero-perk-tier">${TALENTS.filter(perk=>perk.tier===tier).map(card).join('')}</div>`).join('')}
-   </details></section>`;
-}
 export function heroView(options) {
   const {school,fighter,canvas,selectBar,tab}=options;
+  const points = school.talentPoints(fighter);
   return `<section class="alpha-page hero-page">
     <header class="hero-heading"><div><h1>${e(fighter.name)}</h1>
-      <p>${ROLES[fighter.role]} · Уровень ${fighter.level} · Опыт ${fighter.xp}/${school.xpGoal(fighter)} · Очки перков ${school.talentPoints(fighter)}</p>
+      <p>${ROLES[fighter.role]} · Уровень ${fighter.level} · Опыт ${fighter.xp}/${school.xpGoal(fighter)} · Очки перков ${points}</p>
       <p>${e(school.status(fighter))} · Усталость ${fighter.fatigue}%</p></div></header>
     ${selectBar()}
     ${fighterVitals(school,fighter)}
     <nav class="hero-tabs" aria-label="Разделы героя">${[['overview','Обзор'],['items','Снаряжение'],['skills','Навыки']].map(([id,label])=>
-      `<button data-hero-tab="${id}" aria-pressed="${tab===id}">${label}</button>`).join('')}</nav>
-    ${tab==='skills'?skills(school,fighter):tab==='items'?
+      `<button data-hero-tab="${id}" aria-pressed="${tab===id}">${label}${id==='skills'&&points?` <span class="skill-tab-points" aria-label="Свободных очков: ${points}">${points}</span>`:''}</button>`).join('')}</nav>
+    ${tab==='skills'?perkTree(school,fighter):tab==='items'?
       `<div class="hero-layout">${silhouette(school,fighter,canvas)}${inventory(school,options)}</div>`:overview(school,fighter)}
   </section>`;
 }

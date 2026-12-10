@@ -47,7 +47,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=arena1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=perks1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -116,9 +116,14 @@ async function run() {
         await screen('gear').evaluate(node=>document.documentElement.style.setProperty('--ui','1.3'));
       }
       await page.locator('[data-hero-tab=skills]').tap();
-      assert.equal(await page.locator('.hero-perk-tier:visible').count(),4);
+      assert.equal(await page.locator('.perk-path:visible').count(),4);
       assert.equal(await page.locator('.hero-perk').count(),30);
-      await page.locator('.hero-perk:visible').last().tap();
+      const symbols = await page.locator('.hero-perk .perk-crest > svg use').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+      assert.equal(new Set(symbols).size,30);
+      await page.waitForFunction(()=>document.querySelector('[data-perk="edge-read"] .perk-crest > svg use').getBBox().width>0);
+      assert.equal(await page.locator('[data-perk-state=available]').count(),0);
+      await page.locator('[data-perk=edge-tempo]').tap();
+      assert.match(await page.locator('#modal').textContent(),/Изучить «Чтение дистанции»/);
       await page.locator('#modal[open]').waitFor();
       await close();
       await screen('gear').evaluate(node=>node.scrollTop=0);
@@ -187,6 +192,41 @@ async function run() {
       await page.locator('#result-dialog').waitFor();
       await page.locator('#close-result').tap();
       await screen('map').waitFor();
+      if(width === 430) {
+        await page.evaluate(async()=>{
+          const {School,SAVE_KEY}=await import('./school.js');
+          const {Duel}=await import('./folmer-combat.js');
+          const school=new School(JSON.parse(localStorage.getItem(SAVE_KEY)));
+          const fighter=school.fighter('g2');
+          fighter.xp=school.xpGoal(fighter)-1;
+          school.begin(fighter.id,'duel');
+          const pending=school.state.pendingBattle;
+          const duel=new Duel(pending.seed,pending.profiles);
+          duel.start();
+          duel.time=4;
+          duel.finish(0,'submission');
+          pending.checkpoint=duel.snapshot();
+          localStorage.setItem(SAVE_KEY,JSON.stringify(school.export()));
+        });
+        await page.goto(base+'/battle.html');
+        await page.locator('#result-skills').tap();
+        await page.waitForURL('**/index.html#skills');
+        await screen('gear').waitFor();
+        assert.equal(await screen('gear').locator('h1').textContent(),'Корен');
+        const root=page.locator('[data-perk=edge-read]');
+        assert.equal(await root.getAttribute('data-perk-state'),'available');
+        assert.equal(await page.locator('[data-perk=edge-tempo]').getAttribute('data-perk-state'),'locked');
+        await page.locator('.hero-perks').evaluate(node=>node.scrollIntoView({block:'start'}));
+        await capture('skills-level-up');
+        await root.tap();
+        assert.match(await page.locator('#modal').textContent(),/\+4% к урону/);
+        await page.getByRole('button',{name:'Изучить · 1 очко',exact:true}).tap();
+        assert.equal(await root.getAttribute('data-perk-state'),'learned');
+        assert.equal(await page.locator('[data-perk=wall-base]').getAttribute('data-perk-state'),'locked');
+        await page.reload();
+        await root.waitFor();
+        assert.equal(await root.getAttribute('data-perk-state'),'learned');
+      }
       if(width === 390) {
         await page.goto(base+'/rig-lab.html');
         await page.waitForFunction(()=>{

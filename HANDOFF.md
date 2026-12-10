@@ -43,3 +43,7 @@
 ## Афиша арены
 
 [Задача #21](https://github.com/bunkovde-lab/tabletop-platform/issues/21). Карточки боёв и характеристики соперника строит `dist/arena-ui.js`. Блок состояния в выборе бойцов включается на арене через `showCondition`. Фоновый цвет журнала, лагеря и поручений задаёт `--alpha-panel` в `dist/alpha.css`.
+
+## Дерево навыков
+
+[Задача #23](https://github.com/bunkovde-lab/tabletop-platform/issues/23). `dist/perk-ui.js` строит дерево, вычисляет состояние узла и выводит его требования. Иконки находятся в `dist/assets/ui/perks.svg`. Повышение и изучение по-прежнему выполняются через методы школы.
