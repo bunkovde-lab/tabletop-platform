@@ -72,6 +72,9 @@ jobs:
           name: anim-001-designer-kit-v1.1
           path: dist
       - uses: actions/configure-pages@v5
+      - name: Stamp exact release commit
+        run: |
+          printf '%s\n' "$GITHUB_SHA" > dist/version.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -92,3 +95,24 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Verify live Pages content matches deployed release
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          base="${PAGE_URL%/}"
+          for attempt in $(seq 1 18); do
+            url="$base/index.html?rev=$GITHUB_SHA&check=$attempt"
+            if curl -fsSL --max-time 15 "$url" -o /tmp/live-index.html &&
+              curl -fsSL --max-time 15 "$base/version.txt?rev=$GITHUB_SHA&check=$attempt" -o /tmp/live-version.txt &&
+              [ "$(cat /tmp/live-version.txt)" = "$GITHUB_SHA" ] &&
+              cmp -s dist/index.html /tmp/live-index.html &&
+              curl -fsSL --max-time 15 "$base/sample.js?rev=$GITHUB_SHA&check=$attempt" -o /tmp/live-sample.js &&
+              cmp -s dist/sample.js /tmp/live-sample.js; then
+              echo "Verified public HTML and JS at $base for $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Live site did not return the deployed revision' >&2
+          exit 1
