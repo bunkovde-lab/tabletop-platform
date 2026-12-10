@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {solveTwoBone,softReach} from '../dist/animation/math.js';
+import {rotate,solveTwoBone,softReach} from '../dist/animation/math.js';
 import {AnimationController,profilePhase,sampleMotion} from '../dist/animation/controller.js';
 import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=classic-armory';
 import {PaintedFighter} from '../dist/folmer-rig.js';
@@ -42,6 +42,52 @@ assert(softReach(300,0,286,4).x<286);assert.equal(softReach(120,0,286,4).x,120);
 const eps=1e-5,key=.43,channel='rightX',clip=motions.vertical;
 const left=(sampleMotion(clip,key)[channel]-sampleMotion(clip,key-eps)[channel])/eps,right=(sampleMotion(clip,key+eps)[channel]-sampleMotion(clip,key)[channel])/eps;assert(Math.abs(left-right)<1,'velocity continuous through interpolation key');
 const walking=new AnimationController(rig,motions,profiles);let prior={};for(let n=0;n<150;n++){walking.update({moving:1},1/60,n*2,1);for(const side of ['r','l']){const foot=walking.feet[side],wx=walking.world['foot_'+side].x+walking.travel;if(prior[side]?.stance&&foot.stance)assert(Math.abs(wx-prior[side].x)<.05,'planted foot stays fixed while body moves');prior[side]={stance:foot.stance,x:wx};}}
+// A knockdown reaches the floor, holds for impact and returns to stance.
+for(const id of ['fall','trip_recover'])for(const facing of [-1,1]){
+ const fighter=new AnimationController(rig,motions,profiles,'shield');
+ let previous, landed=0;
+ for(let frame=0;frame<=120;frame++){
+  const phase=frame/120;
+  fighter.update({animOverride:id,animPhase:phase},motions[id].duration/120,0,facing);
+  const {roll,dropY,groundX,world}=fighter;
+  const pelvis=rotate(world.pelvis.x,world.pelvis.y,roll);
+  assert(Math.abs(pelvis.x+groundX-world.pelvis.x)<1e-6,'hips follow the authored shift');
+  for(const side of ['r','l']){
+   const foot=world['foot_'+side];
+   for(const x of [-25,66]){
+    const sole=rotate(x,-rig.ankleY,foot.angle);
+    assert(rotate(foot.x+sole.x,foot.y+sole.y,roll).y+dropY<=rig.ground+.03,'sole stays above floor');
+   }
+  }
+  if(previous!==undefined)assert(Math.abs(dropY-previous)<16,'root height remains continuous');
+  previous=dropY;
+  if(Math.abs(roll)>1.3)landed++;
+ }
+ assert(landed>=17,'landing is readable');
+ assert.equal(id==='fall',fighter.roll<-1.3,'only a defeated fighter stays down');
+ if(id==='trip_recover')assert.equal(fighter.dropY,0);
+}
+// The shove finishes its own clip as the combat stun ends, even if momentum remains.
+for(const facing of [-1,1]){
+ const fighter=new AnimationController(rig,motions,profiles);
+ let planted;
+ for(let frame=0;frame<=34;frame++){
+  const phase=frame/32;
+  const stunned=frame<32;
+  fighter.update({stun:stunned ? .32-frame/100 : 0,pushVelocity:290*Math.exp(-7*frame/100)},.01,
+   facing*70*(1-Math.exp(-7*frame/100)),facing);
+  assert.equal(fighter.mode,stunned?'push_recoil':'idle');
+  const front=fighter.world.foot_r.x+fighter.travel;
+  if(frame===0)planted=front;
+  if(frame<15)assert(Math.abs(front-planted)<.05,'front foot stays planted during the rear recovery step');
+  if(phase>.23&&phase<.33)assert(fighter.world.foot_l.y<rig.ankleY-20,'rear foot lifts into the catch step');
+ }
+}
+const drive=new AnimationController(rig,motions,profiles,'spear');
+for(let frame=0;frame<=64;frame++){
+ drive.update({animOverride:'spear_drive',animPhase:frame/64},1/60);
+ assert(drive.gripError<1,'spear drive keeps both hands on the shaft');
+}
 console.log(`ANIM-001: ${samples} poses, IK reach/limits/length, ${maxGrip.toFixed(5)} px attack grip error, foot lock, pause, transitions, asymmetric mutation, persistent renderer PASS`);
 
 const split = {...structuredClone(json('assets/packs/reference/manifest.runtime.json')), id:'split-test', anatomyLayout:'split'};

@@ -1,4 +1,4 @@
-import {clamp,smooth,damp,dampAngle,rotate,solveTwoBone,worldPose,toLocal,softReach} from './math.js?v=1.1.1-r2';
+import {clamp,smooth,damp,rotate,solveTwoBone,worldPose,toLocal,softReach} from './math.js?v=1.1.1-r2';
 export function profilePhase(p,profile){if(p<=.48)return .48*Math.pow(p/.48,profile.windup||1);return .48+.52*Math.pow((p-.48)/.52,1/(profile.recovery||1));}
 // Shape-preserving Hermite curves: continuous velocity through keys without overshooting grips.
 export function sampleMotion(motion,phase,out={}){
@@ -8,9 +8,18 @@ export function sampleMotion(motion,phase,out={}){
  for(const key in a)if(key!=='t'){const av=a[key],bv=b[key]??av,m0=tangent(i,key)*h,m1=tangent(i+1,key)*h;out[key]=(2*t3-3*t2+1)*av+(t3-2*t2+t)*m0+(-2*t3+3*t2)*bv+(t3-t2)*m1;}
  return out;
 }
+// Ground proxies in rig units. The sole uses the heel and toe; the body
+// uses padded joints so a fallen fighter rests on their side.
+const floorSupports = [
+ ['pelvis', 0, 12, 60], ['torso', 0, -75, 82], ['head', 5, -60, 62],
+ ['leg_l_lower', 0, 0, 38], ['leg_r_lower', 0, 0, 38],
+ ...['l','r'].flatMap(side => [[`foot_${side}`, -25, null, 0], [`foot_${side}`, 66, null, 0]])
+];
+const floorChannels = {rootRoll:0, rearX:0, rearLift:0, frontX:0, frontLift:0};
+
 export class AnimationController{
  constructor(rig,motions,profiles,profile='shield'){
-  this.rig=rig;this.motions=motions;this.profiles=profiles;this.profile=profiles[profile]||profiles.shield;this.profileId=profile;this.clock=0;this.travel=0;this.lastWorldX=null;this.mode='idle';this.phase=0;this.event=null;this.fallTime=0;this.damage={};this.overrides={};this.local={};this.world={};this.lengths={};this.bindings={};this.ik={};this.feet={l:{x:-56,anchor:null},r:{x:62,anchor:null}};this.current={};this.target={};this.weaponAngle=1.1;this.weaponVelocity=0;this.cloakAngle=0;this.cloakVelocity=0;this.impulse=0;this.lastMode='';this.transition=0;this.from={};this.contactPhase=.48;this.roll=0;this.dropY=0;
+  this.rig=rig;this.motions=motions;this.profiles=profiles;this.profile=profiles[profile]||profiles.shield;this.profileId=profile;this.clock=0;this.travel=0;this.lastWorldX=null;this.mode='idle';this.phase=0;this.event=null;this.fallTime=0;this.damage={};this.overrides={};this.local={};this.world={};this.lengths={};this.bindings={};this.ik={};this.feet={l:{x:-56,anchor:null},r:{x:62,anchor:null}};this.current={};this.target={};this.weaponAngle=1.1;this.weaponVelocity=0;this.cloakAngle=0;this.cloakVelocity=0;this.impulse=0;this.lastMode='';this.transition=0;this.from={};this.contactPhase=.48;this.roll=0;this.dropY=0;this.groundX=0;
   for(const b of rig.bones){this.local[b.id]={x:b.position[0],y:b.position[1],angle:0};this.world[b.id]={x:0,y:0,angle:0};this.lengths[b.id]=b.length;this.bindings[b.id]=b;}
   sampleMotion(motions.idle,0,this.current);this.apply(this.current,0,{moving:0});
  }
@@ -25,27 +34,46 @@ export class AnimationController{
   let id='idle',phase=(this.clock/this.motions.idle.duration)%1;
   if(state.animOverride){id=state.animOverride;phase=state.animPhase??(this.clock/this.motions[id].duration)%1;}
   else if(state.down){this.fallTime+=dt;id='fall';phase=clamp(this.fallTime/this.motions.fall.duration,0,1);}
-  else if(state.trip>0){id='trip_recover';phase=clamp(1-state.trip/1.15,0,1);}
-  else if(Math.abs(state.pushVelocity||0)>16){id='push_recoil';phase=clamp(1-state.stun/.32,0,1);}
+  else if(state.trip>0){id='trip_recover';phase=clamp(1-state.trip/this.motions[id].duration,0,1);}
+  else if(state.stun>0&&(Math.abs(state.pushVelocity||0)>16||this.lastMode==='push_recoil')){
+   id='push_recoil';phase=clamp(1-state.stun/this.motions[id].duration,0,1);
+  }
   else if(state.stun>0){id=this.motions.stun_buckle?'stun_buckle':'stagger';phase=clamp(1-state.stun/.8,0,1);}
   else if(state.attack>0&&this.motions[state.technique]?.attack){id=state.technique;phase=clamp(1-state.attack/state.duration,0,1);}
   else if(this.event&&this.event.time<this.event.duration){id=this.event.id;phase=this.event.time/this.event.duration;}
   else if(state.attack>0){id=this.profile.motions[(state.attackIndex||0)%this.profile.motions.length];phase=clamp(1-state.attack/Math.max(.001,state.duration),0,1);}
   else if(state.moving){id=state.moving*facing>0?'walk_forward':'walk_back';phase=(this.clock/this.motions[id].duration)%1;}
   this.mode=id;this.phase=phase;this.fallTime=state.down?this.fallTime:0;
-  const motion=this.motions[id],target=sampleMotion(motion,motion.attack?profilePhase(phase,this.profile):phase,this.target);
+  const motion=this.motions[id],target=sampleMotion(motion,motion.attack?profilePhase(phase,this.profile):phase,Object.assign(this.target,floorChannels));
   if(this.profileId==='unarmed'&&id!=='unarmed'){target.rightY-=44;target.leftY-=64;target.rightX+=20;target.leftX+=30;target.weaponAngle=0;}
   if(motion.attack){const base=this.motions.idle.keys[0];for(const k of ['pelvisX','pelvisY','lean','rightX','rightY','leftX','leftY'])target[k]=base[k]+(target[k]-base[k])*(k.includes('X')||k.includes('Y')?clamp(this.profile.amplitude,.98,1.02):this.profile.amplitude);}
   if(id!==this.lastMode){Object.assign(this.from,this.current);this.transition=0;}this.transition+=dt;const blend=this.lastMode?smooth(this.transition/(motion.blend||.12)):1;
   for(const key in target)this.current[key]=(this.from[key]??target[key])+(target[key]-(this.from[key]??target[key]))*blend;
-  const tumble=id==='trip_recover'?Math.sin(Math.PI*smooth(phase)):0;
-  this.roll=tumble?-.91*tumble:id==='fall'?-1.5*smooth(phase):damp(this.roll,0,12,dt);this.dropY=tumble?42*tumble:id==='fall'?-80*smooth(phase):damp(this.dropY,0,12,dt);
-  this.lastMode=id;this.impulse=damp(this.impulse,0,12,dt);this.current.lean+=this.impulse*dt;
+  this.impulse=damp(this.impulse,0,12,dt);this.current.lean+=this.impulse*dt;
   // Limited second-order secondary movement, independent of combat and driven only by animation time.
   const mass=clamp(state.equipmentMass||1,.5,3),desired=this.current.weaponAngle,stiffness=this.profile.inertia*14/mass;
   this.weaponVelocity+=(desired-this.weaponAngle)*stiffness*dt;this.weaponVelocity*=Math.exp(-12*dt);this.weaponVelocity=clamp(this.weaponVelocity,-12,12);this.weaponAngle+=this.weaponVelocity*dt;
   this.cloakVelocity+=(-this.current.lean*.6-this.cloakAngle)*40*dt;this.cloakVelocity*=Math.exp(-7*dt);this.cloakAngle+=this.cloakVelocity*dt;
-  this.apply(this.current,dt,state);return this;
+  this.apply(this.current,dt,state);
+  this.lastMode=id;
+  this.placeOnGround();
+  return this;
+ }
+ placeOnGround(){
+  this.roll=this.current.rootRoll;
+  this.groundX=0;
+  this.dropY=0;
+  if(!this.roll)return;
+  const pelvis=this.world.pelvis;
+  this.groundX=pelvis.x-rotate(pelvis.x,pelvis.y,this.roll).x;
+  let lowest=-Infinity;
+  for(const [bone,x,y,radius] of floorSupports){
+   const joint=this.world[bone];
+   const point=rotate(x,y??-this.rig.ankleY,joint.angle);
+   const height=rotate(joint.x+point.x,joint.y+point.y,this.roll).y;
+   lowest=Math.max(lowest,height+radius);
+  }
+  this.dropY=this.rig.ground-lowest;
  }
  evaluate(){return worldPose(this.rig.bones,this.local,this.world)}
  solveChain(upper,lower,target,bend,tip=0){this.evaluate();const u=this.bindings[upper],parent=this.world[u.parent],pt=toLocal(target,parent),l=this.local[upper],lo=this.local[lower],injury=Math.max(this.damage[upper]||0,this.damage[lower]||0),upperLimits=this.overrides[upper]?.limits||u.limits,baseLower=this.overrides[lower]?.limits||this.bindings[lower].limits,lowerLimits=baseLower[0]>=0?[baseLower[0],Math.max(baseLower[0]+.1,baseLower[1]*(1-injury*.4))]:[Math.min(-.1,baseLower[0]*(1-injury*.4)),baseLower[1]],eased=tip&&!this.profile.twoHanded?softReach(pt.x-l.x,pt.y-l.y,this.lengths[upper]+this.lengths[lower]+tip,4):{x:pt.x-l.x,y:pt.y-l.y},result=solveTwoBone(eased.x,eased.y,this.lengths[upper],this.lengths[lower]+tip,bend,{upper:upperLimits,lower:lowerLimits},this.ik[upper]||{});this.ik[upper]=result;l.angle=result.upper;lo.angle=result.lower;this.evaluate();return result;}
@@ -55,7 +83,19 @@ export class AnimationController{
    const foot=this.feet[side],phase=(this.clock/period+(side==='l'?.5:0))%1;let x=foot.x,y=this.rig.ankleY;
    if(walking){const stance=phase<.62;if(stance){if(foot.anchor===null)foot.anchor=this.travel+foot.x+dir*45;x=foot.anchor-this.travel;}else{const t=(phase-.62)/.38;if(foot.stance!==false)foot.liftX=(foot.anchor??this.travel+foot.x)-this.travel;foot.anchor=null;x=(foot.liftX??foot.x-dir*45)+(foot.x+dir*45-(foot.liftX??foot.x-dir*45))*smooth(t);y-=Math.sin(t*Math.PI)*42;}foot.stance=stance;}
    else{if(this.lastWalking){foot.anchor=this.travel+(foot.target?.x??foot.x);foot.landingY=foot.target?.y??y;}if(foot.anchor===null)foot.anchor=this.travel+foot.x;x=foot.anchor-this.travel;foot.landingY=damp(foot.landingY??y,this.rig.ankleY,24,dt);y=foot.landingY;foot.stance=true;}
-   if(this.mode==='fall'){foot.anchor=null;x=foot.x+(side==='r'?20:-20)*this.phase;y+=this.phase*12;}
+   if(this.mode==='push_recoil'){
+    if(this.lastMode!==this.mode)foot.reactionAnchor=foot.anchor;
+    const start=side==='l'?.09:.51;
+    const step=smooth(clamp((this.phase-start)/.40,0,1));
+    const plantedX=foot.reactionAnchor-this.travel;
+    x=plantedX+(foot.x-plantedX)*step;
+    y-=Math.sin(Math.PI*step)*(side==='l'?30:23);
+    foot.anchor=this.travel+x;
+    foot.stance=step===0||step===1;
+   }
+   const rear=side==='l';
+   x+=p[rear?'rearX':'frontX']||0;
+   y-=p[rear?'rearLift':'frontLift']||0;
    foot.target={x,y};this.solveChain('leg_'+side+'_upper','leg_'+side+'_lower',foot.target,1);l['foot_'+side].angle=-this.world['leg_'+side+'_lower'].angle;
   }
   this.lastWalking=walking;
