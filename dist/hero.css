@@ -1,0 +1,62 @@
+.hero-page { display: grid; gap: 12px; }
+.hero-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; background: none !important; border: 0; padding: 0; }
+.hero-heading h1 { margin-bottom: .25em; }
+.hero-heading .toolbar { margin: 0; }
+.hero-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.hero-tabs button { min-width: 0; min-height: 44px; padding: 5px; }
+.hero-layout { display: grid; grid-template-columns: minmax(245px, .78fr) minmax(0,1.3fr); align-items: start; gap: 12px; }
+.hero-look { background: linear-gradient(#18151350,#181513ed 66%),url(assets/folmer/refuge.png) center 35% / cover; }
+.hero-look .appearance-picker { padding: 0; }
+.hero-look canvas { display: block; width: 100%; height: clamp(176px,39vh,345px); object-fit: contain; }
+.hero-look h2 { margin-top: 9px; }
+.hero-slots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+.hero-slots button { min-width: 0; padding: 4px; text-align: left; display: flex; justify-content: flex-start; gap: 5px; }
+.hero-slots strong,.hero-slots small { display: block; line-height: 1.15; font-size: 12px; }
+.hero-slots strong { margin-block: 2px; }
+.hero-overview .alpha-stats { margin-bottom: 18px; }
+.hero-overview dd { color: #ffdeae; }
+.hero-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; align-items: end; }
+.hero-filters label { display: grid; gap: 4px; min-width: 0; }
+.hero-filters select { width: 100%; min-width: 0; padding-inline: 7px; }
+.hero-filters .hero-check { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+.hero-filters input { width: 19px; height: 19px; }
+.hero-items { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: 6px; }
+.hero-items .armory-item { display: grid; place-items: center; align-content: start; gap: 4px; min-width: 0; padding: 7px; overflow-wrap: anywhere; }
+.armory-item strong { font-size: 14px; }
+.armory-item small { font-size: 12px; line-height: 1.15; }
+.armory-icon {
+  width: 50px; height: 50px; flex: 0 0 auto; display: inline-block; border-radius: 4px;
+  border: 1px solid var(--item-color,#564536); background-color: #1b1612;
+  background-image: url(assets/armory-icons.webp?v=1); background-size: 800% 700%;
+  background-position: var(--item-x) var(--item-y); background-repeat: no-repeat;
+}
+.armory-empty { background-image: none; opacity: .4; }
+.hero-slots .armory-icon { width: 38px; height: 38px; }
+#modal #content > .armory-icon { width: 78px; height: 78px; }
+.armory-line { display: flex; gap: 6px; flex-wrap: wrap; }
+.hero-perk-tier { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.hero-perk-tier .hero-perk { display: grid; gap: 4px; padding: 7px; min-width: 0; text-align: left; }
+.hero-perk.available { outline: 1px solid #ae9565; }
+.hero-perk.learned { border: 1px solid #ae9565 !important; }
+.hero-perk.locked { filter: none; opacity: .83; }
+.hero-perk small { font-size: 12px; color: #d2bca0; }
+@media(max-width: 720px) {
+  .hero-layout { grid-template-columns: minmax(0,1fr); }
+  .hero-page { padding: 8px; gap: 6px; }
+  .hero-heading { min-height: 0; }
+  .hero-heading h1 { font-size: 24px; }
+  .hero-heading p { font-size: 13px; }
+  .hero-look canvas { height: clamp(145px,31dvh,240px); }
+  .hero-items,.hero-perk-tier { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero-slots button { min-height: 44px; }
+}
+.hero-quickstats { display: none; }
+.armory-icon:not(.armory-empty) { filter: brightness(1.22); }
+@media(max-width:720px) {
+  .hero-quickstats {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; gap: 3px;
+    padding: 4px 5px; border: 1px solid #64513c; border-radius: 4px; font-size: 12px;
+  }
+  .hero-quickstats div { display: flex; gap: 2px; justify-content: space-between; }
+  .hero-quickstats dd { font-weight: 700; color: #f5d7a5; margin: 0; }
+}

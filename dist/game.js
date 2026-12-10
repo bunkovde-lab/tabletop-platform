@@ -1,8 +1,11 @@
+import {CATALOG,SLOTS} from './shop.js';
+import {CLASSIC_BODY} from './classic-loadout.js';
+import {armoryIcon} from './armory-icons.js';
 import {INJURY_LABELS} from './battle-consequences.js';
 import {escapeText} from './company-ui.js';
 import {EffectPool} from './animation/effect-pool.js?v=1.1.1-r2';
-import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=arena-outfits';
-import {PaintedFighter} from './folmer-rig.js?v=arena-recovery';
+import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=classic-armory';
+import {PaintedFighter} from './folmer-rig.js?v=classic-armory';
 import {mutationParts} from './asset-standard.js?v=1.1.1-r2';
 import {installBattleUI} from './folmer-ui.js?v=mobile2';
 import {RIG_ART} from './visual-loadout.js?v=1.1.1-r2';
@@ -159,7 +162,7 @@ function handleEvent(e){
 }
 function lineup(profiles){
   scene.fighters.forEach(f=>f.destroy());
-  scene.fighters=profiles.map((p,i)=>new PaintedFighter(scene,p.heavy?'cassius':'nereus',p.heavy,i,p));
+  scene.fighters=profiles.map((p,i)=>new PaintedFighter(scene,p.heavy?'cassius':'nereus',p.heavy,i,{...p,assetPack:CLASSIC_BODY,classicArmory:true}));
   names=profiles.map(p=>p.name);
   duel.fighters.forEach((f,i)=>{if(f.enraged)scene.fighters[i].weapon.setTint(0xffad7c);});
   for(let i=0;i<2;i++){
@@ -213,7 +216,11 @@ function info(kind){
   if(kind==='help'){campaign.help();return;}
   const i=kind==='cassius'?0:1,f=duel.fighters[i],p=f.profile;
   $('info-kicker').textContent=i===0?'ВАШЕ УБЕЖИЩЕ':'СОПЕРНИК';$('info-title').textContent=names[i];
-  $('info-content').innerHTML=`<p>${f.heavy?'Щитоносец — меч, щит и ближняя дистанция.':'Копейщик — копьё, сковывание и контроль дистанции.'}</p><dl><dt>Здоровье</dt><dd>${Math.ceil(f.hp)} / ${f.maxHp}</dd><dt>Урон</dt><dd>×${f.damageScale.toFixed(2)}</dd><dt>Доп. броня</dt><dd>${p.armor?'Есть':'Нет'}</dd><dt>Врождённая черта</dt><dd>${TRAITS[p.trait]?.name||'Нет данных'}</dd><dt>Таланты</dt><dd>${(p.talents||[]).map(id=>TALENTS.find(t=>t.id===id)?.name).join(', ')||'Пока нет'}</dd></dl>${p.boss?'<p class="boss-warning">Каменный Лев: при половине здоровья — ярость, +18% к урону и +25 сил.</p>':''}<p>Выбирай цель ударов, стиль и темп независимо. Голова: оглушение; корпус: дыхание; руки: хват; ноги: подвижность. Способности работают автоматически, если включены в убежище. Высокий темп расходует больше сил. ×2 ускоряет просмотр, сохраняя правила боя.</p>`;openModal('info');
+  const loadout=Object.entries(p.visualEquipment||{}).flatMap(([slot,item])=>{
+    const entry=CATALOG.find(spec=>spec.id===item.id);
+    return entry?[`<span title="${escapeText(entry.name+' · '+SLOTS[slot])}">${armoryIcon(item)}</span>`]:[];
+  }).join('');
+  $('info-content').innerHTML=`<p>${f.heavy?'Щитоносец — меч, щит и ближняя дистанция.':'Копейщик — копьё, сковывание и контроль дистанции.'}</p><dl><dt>Здоровье</dt><dd>${Math.ceil(f.hp)} / ${f.maxHp}</dd><dt>Урон</dt><dd>×${f.damageScale.toFixed(2)}</dd><dt>Доп. броня</dt><dd>${p.armor?'Есть':'Нет'}</dd><dt>Врождённая черта</dt><dd>${TRAITS[p.trait]?.name||'Нет данных'}</dd><dt>Таланты</dt><dd>${(p.talents||[]).map(id=>TALENTS.find(t=>t.id===id)?.name).join(', ')||'Пока нет'}</dd></dl>${loadout?'<div class="armory-line">'+loadout+'</div>':''}${p.boss?'<p class="boss-warning">Каменный Лев: при половине здоровья — ярость, +18% к урону и +25 сил.</p>':''}<p>Выбирай цель ударов, стиль и темп независимо. Голова: оглушение; корпус: дыхание; руки: хват; ноги: подвижность. Способности работают автоматически, если включены в убежище. Высокий темп расходует больше сил. ×2 ускоряет просмотр, сохраняя правила боя.</p>`;openModal('info');
 }
 function toggleCinema(){if(campaign.view!=='arena'&&!cinema)return;cinema=!cinema;$('app').classList.toggle('cinema',cinema);$('return-hud').hidden=!cinema;}
 function toggleSound(){soundEnabled=!soundEnabled;if(scene){scene.sound.mute=!soundEnabled;if(soundEnabled&&duel.phase==='fighting'&&!duel.paused){if(scene.sound.locked)scene.sound.unlock();scene.sound.resumeAll();if(!scene.crowd.isPlaying)scene.crowd.play();if(!scene.drums.isPlaying)scene.drums.play();}}$('sound').classList.toggle('muted',!soundEnabled);$('sound').setAttribute('aria-label',soundEnabled?'Выключить звук':'Включить звук');try{localStorage.setItem('lanista-sound',soundEnabled?'on':'off');}catch{}}
@@ -228,5 +235,5 @@ $('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenEl
 $('sound').classList.toggle('muted',!soundEnabled);$('sound').setAttribute('aria-label',soundEnabled?'Выключить звук':'Включить звук');
 window.addEventListener('pagehide',()=>{if(duel.phase==='finished'&&campaign.school.state.pendingBattle)campaign.settle(duel);else campaign.checkpoint(duel);});
 window.addEventListener('error',e=>{console.error('Game error',e.message);if(!scene)showError('Не удалось открыть арену. Перезагрузи страницу.');});
-async function boot(){await document.fonts.ready;await prepareAnimationLibrary();if(!window.Phaser){showError('Не удалось загрузить движок. Перезагрузи страницу.');return;}new Phaser.Game({type:Phaser.AUTO,parent:'stage',width:innerWidth,height:innerHeight,backgroundColor:'#231e17',transparent:false,antialias:true,powerPreference:'high-performance',scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},audio:{disableWebAudio:false},scene:[ArenaScene],render:{roundPixels:false},fps:{target:60,smoothStep:true}});}
+async function boot(){await document.fonts.ready;await prepareAnimationLibrary({gameOnly:true});if(!window.Phaser){showError('Не удалось загрузить движок. Перезагрузи страницу.');return;}new Phaser.Game({type:Phaser.AUTO,parent:'stage',width:innerWidth,height:innerHeight,backgroundColor:'#231e17',transparent:false,antialias:true,powerPreference:'high-performance',scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},audio:{disableWebAudio:false},scene:[ArenaScene],render:{roundPixels:false},fps:{target:60,smoothStep:true}});}
 boot().catch(error=>{console.error(error);showError('Не удалось открыть арену. Проверь соединение.');});

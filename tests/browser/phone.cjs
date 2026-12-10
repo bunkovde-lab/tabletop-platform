@@ -37,7 +37,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=mobile2',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=armory',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -71,15 +71,16 @@ async function run() {
       await capture('council');
       await close();
 
-      await navigate('skills');
-      assert.equal(await page.locator('.phone-tier:visible').count(),6);
-      assert.ok(await page.locator('.node').count()>12);
-      await page.locator('.node').last().tap();
+      await navigate('gear');
+      await page.locator('[data-hero-tab=skills]').tap();
+      assert.equal(await page.locator('.hero-perk-tier:visible').count(),6);
+      assert.equal(await page.locator('.hero-perk').count(),18);
+      await page.locator('.hero-perk').last().tap();
       await page.locator('#modal[open]').waitFor();
       await close();
-      await screen('skills').evaluate(node=>node.scrollTop=0);
+      await screen('gear').evaluate(node=>node.scrollTop=0);
       await capture('skills');
-      await navigate('gear');
+      await page.locator('[data-hero-tab=overview]').tap();
       await inFrame(page.locator('[data-slot=offhand]'));
       await page.locator('[data-slot=offhand]').tap();
       await close();

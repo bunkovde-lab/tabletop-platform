@@ -1,4 +1,4 @@
-import {library, validateManifest, registerPack, registerAnimationFrames} from './library.js?v=arena-outfits';
+import {library, validateManifest, registerPack, registerAnimationFrames} from './library.js?v=classic-armory';
 
 function sliceRegion(resource, sheet, grid) {
  if (resource.cell) {

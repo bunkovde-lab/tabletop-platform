@@ -1,3 +1,4 @@
+import {armoryIcon} from './armory-icons.js';
 import {BACKGROUNDS} from './recruits.js';
 import {ARENAS} from './journey.js';
 import {ROLES, STAT_NAMES} from './school.js';
@@ -22,7 +23,7 @@ export function menuView({hasSave, hasBackup}) {
   </section>`;
 }
 
-export function creatorView({draft, preview, canvas, packs, faces}) {
+export function creatorView({draft, preview, canvas, faces}) {
   const e = escapeText;
   function options(entries, selected) {
     return entries.map(([id, label]) =>
@@ -37,7 +38,6 @@ export function creatorView({draft, preview, canvas, packs, faces}) {
       <label>Подготовка<select name="role">${options(Object.entries(ROLES), draft.role)}</select></label>
       <label>Происхождение<select name="origin">${options(BACKGROUNDS.map(bg => [bg.id, bg.name]), draft.origin)}</select></label>
       <p class="alpha-muted">${e(origin.story)}</p>
-      <label>Облик<select name="assetPack">${options(packs, draft.assetPack)}</select></label>
       <label>Лицо<select name="headVariant">${options(faces, draft.headVariant)}</select></label>
       <dl class="alpha-stats">${Object.entries(STAT_NAMES).map(([id, label]) =>
         `<div><dt>${label}</dt><dd>${preview.stats[id]}</dd></div>`).join('')}</dl>
@@ -63,10 +63,14 @@ export function companyView({school, selected, canvas}) {
         ${canvas(member)}<strong>${e(member.name)}</strong>
         <span>${index === 0 ? 'Командир · ' : ''}${ROLES[member.role]} · ур. ${member.level}</span>
       </button>
+      <div class="armory-line">${Object.keys(member.equipment).flatMap(slot=>{
+        const equipped=school.gear(member,slot);
+        return equipped?[`<span title="${e(equipped.name)}">${armoryIcon(equipped)}</span>`]:[];
+      }).join('')}</div>
       <p>${Math.ceil(member.hp)}/${school.maxHp(member)} здоровья · ${member.fatigue}% усталости</p>
       <p class="alpha-muted">${e(school.status(member))}</p>
       ${member.id === selected ? `<div class="alpha-actions">
-        <button data-do="gear">Снаряжение</button><button data-do="clinic">Лечение</button>
+        <button data-do="gear">Герой</button><button data-do="clinic">Лечение</button>
         <button data-do="train">Обучение</button>${index ? '<button data-do="dismiss"'+(member.task?' disabled':'')+'>Отпустить</button>' : ''}
       </div>` : ''}
     </article>`).join('')}</div>

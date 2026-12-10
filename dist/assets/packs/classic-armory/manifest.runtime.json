@@ -1,0 +1,315 @@
+{
+  "id": "folmer-classic-armory-v1",
+  "standard": "FOLMER_HUMANOID_V1",
+  "kind": "equipment",
+  "version": 1,
+  "revision": 1,
+  "atlas": "atlas.webp",
+  "displayName": "Оружейная классического бойца",
+  "equipment": [
+    {
+      "id": "armory-sica",
+      "image": "../../equipment/armor/reference/sword.png",
+      "slots": [
+        "weapon_r",
+        "weapon_l"
+      ],
+      "pivot": [
+        88,
+        251
+      ],
+      "sourceSize": [
+        88,
+        303
+      ],
+      "scale": 0.855,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {
+        "grip": [
+          44,
+          251
+        ]
+      }
+    },
+    {
+      "id": "armory-falx",
+      "image": "../../equipment/armor/reference/sword.png",
+      "slots": [
+        "weapon_r",
+        "weapon_l"
+      ],
+      "pivot": [
+        88,
+        251
+      ],
+      "sourceSize": [
+        88,
+        303
+      ],
+      "scale": 1.0165,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {
+        "grip": [
+          44,
+          251
+        ]
+      }
+    },
+    {
+      "id": "armory-pike",
+      "image": "../../equipment/armor/reference/spear.png",
+      "slots": [
+        "weapon_r",
+        "weapon_l"
+      ],
+      "pivot": [
+        26.645962732919255,
+        312.48447204968943
+      ],
+      "sourceSize": [
+        100,
+        602
+      ],
+      "scale": 2.146666666666667,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {
+        "grip": [
+          50,
+          482
+        ]
+      }
+    },
+    {
+      "id": "armory-fork",
+      "image": "../../equipment/armor/reference/spear.png",
+      "slots": [
+        "weapon_r",
+        "weapon_l"
+      ],
+      "pivot": [
+        49.88372093023256,
+        312.2591362126246
+      ],
+      "sourceSize": [
+        100,
+        602
+      ],
+      "scale": 1.8461333333333336,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {
+        "grip": [
+          50,
+          482
+        ]
+      }
+    },
+    {
+      "id": "armory-tower",
+      "image": "../../equipment/armor/reference/shield.png",
+      "slots": [
+        "shield"
+      ],
+      "pivot": [
+        99,
+        143
+      ],
+      "sourceSize": [
+        193,
+        295
+      ],
+      "scale": 0.85,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 20,
+      "sockets": {},
+      "upright": true
+    },
+    {
+      "id": "armory-hook",
+      "image": "../../equipment/armor/reference/buckler.png",
+      "slots": [
+        "shield"
+      ],
+      "pivot": [
+        146,
+        160
+      ],
+      "sourceSize": [
+        291,
+        320
+      ],
+      "scale": 0.31200000000000006,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 20,
+      "sockets": {},
+      "upright": true
+    },
+    {
+      "id": "armory-open",
+      "image": "armor/helmet.png",
+      "slots": [
+        "helmet"
+      ],
+      "pivot": [
+        86,
+        270
+      ],
+      "sourceSize": [
+        234,
+        326
+      ],
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "depth": 10,
+      "sockets": {},
+      "coversAnatomy": false
+    }
+  ],
+  "parts": [],
+  "resourceCount": 7,
+  "frames": {
+    "armory-sica": {
+      "rect": [
+        2,
+        2,
+        176,
+        303
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        176,
+        303
+      ]
+    },
+    "armory-falx": {
+      "rect": [
+        180,
+        2,
+        176,
+        303
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        176,
+        303
+      ]
+    },
+    "armory-pike": {
+      "rect": [
+        358,
+        2,
+        44,
+        390
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        44,
+        390
+      ]
+    },
+    "armory-fork": {
+      "rect": [
+        404,
+        2,
+        88,
+        390
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        88,
+        390
+      ]
+    },
+    "armory-tower": {
+      "rect": [
+        494,
+        2,
+        199,
+        351
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        199,
+        351
+      ]
+    },
+    "armory-hook": {
+      "rect": [
+        2,
+        394,
+        327,
+        320
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        327,
+        320
+      ]
+    },
+    "armory-open": {
+      "rect": [
+        331,
+        394,
+        234,
+        326
+      ],
+      "trim": [
+        0,
+        0
+      ],
+      "sourceSize": [
+        234,
+        326
+      ]
+    }
+  }
+}
