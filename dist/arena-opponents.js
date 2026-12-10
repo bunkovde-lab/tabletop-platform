@@ -124,10 +124,10 @@ export function arenaOpponent(school, arenaId, contract) {
   if (contract.id==='champion') {
     result.profile.boss='lion';
     if (arenaId==='vesper') {
-      // The tower shield and guard already make Torv the hardest target to hit.
-      // Avoid stacking their full effective health with title-level burst damage.
-      result.profile.maxHp=Math.round(result.profile.maxHp*.84);
-      result.profile.damageScale*=.68;
+      result.profile.maxHp=Math.round(result.profile.maxHp*1.06);
+      result.profile.damageScale*=1.03;
+      result.profile.enragedTactics={style:'attack',pace:'normal',target:'body'};
+      result.enemyPlan='Держит защиту, затем ускоряется и бьёт в корпус';
       result.profile.blockBonus=Math.min(.21,result.profile.blockBonus);
     }
   }

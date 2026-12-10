@@ -94,3 +94,30 @@ assert.equal(closeSpear.fighters[0].technique,null,'A close spear keeps the sele
 closeSpear.setTactic('target','legs');
 closeSpear.beginAttack(closeSpear.fighters[0],210);
 assert.equal(closeSpear.fighters[0].technique,'spear_drive');
+
+const spearman={...light,talents:['edge-close']};
+const ordinary=new Duel(72,[spearman,heavy]);
+const thrust=new Duel(72,[spearman,heavy]);
+const v2=new Duel(72,[spearman,heavy]);
+v2.folmer.version=2;
+for(const d of [ordinary,thrust,v2]){
+ d.fighters[0].attackIndex=d===ordinary?2:3;
+ d.beginAttack(d.fighters[0],260);
+ d.drain();
+ d.rng.next=()=>.54;
+ d.resolve(0,true);
+}
+assert.equal(thrust.fighters[0].technique,'spear_drive');
+assert.equal(thrust.fighters[0].stamina,ordinary.fighters[0].stamina);
+assert.equal(thrust.fighters[1].hp,ordinary.fighters[1].hp);
+assert.ok(thrust.fighters[1].zones.body>0&&thrust.fighters[1].zones.legs===0);
+assert.ok(thrust.fighters[1].pushVelocity>0);
+assert.ok(v2.fighters[1].zones.legs>0&&v2.fighters[1].zones.body===0);
+assert.ok(v2.fighters[0].stamina<thrust.fighters[0].stamina);
+
+const counterDrive=new Duel(91,[spearman,{...heavy,visualEquipment:{weapon:{style:'mace'}}}]);
+counterDrive.setTactic('style','guard');
+counterDrive.fighters[0].attackIndex=3;
+counterDrive.beginAttack(counterDrive.fighters[0],210);
+assert.equal(counterDrive.fighters[0].technique,'spear_drive');
+assert.equal(Duel.restore(counterDrive.snapshot()).folmer.version,3);
