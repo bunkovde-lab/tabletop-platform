@@ -17,9 +17,9 @@ async function run(){
    await p.locator('#screen[data-view=school]').waitFor();
    const screen=id=>p.locator('#screen[data-view='+id+']');
    const nav=async id=>{
-    const target=p.locator('footer [data-view='+id+']');
+    const target=p.locator('[data-view='+(id==='map'?'settlement':id)+']');
     if(!await target.isVisible())await p.locator('#sections-toggle').click();
-    await target.click();await screen(id).waitFor();
+    await target.click();if(id==='map'){await screen('settlement').waitFor();await p.locator('.settlement-top [data-do=settlement-map]').click();}await screen(id).waitFor();
    };
    await nav('contracts');
    await p.locator('[data-world-action=accept][data-id=sealed]').click();
@@ -27,7 +27,9 @@ async function run(){
    assert.equal(await p.locator('[data-map-select=gardens]').getAttribute('aria-pressed'),'true');
    await p.locator('.campaign-route-bar [data-map-travel=gardens]').click();
    await p.locator('#actions').getByRole('button',{name:'Отправиться'}).click();
-   await nav('contracts');
+   await screen('settlement').waitFor();
+   await p.locator('.local-pin[data-local-service=jobs]').click();
+   await screen('contracts').waitFor();
    await p.locator('[data-world-action=deliver][data-id=sealed]').click();
    await p.getByText('Речные Сады · выполнено 1').waitFor();
    await nav('settlement');

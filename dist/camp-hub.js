@@ -13,7 +13,7 @@ const zones=[
  ['stock','Склад','camp-ui/icon-stock.webp',17,76,'Кладовая компании и снаряжение.',[['Открыть кладовую','camp-go','items'],['Экипировка','do','gear']]],
  ['contracts','Контракты','camp-ui/icon-contracts.webp',50,77,'Местные поручения, сроки и награды.',[['Доска поручений','do','contracts'],['Афиша арены','do','arena']]],
  ['ritual','Ритуалы','camp-ui/icon-ritual.webp',82,77,'Магия, кровь и мутации.',[['Магия и мутации','do','folmer-build']]],
- ['road','Дороги','campaign-ui/icon-map.webp',50,94,'Путешествия и местные заведения.',[['На карту','do','settlement-map'],['Поселение','do','settlement']]]
+ ['road','Дороги','campaign-ui/icon-map.webp',50,94,'Путешествия и местные заведения.',[['Карта локации','do','settlement'],['Глобальная карта','do','settlement-map']]]
 ];
 export function campHub({school,fighter,portrait,zone='forge'}){
  const z=zones.find(x=>x[0]===zone)||zones[3], s=school.state;

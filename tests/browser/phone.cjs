@@ -30,9 +30,10 @@ async function run() {
       };
       const close = () => page.locator('#close').tap();
       const navigate = async name => {
-        const section = page.locator('footer [data-view='+name+']');
+        const section = page.locator('[data-view='+(name==='map'?'settlement':name)+']');
         if (!await section.isVisible()) await page.locator('#sections-toggle').tap();
         await section.tap();
+        if(name==='map'){await screen('settlement').waitFor();await page.locator('.settlement-top [data-do=settlement-map]').tap();}
         await screen(name).waitFor();
       };
       async function inFrame(locator) {
@@ -47,7 +48,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=roster-nav1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=local-map1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -62,11 +63,14 @@ async function run() {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       const header = await inFrame(page.locator('body>header'));
       const footer = await inFrame(page.locator('body>footer'));
-      assert.ok(header.height<=85&&footer.height<=70,JSON.stringify({width,header,footer}));
+      assert.ok(header.height<=105&&footer.height<=70,JSON.stringify({width,header,footer}));
       await page.getByRole('button',{name:'Открыть событие'}).tap();
       await page.locator('#modal[open]').waitFor();
       await close();
 
+      await navigate('settlement');
+      assert.equal(await page.locator('.local-plan').count(),1);
+      assert.equal(await page.locator('header [data-view=journal]').count(),1);
       await navigate('map');
       if (width <= 720) {
         await choose('map-point','lyssa');

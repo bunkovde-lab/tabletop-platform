@@ -77,3 +77,27 @@ body:has(#screen) > header{background:#181411 url(assets/camp-ui/panel.webp) cen
 body:has(#screen) > footer > button{font-size:clamp(12px,2vw,15px)}
 @media(max-width:360px){body:has(#screen)>footer>button{font-size:11px}}
 #screen .hero-heading .hero-back{min-height:44px;margin:0 0 5px;padding:5px 13px;color:#f1dbb8;background:#211914 url(assets/camp-ui/button.webp) center/100% 100%;border-color:#96754a}
+
+/* Local and world maps share one main tab; journal is independent in the header. */
+#journal-nav{display:flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:4px 8px;flex:none;color:#efdbb8;background:#201812 url(assets/camp-ui/button.webp) center/100% 100%;border-color:#96754a}
+#journal-nav img{width:25px;height:25px;object-fit:contain}
+#journal-nav[aria-current=page]{background-image:url(assets/camp-ui/button-active.webp)}
+@media(max-width:720px), (max-width:1050px) and (max-height:520px){
+ body:has(#screen)>header{gap:3px}
+ body>header #resources{flex-wrap:wrap;white-space:normal;row-gap:2px}
+ #journal-nav{padding:2px;width:44px}
+ #journal-nav span{display:none}
+}
+@media(max-width:720px) and (orientation:portrait){
+ body:has(#screen[data-view=school]) > header{grid-template-columns:minmax(0,1fr) 44px 44px}
+ body:has(#screen[data-view=school]) > header #journal-nav{grid-column:2;grid-row:1 / span 2}
+ body:has(#screen[data-view=school]) > header #system{grid-column:3;grid-row:1 / span 2}
+}
+.local-plan{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(68px,1fr));gap:8px;padding:8px;border:1px solid #8b704d;border-radius:4px;background:radial-gradient(ellipse at 50% 50%,#3f3021,#1b1511);overflow:hidden}
+.local-paths{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.local-paths path{stroke:#a58350;stroke-width:2;stroke-dasharray:5 4;fill:none;opacity:.6}
+body:has(#screen) .settlement-screen button.local-pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:68px;padding:4px;background:#241b13 url(assets/camp-ui/button.webp) center/100% 100%;color:#f0d9b1;border:1px solid #96754a;text-align:center;font-size:clamp(11px,1.5vw,15px);line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.local-pin img{width:32px;height:32px;object-fit:contain}
+.local-details{margin-top:14px}
+.campaign-map-heading .local-map-return{min-height:44px;display:flex;margin:5px 0;font-size:13px;padding:5px 10px}
+@media(max-width:360px){.local-plan{gap:4px;padding:4px}.local-pin img{width:26px;height:26px}}

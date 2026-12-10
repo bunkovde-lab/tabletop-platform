@@ -183,10 +183,11 @@ async function main() {
       await game.getByRole('button',{name:'Новая игра'}).click();
       await game.locator('select[name=headVariant]').selectOption('face_merek',{force:true});
       await game.getByRole('button',{name:'Основать компанию'}).click();
-      await game.locator('#screen[data-view=map]').waitFor();
+      await game.locator('#screen[data-view=school]').waitFor();
       await game.goto(base+'/index.html#school');
-      await game.locator('#screen[data-view=school] .alpha-camp-banner').waitFor();
-      await game.locator('footer [data-view=map]').click();
+      await game.locator('#screen[data-view=school] .camp-scene').waitFor();
+      await game.locator('footer [data-view=settlement]').click();
+      await game.locator('.settlement-top [data-do=settlement-map]').click();
       await game.locator('.campaign-map-stage').waitFor();
       await game.locator('.campaign-map-stage img').first().evaluate(img=>img.decode());
       await game.locator('footer [data-view=company]').click();

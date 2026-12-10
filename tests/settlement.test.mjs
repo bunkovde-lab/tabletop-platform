@@ -16,6 +16,8 @@ for(const a of ARENAS){
  for(const service of services)assert(html.includes(service.attr));
  assert.equal((html.match(/data-select=/g)||[]).length,s.state.roster.length);
  assert(html.includes('data-do="settlement-map"'));
+ assert.match(html,/Глобальная карта/);
+ for(const service of services){assert(html.includes('data-local-service="'+service.id+'"'));assert(html.includes('data-service-id="'+service.id+'"'));}
  assert.deepEqual(s.export(),before,'Opening a settlement must not advance time or spend gold');
  assert.equal(settlementInfo(new School(s.export())).point.id,a.id);
  const map=campaignMapView({school:s,chosen:a.id,selected:f.id,canvas:()=>''});

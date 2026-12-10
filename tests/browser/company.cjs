@@ -26,10 +26,11 @@ async function run() {
         if(response.status() >= 400 && !response.url().endsWith('/favicon.ico')) errors.push(response.url());
       });
       const screen = view => page.locator('#screen[data-view='+view+']');
-      const nav = view => page.locator('footer [data-view='+view+']');
+      const nav = view => page.locator('[data-view='+(view==='map'?'settlement':view)+']');
       const openSection = async view => {
         if (!await nav(view).isVisible()) await page.locator('#sections-toggle').click();
         await nav(view).click();
+        if(view==='map'){await screen('settlement').waitFor();await page.locator('.settlement-top [data-do=settlement-map]').click();}
       };
       const button = name => page.getByRole('button', {name,exact:true});
       const readSave = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), saveKey);

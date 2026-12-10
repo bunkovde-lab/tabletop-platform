@@ -50,5 +50,5 @@ for(const name of ['button-active','button','compass','icon-arena','icon-camp','
  const bytes=readFileSync(path);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
 }
 const index=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
-assert.match(index,/data-view="map"/);assert.match(index,/campaign-map.css/);
+assert.match(index,/<button data-view="settlement" aria-label="Карта"/);assert.match(index,/<button id="journal-nav" data-view="journal"/);assert.match(html,/local-map-return/);assert.match(index,/campaign-map.css/);
 console.log('Campaign map: real School travel, price and lock gates, non-mutating render, save roundtrip, pending battle guard, escaping, 27 AI WebP, expanded route graph and traced road geometry PASS');
