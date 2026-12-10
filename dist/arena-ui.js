@@ -48,14 +48,17 @@ export function arenaOverview(school) {
       <p>${e(venue.town)} · ${e(venue.condition)}</p>
       <small>${e(venue.rule)}</small>
     </div>
-    <div class="arena-overview-actions">
-      <button type="button" data-extra="league"><strong>Лига школ</strong>
-        <small>Сезон ${season.season} · День ${school.leagueDay()} / ${SEASON_DAYS}</small>
-        <small>${place}-е место · ${season.points} очк. · ${season.dailyBouts} / 2 боя в зачёт сегодня</small>
-      </button>
-      <button type="button" data-extra="cup">Кубок Пепла</button>
-      <button type="button" data-extra="journey">Другие арены</button>
-    </div>
+    <details class="arena-league-tools">
+      <summary>Лига, кубок и другие арены</summary>
+      <div class="arena-overview-actions">
+        <button type="button" data-extra="league"><strong>Лига школ</strong>
+          <small>Сезон ${season.season} · День ${school.leagueDay()} / ${SEASON_DAYS}</small>
+          <small>${place}-е место · ${season.points} очк. · ${season.dailyBouts} / 2 боя в зачёт сегодня</small>
+        </button>
+        <button type="button" data-extra="cup">Кубок Пепла</button>
+        <button type="button" data-extra="journey">Другие арены</button>
+      </div>
+    </details>
   </section>`;
 }
 

@@ -10,14 +10,14 @@ import {EffectPool} from './animation/effect-pool.js?v=1.1.1-r2';
 import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=classic-armory';
 import {PaintedFighter} from './folmer-rig.js?v=grounded1';
 import {mutationParts} from './asset-standard.js?v=1.1.1-r2';
-import {installBattleUI} from './folmer-ui.js?v=finals1';
+import {installBattleUI} from './folmer-ui.js?v=mobile-alpha1';
 import {RIG_ART} from './visual-loadout.js?v=classic-armory';
 import {coverFrame,lockOverlay,mayResume} from './tablet-ui.js?v=1.1.1-r2';
 import {SurrenderConfirmation} from './surrender.js?v=1.1.1-r2';
 import { ARENAS,BATTLE_SITES,battleSite } from './journey.js?v=arena-season';
 import { TRAITS,TALENTS,CUP_ROUNDS,CUP_BONUS } from './progression.js?v=expedition1';
 import { Duel } from './folmer-combat.js?v=finals1';
-import { Campaign } from './campaign.js?v=arena-season';
+import { Campaign } from './campaign.js?v=mobile-alpha1';
 import { ROLES,CONTRACTS } from './school.js?v=arena-season';
 const campaign=new Campaign();
 const $=id=>document.getElementById(id);
@@ -144,7 +144,7 @@ function syncUI(){
   $('phase-text').textContent=duel.phase==='ready'?'КОНТРАКТ ГОТОВ':duel.phase==='finished'?'ПОЕДИНОК ОКОНЧЕН':duel.paused?'ПАУЗА':'ДУЭЛЬ НАЧАЛАСЬ';
   $('match-rule').textContent=duel.phase==='finished'?'ОБА БОЙЦА ЖИВЫ':duel.fighters.some(f=>f.enraged)?'ЯРОСТЬ ЧЕМПИОНА':'ДО СДАЧИ';
   $('preparation').hidden=duel.phase!=='ready';$('battle-controls').hidden=duel.phase!=='fighting';
-  $('pause').textContent=duel.paused?'▶':'Ⅱ';$('pause').setAttribute('aria-label',duel.paused?'Продолжить бой':'Пауза');$('speed').textContent='×'+duel.speed;
+  $('pause').textContent=duel.paused?'Продолжить':'Ⅱ';$('pause').setAttribute('aria-label',duel.paused?'Продолжить бой':'Пауза');$('speed').textContent='×'+duel.speed;
   const activeNames={attack:'Натиск',guard:'Защита',show:'Игра на публику'};
   $('order-reason').textContent=duel.modeLeft>0?'Дождись окончания приказа':duel.orders?'Доступно приказов: '+duel.orders:'Приказы использованы';
   $('order-active').textContent=duel.modeLeft>0?`${activeNames[duel.mode]} · ${Math.ceil(duel.modeLeft)} сек.`:'Нет активного приказа';
@@ -204,11 +204,16 @@ function prepareBattle(p){
   document.querySelector('.preparation-copy .eyebrow').textContent='КОНТРАКТ · '+p.offer.arenaName.toUpperCase();syncUI();
 }
 function restoreBattle(p){
+  const recovered=!!p.checkpoint;
   try{duel=p.checkpoint?Duel.restore(p.checkpoint):new Duel(p.seed,p.profiles);}catch{duel=new Duel(p.seed,p.profiles);}
   if(duel.phase==='ready')duel.start();duel.drain();
-  campaign.prepared={fighterId:p.fighterId,contractId:p.contractId};lineup(p.profiles);if(duel.phase==='fighting')duel.paused=true;
+  campaign.prepared={fighterId:p.fighterId,contractId:p.contractId};lineup(p.profiles);
+  if(duel.phase==='fighting'){
+    duel.paused=recovered||document.hidden;
+    if(!recovered)campaign.checkpoint(duel);
+  }
   if(duel.phase==='finished')finish({winner:duel.winner,reason:duel.reason});
-  else if(p.checkpoint)notice('Поединок восстановлен. Нажми ▶, чтобы продолжить.');syncUI();
+  else if(recovered)notice('Поединок восстановлен. Нажми «Продолжить».');syncUI();
 }
 function start(){if(!scene||campaign.view!=='arena'||duel.phase!=='ready')return;
   try{const p=campaign.begin();duel=new Duel(p.seed,p.profiles);lineup(p.profiles);}catch(err){notice(err.message);return;}
@@ -233,6 +238,7 @@ function finish(e){
     skills.hidden=!result.leveled||!points;
     skills.textContent='К навыкам · '+points+' своб. очк.';
   }
+  $('close-result').textContent=campaign.school.state.lastResult?.expeditionId?'К поручениям':'В лагерь';
   $('app').classList.add('has-result');if(cinema)toggleCinema();openModal('result');
 }
 function leaveResult(offers=false){if(location.pathname.endsWith('/battle.html')){closeModal();campaign.afterBattle();location.href=campaign.school.state.lastResult?.expeditionId?'index.html#contracts':offers?'index.html#arena':'index.html';return;}const cup=campaign.school.state.lastResult?.tournament;closeModal();campaign.afterBattle();if(offers)campaign.show(cup?'cup':'offers');}

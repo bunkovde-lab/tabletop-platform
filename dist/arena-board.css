@@ -176,3 +176,22 @@
 .duel-venue figcaption { display: grid; gap: 2px; padding: 7px 10px; }
 .duel-gear { padding: 6px 0; }
 .duel-gear ul { margin: 6px 0; padding-left: 21px; }
+
+.arena-league-tools > summary,
+#modal .duel-prep details > summary {
+  display: list-item;
+  align-content: center;
+  min-height: 44px;
+  padding: 8px;
+  cursor: pointer;
+  color: #efd5af;
+}
+.arena-league-tools > summary:focus-visible,
+#modal .duel-prep details > summary:focus-visible { outline: 2px solid #e4b67d; }
+#modal .duel-fighter { display: flex; justify-content: space-between; gap: 8px; }
+#modal .duel-fighter strong { text-align: right; }
+@media(max-width:400px) and (orientation:portrait){
+  #modal .duel-venue img{height:66px}
+  #modal .duel-venue figcaption{padding:4px 8px}
+  #modal .duel-prep{gap:6px}
+}

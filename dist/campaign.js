@@ -11,7 +11,7 @@ import {journeyView,venueBanner} from './journey-ui.js';
 import {legacyView,strategyStrip} from './legacy-ui.js';
 import {DOCTRINES} from './legacy.js';
 import {TRAITS,ALL_TALENTS as TALENTS,CUP_ROUNDS,CUP_BONUS,EVENTS} from './progression.js?v=expedition1';
-import {School,SAVE_KEY,STAT_NAMES,ROLES,CATALOG,CONTRACTS} from './school.js?v=expedition1';
+import {School,SAVE_KEY,STAT_NAMES,ROLES,CATALOG,CONTRACTS} from './school.js?v=mobile-alpha1';
 const $=id=>document.getElementById(id);
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const number=n=>Math.round(n).toLocaleString('ru-RU');

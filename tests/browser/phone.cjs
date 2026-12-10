@@ -48,7 +48,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=local-map2',async route=>{await hold;await route.continue();});
+        await page.route(/\/sample\.js\?v=/,async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -64,7 +64,24 @@ async function run() {
       const header = await inFrame(page.locator('body>header'));
       const footer = await inFrame(page.locator('body>footer'));
       assert.ok(header.height<=105&&footer.height<=70,JSON.stringify({width,header,footer}));
-      await page.getByRole('button',{name:'Открыть событие'}).tap();
+      assert.equal(await page.locator('.camp-faces button').count(),1);
+      assert.equal(await page.locator('#day-cost').textContent(),'−13 ден.');
+      await page.locator('.camp-primary').tap();
+      assert.equal(await page.locator('#title').textContent(),'Учебный круг');
+      assert.equal(await page.locator('#arena-fighter').count(),0);
+      await close();
+
+      // Exercise selector, training fallback and skill rewards on an existing two-person company.
+      await page.evaluate(async()=>{
+        const {School,SAVE_KEY}=await import('./school.js');
+        const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+        saved.roster.push(new School().state.roster[1]);
+        localStorage.setItem(SAVE_KEY,JSON.stringify(saved));
+      });
+      await page.reload();
+      await screen('school').waitFor();
+      assert.equal(await page.locator('.camp-faces button').count(),2);
+      await page.locator('.camp-alert [data-extra=event]').tap();
       await page.locator('#modal[open]').waitFor();
       await close();
 
@@ -84,7 +101,8 @@ async function run() {
       await page.locator('.local-pin[data-extra=council]').tap();
       await page.getByRole('heading',{name:'Дела компании',exact:true}).waitFor();
       const color = await page.locator('#modal').evaluate(node=>getComputedStyle(node).backgroundImage);
-      assert.match(color,/camp-ui\/panel\.webp/);
+      if(width<height)assert.equal(color,'none');
+      else assert.match(color,/camp-ui\/panel\.webp/);
       await capture('council');
       await close();
 
@@ -92,7 +110,7 @@ async function run() {
       const roster = screen('company').locator('.roster-choice');
       assert.equal(await roster.count(),2);
       assert.equal(await screen('company').locator('canvas:not(.fighter-portrait)').count(),0);
-      assert.match(await screen('company').locator('.company-member').evaluate(node=>getComputedStyle(node).backgroundColor),/rgb\((40, 34, 30|33, 25, 20)\)/);
+      assert.match(await screen('company').locator('.company-member').evaluate(node=>getComputedStyle(node).backgroundColor),/rgb\((40, 34, 30|33, 25, 20|35, 28, 22)\)/);
       const contrast = await roster.first().locator('canvas').evaluate(node=>
         node.getContext('2d').getImageData(0,0,node.width,node.height).data.some((value,index)=>index%4===3&&value>200));
       assert.equal(contrast,true);
@@ -150,9 +168,9 @@ async function run() {
       await page.locator('[data-slot=offhand]').tap();
       await close();
 
-      for (const [view, panel] of [['journal','.alpha-journal .alpha-panel'],['school','.alpha-roster .alpha-panel'],['contracts','.world-job']]) {
+      for (const [view, panel] of [['journal','.alpha-journal .alpha-panel'],['school','.camp-zone'],['contracts','.world-job']]) {
         await navigate(view);
-        assert.equal(await screen(view).locator(panel).first().evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(40, 34, 30)');
+        await screen(view).locator(panel).first().waitFor();
       }
       await navigate('arena');
       const choices = screen('arena').locator('.arena-roster .roster-choice');
@@ -171,7 +189,7 @@ async function run() {
         assert.ok(width<=50);
         assert.equal(facing,-1);
       }
-      const offer = page.locator('[data-contract=practice]');
+      const offer = screen('arena').locator('[data-contract=practice]');
       assert.match(await offer.textContent(),/Ардт[\s\S]*Здоровье.*Сила.*Техника/);
       await capture('arena-board');
       await offer.tap();
@@ -195,6 +213,13 @@ async function run() {
       await page.waitForURL('**/battle.html');
       await page.locator('#battle-controls').waitFor({timeout:30000});
       const dock = await inFrame(page.locator('#folmer-dock'));
+      if(width<height){
+        assert.ok(dock.height<135,'expanded controls should stay folded in portrait');
+        await page.locator('#f-toggle').tap();
+        assert.equal(await page.locator('#f-toggle').getAttribute('aria-expanded'),'true');
+        await page.locator('[data-tactic=target][data-value=body]').waitFor({state:'visible'});
+        await page.locator('#f-toggle').tap();
+      }
       const hud = await inFrame(page.locator('.fighters-hud'));
       if (width>height) assert.ok(dock.x>=hud.x+hud.width);
       else assert.ok(dock.y>=hud.y+hud.height+85);

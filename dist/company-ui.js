@@ -16,7 +16,7 @@ export function menuView({hasSave, hasBackup}) {
         ${hasSave ? '<button class="alpha-primary" data-do="continue">Продолжить кампанию</button>' : ''}
         <button ${hasSave ? '' : 'class="alpha-primary"'} data-do="new-company">Новая игра</button>
         ${hasSave ? '<button data-extra="backup">Скачать сохранение</button>' : ''}
-        <label class="alpha-import">Загрузить сохранение <input type="file" id="campaign-import" accept=".json,application/json"></label>
+        <button data-do="import">Загрузить сохранение</button><input hidden type="file" id="campaign-import" aria-label="Загрузить сохранение" accept=".json,application/json">
         ${hasBackup ? '<button data-do="restore-previous">Восстановить предыдущую кампанию</button>' : ''}
         <button data-do="settings">Настройки</button>
       </div>
