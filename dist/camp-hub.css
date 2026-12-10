@@ -1,0 +1,35 @@
+/* UI-CAMP-001: live hub, existing art until clean camp pack is imported. */
+#screen[data-view=school]{background:#181411 url(assets/campaign-ui/leather.webp) center/cover fixed;color:#f0ddba}
+.camp-hub{max-width:1100px;margin:auto;padding:8px;display:grid;gap:8px;min-width:0;font-size:14px}
+.camp-hub h1,.camp-hub h2,.camp-hub p{margin:0}
+.camp-hub h2{font-size:clamp(15px,2.4vw,21px);display:flex;align-items:center;gap:6px;justify-content:space-between;padding-bottom:6px;border-bottom:1px solid #796041}
+.camp-hub h2 img{width:34px;height:34px;object-fit:contain}
+.camp-frame{border:1px solid #9b7950;border-radius:5px;background:linear-gradient(150deg,#30251df5,#171310f8);box-shadow:inset 0 0 0 2px #15100b,inset 0 0 0 3px #56432b,0 3px 10px #0008;padding:9px;min-width:0}
+.camp-top,.camp-bottom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+.camp-hub button{min-height:44px;min-width:0;border:1px solid #9c7b50;color:#f3dfb8;background:#241b15 url(assets/campaign-ui/button.webp) center/100% 100%;border-radius:4px;padding:6px;line-height:1.15;overflow-wrap:anywhere}
+.camp-hub button[aria-pressed=true]{outline:1px solid #f6bc5f;outline-offset:-2px;box-shadow:0 0 12px #eaa53b77;background-image:url(assets/campaign-ui/button-active.webp)}
+.camp-hub button:focus-visible{outline:2px solid #ffe5ae;outline-offset:2px}
+.camp-faces{display:flex;gap:4px;overflow:auto;padding:5px 1px}
+.camp-faces button{flex:0 0 74px;display:grid;gap:3px;justify-items:center;padding:3px;font-size:11px}
+.camp-face{width:60px;height:60px;display:block;overflow:hidden;background:#211914 url(assets/campaign-ui/portrait-frame.webp) center/100% 100%}
+.camp-face canvas{width:100%;height:100%;object-fit:contain;display:block}
+.camp-faces strong,.camp-faces small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.camp-faces progress{width:100%;height:6px;accent-color:#aa3832}
+.camp-alert{display:grid;align-content:start;gap:7px;border-color:#89574c}
+.camp-alert strong{color:#e5a38e}
+.camp-alert p{font-size:12px}
+.camp-scene{position:relative;aspect-ratio:1.45;min-height:360px;border:1px solid #8e6f49;overflow:hidden;background:linear-gradient(180deg,#100c08a0,transparent 25%,transparent 80%,#15100ba0),url(assets/folmer/refuge.png) center/cover}
+.camp-scene-heading{position:absolute;top:5px;left:0;right:0;text-align:center;text-shadow:0 2px 4px #000;pointer-events:none}
+.camp-scene-heading h1{font-size:clamp(17px,3vw,25px)}
+.camp-hub .camp-hotspot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;white-space:nowrap;padding:4px 7px;font-size:clamp(12px,1.8vw,17px);box-shadow:0 3px 7px #000b}
+.camp-hotspot img{width:23px;height:23px;object-fit:contain}
+.camp-contracts,.camp-zone{display:grid;gap:6px;align-content:start}
+.camp-hub .camp-contract{background:linear-gradient(130deg,#e5cda0,#b99a6a);color:#2a1c12;display:grid;text-align:left;gap:4px;padding:9px;box-shadow:inset 0 0 0 2px #9e7a49}
+.camp-contract small{font-size:12px;line-height:1.25}
+.camp-contract span{font-size:12px;font-weight:bold}
+.camp-zone-actions{display:grid;gap:5px}
+.camp-zone-actions button{display:flex;align-items:center;justify-content:space-between;text-align:left}
+.camp-works summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.camp-works .alpha-page{padding:4px;max-width:100%}
+@media(max-width:520px){.camp-hub{padding:5px;gap:5px}.camp-top{grid-template-columns:minmax(0,1fr)}.camp-alert{grid-template-columns:minmax(0,1fr) auto;align-items:center}.camp-alert h2{grid-column:1/-1}.camp-alert p{grid-column:1}.camp-alert button{grid-column:2;grid-row:2 / span 2}.camp-scene{min-height:340px;aspect-ratio:1}.camp-hub .camp-hotspot{padding:4px;font-size:11px;gap:3px}.camp-hotspot img{width:18px;height:18px}.camp-bottom{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}.camp-frame{padding:7px}.camp-contract small{display:none}.camp-hub h2{font-size:15px}.camp-zone p{font-size:12px}}
+@media(min-width:800px){.camp-top{grid-template-columns:2fr 1fr}.camp-faces button{flex-basis:85px}}

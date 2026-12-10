@@ -48,6 +48,9 @@ async function run() {
       await checkWidth();
       await capture('creator');
       await button('Основать компанию').click();
+      await screen('school').waitFor();
+      await capture('camp-hub');
+      await openSection('map');
       await screen('map').waitFor();
       await capture('map');
       assert.equal((await readSave()).roster[0].name, 'Ильва <Рельма>');
@@ -55,6 +58,7 @@ async function run() {
       assert.match(await screen('company').textContent(), /Жалование 12/);
       await openSection('school');
       await screen('school').getByRole('heading',{name:'Лагерь компании'}).waitFor();
+      await screen('school').locator('[data-camp-zone=ritual]').first().click();
       await screen('school').getByRole('button',{name:'Магия и мутации'}).click();
       assert.equal(await page.locator('#f-blood').isDisabled(),true);
       await page.locator('[data-manual=blood]').click();
@@ -92,9 +96,9 @@ async function run() {
       assert.ok(settled.lastResult.wear.length > 0);
       await capture('result');
       await page.locator('#close-result').click();
-      await screen('map').waitFor();
+      await screen('school').waitFor();
       await page.reload();
-      await screen('map').waitFor();
+      await screen('school').waitFor();
       assert.equal((await readSave()).gold, settled.gold);
       if(!await page.locator('#day').isVisible())await page.locator('#sections-toggle').click();
       await page.locator('#day').click();
@@ -108,14 +112,14 @@ async function run() {
       await page.locator('#company-creator').getByLabel('Имя').fill('Аста');
       await button('Основать компанию').click();
       await button('Начать').click();
-      await screen('map').waitFor();
+      await screen('school').waitFor();
       assert.equal((await readSave()).roster[0].name, 'Аста');
       await page.locator('#system').click();
       await page.reload();
       await screen('menu').waitFor();
       await button('Восстановить предыдущую кампанию').click();
       await button('Восстановить').click();
-      await screen('map').waitFor();
+      await screen('school').waitFor();
       assert.equal((await readSave()).roster[0].name, 'Ильва <Рельма>');
       assert.deepEqual(errors, []);
       await context.close();

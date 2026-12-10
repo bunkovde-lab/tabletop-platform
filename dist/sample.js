@@ -14,6 +14,7 @@ import {SLOTS} from './shop.js?v=expedition1';
 import {campaignMapView,routeStatus} from './campaign-map.js?v=expedition1';
 import {settlementView} from './settlement-ui.js?v=expedition1';
 import {MANUALS} from './company-knowledge.js';
+import {campHub} from './camp-hub.js';
 import {campView, companyView, creatorView, escapeText, journalView, menuView, rosterPicker} from './company-ui.js?v=arena1';
 const $=id=>document.getElementById(id),e=escapeText;
 const sectionsToggle = $('sections-toggle');
@@ -50,11 +51,12 @@ const heroRoutes={gear:'overview','gear-items':'items',skills:'skills'};
 const heroHashes={overview:'gear',items:'gear-items',skills:'skills'};
 let heroTab=heroRoutes[hashView]||'overview';
 let availableOnly=false,compatibleOnly=false;
-const linkedView=heroRoutes[hashView]?'gear':campaignViews.includes(hashView)?hashView:'map';
+const linkedView=heroRoutes[hashView]?'gear':campaignViews.includes(hashView)?hashView:'school';
 let selected=school.state.roster[0].id;
 try { selected=localStorage.getItem('sample-selected')||selected; } catch {}
 let view=hasSave&&hashView!=='menu'?linkedView:'menu',trader=false;
 let draft;
+let campZone='forge';
 let hasBackup=false;
 try { hasBackup=!!localStorage.getItem(PREVIOUS_SAVE); } catch {}
 let mapChoice=school.worldPosition(),mapZoom=1,mapScroll=null;
@@ -87,7 +89,7 @@ function render(){
  figures.clear();const previousMap=document.querySelector('.campaign-map-viewport');if(previousMap)mapScroll=[previousMap.scrollLeft,previousMap.scrollTop];if(renderedKey){scrolls[renderedKey]=$('screen').scrollTop;}const key=[view,selected,heroTab,trader,category,quality].join(':');save();$('day').innerHTML='<img class="campaign-icon" src="assets/campaign-ui/icon-day.webp" alt=""><span>День +1 · '+school.upkeep()+' ден.</span>';$('resources').innerHTML=`<span><img class="campaign-icon" src="assets/campaign-ui/icon-day.webp" alt="">День ${school.state.day}</span><span><img class="campaign-icon" src="assets/campaign-ui/icon-coins.webp" alt="">${school.state.gold} ден.</span><span><img src="assets/ui/fame.svg?v=mobile2" alt="">Слава ${school.state.fame}</span>${school.state.event?'<button class="alpha-event" data-header-event aria-label="Открыть событие"><img src="assets/campaign-ui/icon-contract.webp" alt=""><span>Событие</span></button>':''}`;document.querySelectorAll('footer [data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('selected',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});sectionsToggle.classList.toggle('section-active',!!secondarySections.querySelector('[aria-current=page]'));const f=fighter();$('road-event').hidden=!school.currentRoadEvent();let html='';if(view==='map')html=campaignMapView({school,chosen:mapChoice,selected:f.id,canvas:portrait,zoom:mapZoom});if(view==='settlement')html=settlementView({school,selected:f.id,canvas:portrait});if(view==='menu')html=menuView({hasSave,hasBackup});
 if(view==='creator')html=createHeroView();
 if(view==='company')html=companyView({school,selected:f.id,portrait});
-if(view==='school')html=selectBar()+campView({school,fighter:f})+expeditionCamp(school,f);
+if(view==='school')html=campHub({school,fighter:f,portrait,zone:campZone});
 if(view==='journal')html=journalView(school)+'<div class="alpha-page">'+regionalStanding(school)+'</div>';
 if(view==='contracts')html=selectBar()+contractBoard(school);
 if(view==='gear')html=heroView({school,fighter:f,canvas,selectBar,tab:heroTab,trader,category,quality,availableOnly,compatibleOnly});
@@ -124,7 +126,7 @@ $('screen').addEventListener('change',event=>{
  centerMapPin(viewport,viewport.querySelector('[aria-pressed=true]'));
  $('map-point').focus();
 });
-$('screen').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const f=fighter();if(b.dataset.heroTab){heroTab=b.dataset.heroTab;render();return}if(b.dataset.mapSelect){mapChoice=b.dataset.mapSelect;render();return}if(b.dataset.mapZoom){const viewport=document.querySelector('.campaign-map-viewport'),stage=viewport?.querySelector('.campaign-map-stage'),cx=stage?(viewport.scrollLeft+viewport.clientWidth/2)/stage.offsetWidth:.5,cy=stage?(viewport.scrollTop+viewport.clientHeight/2)/stage.offsetHeight:.5;mapZoom=Math.max(1,Math.min(2,mapZoom+Number(b.dataset.mapZoom)*.25));render();const v=document.querySelector('.campaign-map-viewport'),st=v?.querySelector('.campaign-map-stage');if(st){v.scrollTo(cx*st.offsetWidth-v.clientWidth/2,cy*st.offsetHeight-v.clientHeight/2)}return}if(b.dataset.mapTravel){
+$('screen').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const f=fighter();if(b.dataset.campZone){campZone=b.dataset.campZone;render();return}if(b.dataset.campHeal){selected=b.dataset.campHeal;render();extras.clinic(fighter());return}if(b.dataset.campGo){const to=b.dataset.campGo;if(to==='items'){openInventory('all',false);return}if(to==='skills'){heroTab='skills';trader=false;view='gear'}else view=to;render();return}if(b.dataset.heroTab){heroTab=b.dataset.heroTab;render();return}if(b.dataset.mapSelect){mapChoice=b.dataset.mapSelect;render();return}if(b.dataset.mapZoom){const viewport=document.querySelector('.campaign-map-viewport'),stage=viewport?.querySelector('.campaign-map-stage'),cx=stage?(viewport.scrollLeft+viewport.clientWidth/2)/stage.offsetWidth:.5,cy=stage?(viewport.scrollTop+viewport.clientHeight/2)/stage.offsetHeight:.5;mapZoom=Math.max(1,Math.min(2,mapZoom+Number(b.dataset.mapZoom)*.25));render();const v=document.querySelector('.campaign-map-viewport'),st=v?.querySelector('.campaign-map-stage');if(st){v.scrollTo(cx*st.offsetWidth-v.clientWidth/2,cy*st.offsetHeight-v.clientHeight/2)}return}if(b.dataset.mapTravel){
  const id=b.dataset.mapTravel,plan=routeStatus(school,id);
  if(!plan.allowed)return;
  modal('Дорога · '+plan.point.name,'<p>'+plan.stops.map(stop=>e(WORLD_POINTS[stop].name)).join(' → ')+'</p><p>'+plan.days+' дн. · '+(plan.freeReturn?'Город оплатит недостачу. Слава снизится, если не хватит на содержание.':'Всего '+plan.total+' ден., включая жалование и лагерь.')+'</p>',
@@ -136,7 +138,7 @@ if(b.dataset.worldAction){runWorldAction(b.dataset.worldAction,b.dataset.id,f);r
 if(b.dataset.do==='contracts'){view='contracts';render();return}
 if(b.dataset.do==='road-event'){openRoadEvent();return}
 if (b.dataset.do==='main-menu') { view='menu'; render(); return; }
-if (b.dataset.do==='continue') { if(school.state.pendingBattle)location.href='battle.html';else{view='map';render()}return; }
+if (b.dataset.do==='continue') { if(school.state.pendingBattle)location.href='battle.html';else{view='school';render()}return; }
 if (b.dataset.do==='new-company') { startCreation(); return; }
 if (b.dataset.do==='restore-previous') { restorePrevious(); return; }
 if (b.dataset.do==='settings') { extras.system(); return; }
@@ -220,7 +222,7 @@ function activateCompany(replacement, rememberCurrent=true) {
  }
  hasSave=false;
  if(replacement.state.pendingBattle)location.href='battle.html';
- else {history.replaceState(null,'','index.html#map');location.reload();}
+ else {history.replaceState(null,'','index.html#school');location.reload();}
 }
 
 function restorePrevious() {
