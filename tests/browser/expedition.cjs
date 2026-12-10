@@ -59,6 +59,7 @@ async function run(){
    await nav('contracts');
    await p.locator('[data-world-action=accept][data-id=guild-blade]').click();
    await p.locator('[data-world-action=duel][data-id=guild-blade]').click();
+   assert.equal(await p.locator('#modal .arena-enemy-portrait canvas').evaluate(node=>new DOMMatrix(getComputedStyle(node).transform).a),-1);
    await button('Начать поединок').click();
    await p.waitForURL('**/battle.html');
    await p.locator('#battle-controls').waitFor({timeout:30000});

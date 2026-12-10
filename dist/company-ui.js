@@ -1,4 +1,4 @@
-import {fighterVitals} from './fighter-ui.js';
+import {fighterHealth,fighterVitals} from './fighter-ui.js?v=arena1';
 import {armoryIcon} from './armory-icons.js';
 import {BACKGROUNDS} from './recruits.js?v=expedition1';
 import {ARENAS} from './journey.js?v=expedition1';
@@ -50,17 +50,26 @@ export function creatorView({draft, preview, portrait, faces}) {
   </section>`;
 }
 
-export function rosterPicker({school, selected, portrait}) {
-  return `<div class="roster-picker" role="group" aria-label="Выбрать бойца">${school.state.roster.map((member,index) => {
+export function rosterPicker({school, selected, portrait, showCondition=false}) {
+  return `<div class="roster-picker${showCondition?' arena-roster':''}" role="group" aria-label="Выбрать бойца">${school.state.roster.map((member,index) => {
     const commander = index === 0;
     const role = ROLES[member.role];
     const status = school.status(member);
+    const {hp,maxHp} = fighterHealth(school,member);
+    const condition = showCondition?`<span class="arena-roster-data">
+      <small>${escapeText(role)} · Ур. ${member.level}</small>
+      <small>Сила ${member.stats.strength} · Техника ${member.stats.technique}</small>
+      <small>Здоровье ${hp}/${maxHp}</small>
+      <progress value="${hp}" max="${maxHp}" aria-label="Здоровье"></progress>
+      <small class="arena-roster-status" data-ready="${school.available(member)}">${escapeText(status)}</small>
+    </span>`:'';
     return `<button type="button" class="roster-choice" data-select="${escapeText(member.id)}"
-      aria-pressed="${member.id===selected}" aria-label="${escapeText([member.name,commander?'Командир':null,role,status].filter(Boolean).join(' · '))}">
+      aria-pressed="${member.id===selected}" aria-label="${escapeText([member.name,commander?'Командир':null,role,status,showCondition?'Здоровье '+hp+'/'+maxHp:null].filter(Boolean).join(' · '))}">
       <span class="roster-face ${member.role}" aria-hidden="true">${portrait(member)}
         <img class="roster-emblem" src="assets/ui/${commander?'fame':member.role==='murmillo'?'guard':'attack'}.svg" alt="">
       </span>
       <strong>${escapeText(member.name)}</strong>
+      ${condition}
     </button>`;
   }).join('')}</div>`;
 }

@@ -1,11 +1,11 @@
-import {fighterVitals,STAT_HELP} from './fighter-ui.js';
+import {fighterVitals,STAT_HELP} from './fighter-ui.js?v=arena1';
 import {BRANCH_TALENTS,PERK_PATHS} from './perk-branches.js';
 import {STAT_NAMES,ROLES} from './school.js?v=expedition1';
 import {BACKGROUNDS} from './recruits.js?v=expedition1';
 import {TRAITS,TALENTS,ALL_TALENTS} from './progression.js?v=expedition1';
 import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=expedition1';
-import {perkStatus} from './interface-extras.js?v=interaction1';
-import {escapeText as e} from './company-ui.js?v=portraits1';
+import {perkStatus} from './interface-extras.js?v=arena1';
+import {escapeText as e} from './company-ui.js?v=arena1';
 import {armoryIcon,slotIcon} from './armory-icons.js';
 
 const labelSlot = (fighter,slot) => slot==='offhand' ?

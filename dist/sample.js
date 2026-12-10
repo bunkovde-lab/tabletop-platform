@@ -1,19 +1,20 @@
+import {arenaOffers,opponentPortrait,opponentSummary} from './arena-ui.js';
 import {upgradePickers} from './pickers.js';
 import {contractBoard,expeditionCamp,regionalStanding} from './expedition-ui.js';
 import {WORLD_POINTS} from './world-map-data.js?v=expedition1';
 import {library} from './animation/library.js?v=classic-armory';
-import {heroView} from './hero-ui.js?v=portraits1';
+import {heroView} from './hero-ui.js?v=arena1';
 import {armoryIcon as art} from './armory-icons.js';
 import {preparePreviews,drawPreview,drawPortrait} from './animation/canvas-preview.js?v=portraits1';
 import {MUTATIONS} from './asset-standard.js?v=1.1.1-r2';
 import {equipmentVisuals} from './visual-loadout.js?v=classic-armory';
-import {installExtras} from './interface-extras.js?v=interaction1';
-import {School,SAVE_KEY,CONTRACTS,ROLES} from './school.js?v=expedition1';
+import {installExtras} from './interface-extras.js?v=arena1';
+import {School,SAVE_KEY} from './school.js?v=expedition1';
 import {SLOTS} from './shop.js?v=expedition1';
 import {campaignMapView,routeStatus} from './campaign-map.js?v=expedition1';
 import {settlementView} from './settlement-ui.js?v=expedition1';
 import {MANUALS} from './company-knowledge.js';
-import {campView, companyView, creatorView, escapeText, journalView, menuView, rosterPicker} from './company-ui.js?v=portraits1';
+import {campView, companyView, creatorView, escapeText, journalView, menuView, rosterPicker} from './company-ui.js?v=arena1';
 const $=id=>document.getElementById(id),e=escapeText;
 const sectionsToggle = $('sections-toggle');
 const secondarySections = $('secondary-sections');
@@ -91,7 +92,7 @@ if(view==='journal')html=journalView(school)+'<div class="alpha-page">'+regional
 if(view==='contracts')html=selectBar()+contractBoard(school);
 if(view==='gear')html=heroView({school,fighter:f,canvas,selectBar,tab:heroTab,trader,category,quality,availableOnly,compatibleOnly});
 if(view==='arena'&&!WORLD_POINTS[school.worldPosition()].arena)html='<section class="alpha-page"><h1>Полевая стоянка</h1><p>Афиша открывается на Рельмской арене, Соляном причале и Чёрном перевале.</p><button data-do="contracts">Поручения</button> <button data-do="settlement-map">На карту</button></section>';
-else if(view==='arena')html=selectBar()+extras.arenaTools()+`<div class="contracts">${CONTRACTS.filter(c=>c.description).map(c=>{const o=school.offer(c.id);return `<button class="contract" data-contract="${c.id}">${portrait(o.opponent)}<h2>${e(c.name)}</h2><p>${e(o.opponent.name)} · ${e(ROLES[o.opponent.role])}</p><p>Гонорар ${o.appearance} · победа +${o.prize} · взнос ${o.fee}</p><small>${e(c.tag)} · ${['Без риска травм','Обычный риск травмы','Высокий риск травмы'][c.danger]} · ${o.used?'Сыграно сегодня':o.locked?'Нужно славы '+c.requiredFame:'Доступно'}</small></button>`}).join('')}</div>`;
+else if(view==='arena')html=extras.arenaTools()+rosterPicker({school,selected:f.id,portrait,showCondition:true})+arenaOffers(school,portrait);
 $('screen').innerHTML=html;upgradePickers($('screen'));$('screen').dataset.view=view;renderedKey=key;const mapViewport=document.querySelector('.campaign-map-viewport');if(mapViewport){
  const stage=mapViewport.querySelector('.campaign-map-stage'),pin=stage.querySelector('[aria-pressed="true"]');
  if(mapScroll)mapViewport.scrollTo(...mapScroll);else centerMapPin(mapViewport,pin);
@@ -171,7 +172,10 @@ function runWorldAction(action,id,fighter){
  try{
   if(action==='duel'){
    const prep=school.prepareWorldDuel(fighter.id,id);
-   modal(prep.offer.name,'<p>'+e(prep.offer.description)+'</p><p>'+e(prep.offer.opponent.name)+' · награда за победу '+prep.offer.prize+' ден.</p>',
+   modal(prep.offer.name,`<p>${e(prep.offer.description)}</p>
+    <div class="arena-offer-opponent"><div class="arena-opponent-data">${opponentSummary(prep.offer)}</div>
+     ${opponentPortrait(prep.offer.opponent,portrait)}</div>
+    <p>Награда за победу ${prep.offer.prize} ден.</p>`,
     [['Начать поединок',()=>{school.begin(fighter.id,'duel',0,id);save();location.href='battle.html'}]]);
    return;
   }

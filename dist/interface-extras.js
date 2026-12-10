@@ -1,4 +1,5 @@
-import {fighterVitals} from './fighter-ui.js';
+import {fighterVitals} from './fighter-ui.js?v=arena1';
+import {opponentPortrait,opponentSummary} from './arena-ui.js';
 import {branchRequirement} from './perk-branches.js';
 import {armoryIcon} from './armory-icons.js';
 import {SLOTS,itemSpec,effectsText} from './shop.js?v=interaction1';
@@ -23,16 +24,14 @@ function prepare(id, f=fighter(), stake=0){
  const stakeOptions=['practice','cup'].includes(id)?'':`<label class="duel-choice">Ставка на победу
   <select id="arena-stake">${[0,25,50,100].map(n=>`<option value="${n}"${n===stake?' selected':''}${n&&n+o.fee>s.state.gold?' disabled':''}>${n?n+' ден. · выплата '+(n*2)+' ден.':'Без ставки'}</option>`).join('')}</select></label>`;
  const fighters=`<label class="duel-choice">Боец компании
-   <select id="arena-fighter">${s.state.roster.map(g=>`<option value="${e(g.id)}" data-help="${e(s.status(g))}"${g.id===f.id?' selected':''}>${e(g.name)}</option>`).join('')}</select></label>`;
+   <select id="arena-fighter">${s.state.roster.map(g=>`<option value="${e(g.id)}" data-help="${e(s.status(g))} · Здоровье ${Math.ceil(g.hp)}/${s.maxHp(g)}"${g.id===f.id?' selected':''}>${e(g.name)}</option>`).join('')}</select></label>`;
  const payouts=[['Гонорар',o.appearance],['Премия за победу',o.prize],['Взнос',o.fee]];
  open(o.name,`<div class="duel-prep">
   <p class="duel-arena"><img src="assets/campaign-ui/icon-arena.webp" alt="">${e(o.arenaName)}</p>
   ${fighters}
   <p class="duel-readiness${ready?' ready':''}">${e(reason)}</p>
-  <div class="duel-pair">
-    <figure>${canvas(f)}<figcaption><small>Твой боец</small><strong>${e(f.name)}</strong></figcaption></figure>
-    <figure>${canvas(o.opponent)}<figcaption><small>Соперник</small><strong>${e(o.opponent.name)}</strong></figcaption></figure>
-  </div>
+  <figure class="duel-enemy"><figcaption class="arena-opponent-data">${opponentSummary(o)}</figcaption>
+    ${opponentPortrait(o.opponent,canvas)}</figure>
   ${fighterVitals(s,f)}
   <dl class="duel-terms">${payouts.map(([label,value])=>`<div><dt>${label}</dt><dd>${value} ден.</dd></div>`).join('')}</dl>
   ${stakeOptions}<p class="alpha-muted">При сдаче выплаты за бой сгорают.</p>
