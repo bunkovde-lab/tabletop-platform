@@ -5,7 +5,7 @@
 | Система | Что доступно | Где продолжать |
 | --- | --- | --- |
 | Убежище | Состав, подготовка, лечение, инвентарь, торговец, навыки и обучение | `dist/sample.js`, `dist/school.js` |
-| Кампания | Художественная карта, шесть точек, трассированные дороги, региональные площадки, проверка доступности и стоимости поездок | [UI-004](docs/folmer/UI-004.md), `dist/campaign-map.js`, `dist/journey.js` |
+| Кампания | Художественная карта, шесть точек, трассированные дороги, региональные площадки, проверка доступности и стоимости поездок, поселения и заведения | [UI-004](docs/folmer/UI-004.md), [UI-005](docs/folmer/UI-005.md), `dist/campaign-map.js`, `dist/journey.js` |
 | Арена | Бой на Phaser, тактические приказы, анатомические зоны, износ, мутации и восстановление боя из контрольной точки | `dist/game.js`, `dist/folmer-combat.js`, `dist/school.js` |
 | Модульные бойцы | Два стартовых тела в базовой одежде, классический боец, шесть лиц, два комплекта с независимыми слотами в лаборатории, оружие и щит | [ARENA_BASELINES.md](docs/anim-001/ARENA_BASELINES.md), [ART_STANDARD.md](ART_STANDARD.md) |
 | Публикация | GitHub Actions проверяет исходники и собирает GitHub Pages из `dist/` | [Играть](https://bunkovde-lab.github.io/tabletop-platform/), [лаборатория](https://bunkovde-lab.github.io/tabletop-platform/rig-lab.html), [Actions](https://github.com/bunkovde-lab/tabletop-platform/actions) |

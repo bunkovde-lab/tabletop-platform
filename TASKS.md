@@ -3,6 +3,7 @@
 | Задача | Статус | Результат или условие завершения |
 | --- | --- | --- |
 | UI-003 и UI-004 | В `main` | Карта, графика и трассировка дорог из PR [#6](https://github.com/bunkovde-lab/tabletop-platform/pull/6) и [#8](https://github.com/bunkovde-lab/tabletop-platform/pull/8) |
+| UI-005 | В `main` | Три поселения и действующие заведения, [PR #12](https://github.com/bunkovde-lab/tabletop-platform/pull/12) |
 | ANIM-001.2 | В `main` | Раздельная ближняя и дальняя анатомия, стартовые бойцы, мутации, [PR #7](https://github.com/bunkovde-lab/tabletop-platform/pull/7) |
 | Классический рефит | В `main` | Броня и вертикальный щит, [PR #9](https://github.com/bunkovde-lab/tabletop-platform/pull/9) |
 | TECH-RECOVERY-001 | Техническая часть проверена | [Аудит, сценарии, материалы](docs/recovery/TECH-RECOVERY-001.md). Художественные замечания вынесены в очередь ниже |

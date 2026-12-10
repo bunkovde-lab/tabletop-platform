@@ -11,6 +11,7 @@
 
 | PR | Коммит в `main` | Изменение |
 | --- | --- | --- |
+| [#12](https://github.com/bunkovde-lab/tabletop-platform/pull/12) | `b640074` | Три поселения и действующие заведения UI-005 |
 | [#9](https://github.com/bunkovde-lab/tabletop-platform/pull/9) | `d03ce4c` | Классический боец, анатомия, посадка брони, вертикальный щит |
 | [#8](https://github.com/bunkovde-lab/tabletop-platform/pull/8) | `e88f589` | Художественная карта и трассировка дорог UI-004 |
 | [#7](https://github.com/bunkovde-lab/tabletop-platform/pull/7) | `0023c31` | ANIM-001.2, раздельная анатомия, стартовые бойцы, мутации |
