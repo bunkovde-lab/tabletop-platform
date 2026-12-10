@@ -1,7 +1,7 @@
 import {classicEquipment} from './classic-loadout.js';
 import {library} from './animation/library.js?v=classic-armory';
 import {anatomyResource, findMutation, heldItemTransform, matchesBone, shieldTransform, spriteTransform} from './animation/anatomy.js?v=arena-outfits';
-import {AnimationController} from './animation/controller.js?v=techniques1';
+import {AnimationController} from './animation/controller.js?v=grounded1';
 const SCALE=768/450;
 export class PaintedFighter{
  constructor(scene,key,heavy,side=0,profile={}){
@@ -170,7 +170,18 @@ export class PaintedFighter{
   }
   for(const [id,sp]of Object.entries(this.sprites)){const severity=this.controller.damage[id]||0;if(severity>.1)sp.setTint(0xd3a4a4);else sp.clearTint();}
  }
- layout(f,w,h,s,offset=0){const x=w/2+((f.x??800)-800-offset)*s,y=this.s.arenaFoot??Math.min(h*.79,h-150);this.rootScale=s/SCALE;this.root.setPosition(x,y+this.controller.dropY*this.rootScale).setRotation(this.controller.roll*(this.side===0?1:-1)).setScale(this.side===0?this.rootScale:-this.rootScale,this.rootScale);this.shadow.setPosition(x,y+3*s).setScale(s);}
+ layout(f,w,h,s,offset=0){
+  const x=w/2+((f.x??800)-800-offset)*s,y=this.s.arenaFoot??Math.min(h*.79,h-150);
+  this.rootScale=s/SCALE;
+  this.floorY=y;
+  this.shadow.setPosition(x,y+3*s).setScale(s);
+  this.placeRoot();
+ }
+ placeRoot(){
+  const sign=this.side===0?1:-1,scale=this.rootScale;
+  this.root.setPosition(this.shadow.x+this.controller.groundX*scale*sign,this.floorY+this.controller.dropY*scale)
+   .setRotation(this.controller.roll*sign).setScale(scale*sign,scale);
+ }
  socketWorld(name,out={}){const p=this.controller.socket(name);const a=this.controller.roll,c=Math.cos(a),s=Math.sin(a),x=p.x*c-p.y*s,y=p.x*s+p.y*c;out.x=this.root.x+x*this.rootScale*(this.side===0?1:-1);out.y=this.root.y+y*this.rootScale;out.angle=p.angle;return out;}
  reset(){this.controller.event=null;this.controller.fallTime=0;}
  destroy(){if(this.dead)return;this.dead=true;this.root.destroy();this.shadow.destroy();}

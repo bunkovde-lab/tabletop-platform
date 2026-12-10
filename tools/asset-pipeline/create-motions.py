@@ -3,6 +3,8 @@ import json
 r=Path(__file__).resolve().parents[2]/'dist/assets/animations'
 def pose(px=0,py=0,lean=0,rx=120,ry=-495,lx=84,ly=-490,wa=.45,head=0):return {'pelvisX':px,'pelvisY':py,'lean':lean,'rightX':rx,'rightY':ry,'leftX':lx,'leftY':ly,'weaponAngle':wa,'headTilt':head}
 base=pose();motions={}
+def floor_pose(roll=0, rear_x=0, rear_lift=0, front_x=0, front_lift=0, **kwargs):
+ return dict(pose(**kwargs), rootRoll=roll, rearX=rear_x, rearLift=rear_lift, frontX=front_x, frontLift=front_lift)
 def add(id,name,seconds,keys,loop=False,attack=False):
  motions[id]={'id':id,'name':name,'duration':seconds,'loop':loop,'blend':.10 if attack else .14,'attack':attack,'phases':{'windup':[0,.36],'active':[.36,.60],'recovery':[.60,1]} if attack else {},'contact':.48 if attack else None,'keys':[{'t':t,**p} for t,p in keys]}
 add('idle','Стойка и дыхание',3.2,[(0,base),(.25,pose(py=-1.5,lean=-.008,ry=-496)),(.5,pose(py=-2.5,lean=0,ry=-498,ly=-492)),(.75,pose(py=-1)),(1,base)],True)
@@ -21,13 +23,53 @@ add('parry','Парирование',.6,[(0,base),(.18,pose(py=4,rx=148,ry=-595,
 add('dodge','Уклонение',.72,[(0,base),(.16,pose(px=-5,py=9,lean=-.07)),(.4,pose(px=-22,py=38,lean=-.26,rx=88,ry=-480,lx=90,ly=-478,head=.04)),(.58,pose(px=-20,py=31,lean=-.23,rx=89,ry=-485,head=.03)),(.8,pose(px=-8,py=13,lean=-.1)),(1,base)])
 add('hurt','Реакция на попадание',.6,[(0,base),(.12,pose(px=-13,py=9,lean=-.19,rx=94,ry=-480,lx=79,ly=-483,head=.06)),(.25,pose(px=-18,py=15,lean=-.23,rx=86,ry=-473,lx=77,ly=-479,head=.07)),(.55,pose(px=-10,py=10,lean=-.1)),(.8,pose(px=-3,py=3,lean=-.02)),(1,base)])
 add('stagger','Потеря равновесия',1.15,[(0,base),(.16,pose(px=-14,py=13,lean=-.12,rx=74,ry=-460,lx=55,ly=-470)),(.36,pose(px=-28,py=35,lean=-.3,rx=41,ry=-444,lx=45,ly=-450,head=.1)),(.6,pose(px=-18,py=26,lean=-.17,rx=82,ry=-466)),(.82,pose(px=-6,py=10,lean=-.06)),(1,base)])
-add('fall','Падение и поражение',1.45,[(0,base),(.17,pose(px=-13,py=14,lean=-.1,rx=83,ry=-467)),(.36,pose(px=-22,py=35,lean=-.24,rx=50,ry=-438,lx=41,ly=-446)),(.62,pose(px=-12,py=26,lean=-.2,rx=46,ry=-411,lx=35,ly=-425)),(1,pose(px=-6,py=8,lean=-.15,rx=30,ry=-380,lx=15,ly=-390))])
-add('shield_bash','Удар щитом',.8,[(0,base),(.25,pose(px=-14,py=9,lx=36,ly=-460)),(.48,pose(px=30,py=12,lean=.12,rx=96,lx=240,ly=-487)),(.65,pose(px=18,py=10,lx=187)),(1,base)],attack=True)
-add('mace_crush','Дробящий удар',1.25,[(0,base),(.30,pose(px=-16,py=12,lean=-.14,rx=35,ry=-650,wa=-.8)),(.48,pose(px=27,py=13,lean=.16,rx=270,ry=-468,wa=1.28)),(.65,pose(py=22,rx=180,ry=-427,wa=1.9)),(1,base)],attack=True)
-add('spear_drive','Толчок копьём',1.06,[(0,base),(.25,pose(px=-17,py=10,rx=64,wa=1.2)),(.48,pose(px=37,py=20,lean=.16,rx=302,ry=-485,wa=1.55)),(.62,pose(px=24,py=24,rx=246,ry=-473,wa=1.52)),(1,base)],attack=True)
-add('stun_buckle','Оглушение и восстановление',.8,[(0,base),(.18,pose(px=-18,lean=-.21,head=-.23,rx=80)),(.43,pose(px=-27,py=33,lean=-.24,head=.16,rx=61,ry=-443,lx=44,ly=-450)),(.75,pose(py=18,head=.1)),(1,base)])
-add('push_recoil','Отталкивание',.55,[(0,base),(.24,pose(px=-21,py=15,lean=-.23,rx=90,lx=57)),(.56,pose(px=-28,py=24,lean=-.12,rx=81,lx=54)),(1,base)])
-add('trip_recover','Падение и подъём',1.15,[(0,base),(.25,pose(px=-15,py=22,lean=-.26,rx=65,lx=44)),(.5,pose(px=-5,py=35,lean=-.25,ry=-421,ly=-428)),(.8,pose(py=34,lean=.12,rx=95)),(1,base)])
+add('fall','Падение и поражение',1.45,[
+ (0,floor_pose()),
+ (.12,floor_pose(px=-12,py=24,lean=-.12,rx=96,lx=55)),
+ (.28,floor_pose(-.29,-26,0,-6,34,px=-29,py=55,lean=.02,rx=104,ry=-454,lx=48,ly=-462)),
+ (.48,floor_pose(-1.41,-12,8,-34,70,px=-61,py=70,lean=.02,rx=109,ry=-449,lx=56,ly=-456)),
+ (.59,floor_pose(-1.54,-37,0,-131,33,px=-68,py=59,lean=-.04,rx=86,ry=-445,lx=80,ly=-449)),
+ (1,floor_pose(-1.54,-37,0,-131,33,px=-68,py=59,lean=-.04,rx=86,ry=-445,lx=80,ly=-449))])
+add('shield_bash','Удар щитом',.8,[
+ (0,base),(.25,pose(px=-14,py=11,lean=-.10,lx=38,ly=-468)),
+ (.39,pose(px=3,py=13,lean=.02,rx=103,lx=127,ly=-486)),
+ (.48,pose(px=30,py=15,lean=.15,rx=89,lx=240,ly=-487)),
+ (.57,pose(px=33,py=18,lean=.16,rx=86,lx=225,ly=-480)),
+ (.75,pose(px=12,py=11,lean=.05,rx=103,lx=129,ly=-469)),(1,base)],attack=True)
+add('mace_crush','Дробящий удар',1.25,[
+ (0,base),(.30,pose(px=-16,py=12,lean=-.14,rx=35,ry=-650,wa=-.8)),
+ (.42,pose(px=6,py=13,lean=.04,rx=174,ry=-590,wa=.58)),
+ (.48,pose(px=27,py=17,lean=.16,rx=270,ry=-468,wa=1.28)),
+ (.59,pose(px=30,py=25,lean=.20,rx=247,ry=-411,wa=2.02)),
+ (.79,pose(px=9,py=14,lean=.05,rx=173,ry=-456,wa=1.24)),(1,base)],attack=True)
+add('spear_drive','Толчок копьём',1.06,[
+ (0,base),(.25,pose(px=-17,py=13,lean=-.07,rx=64,wa=1.2)),
+ (.39,pose(px=7,py=18,lean=.04,rx=172,ry=-492,wa=1.42)),
+ (.48,pose(px=37,py=20,lean=.16,rx=302,ry=-485,wa=1.55)),
+ (.59,pose(px=36,py=24,lean=.15,rx=284,ry=-483,wa=1.54)),
+ (.77,pose(px=14,py=14,lean=.06,rx=180,ry=-489,wa=1.28)),(1,base)],attack=True)
+add('stun_buckle','Оглушение и восстановление',.8,[
+ (0,base),(.12,pose(px=-14,py=11,lean=-.2,head=-.16,rx=90)),
+ (.38,pose(px=-20,py=37,lean=-.17,head=.12,rx=65,ry=-445,lx=54,ly=-454)),
+ (.62,pose(px=-9,py=30,lean=.08,head=.11,rx=82,ry=-468,lx=66,ly=-471)),
+ (.82,pose(px=-3,py=12,lean=.04,head=.04)),(1,base)])
+add('push_recoil','Отталкивание',.32,[
+ (0,base),
+ (.19,pose(px=-15,py=9,lean=-.17,rx=91,lx=62)),
+ (.46,pose(px=-19,py=20,lean=-.14,rx=82,lx=58)),
+ (.69,pose(px=-9,py=23,lean=.07,rx=91,lx=67)),
+ (1,base)])
+add('trip_recover','Падение и подъём',1.15,[
+ (0,floor_pose()),
+ (.12,floor_pose(-.15,-16,0,-7,38,px=-18,py=30,lean=-.11,rx=79,lx=55)),
+ (.32,floor_pose(-1.36,-4,10,-48,115,px=-52,py=79,lean=.02,rx=104,ry=-457,lx=66,ly=-460)),
+ (.47,floor_pose(-1.36,-4,10,-48,115,px=-52,py=79,lean=.02,rx=104,ry=-457,lx=66,ly=-460)),
+ (.67,floor_pose(-.54,-8,0,-38,49,px=-34,py=93,lean=.40,rx=134,ry=-422,lx=101,ly=-435)),
+ (.84,floor_pose(-.09,-11,0,-14,16,px=-17,py=56,lean=.2,rx=116,ry=-467,lx=94,ly=-470)),
+ (1,floor_pose())])
+
+for reaction in ('fall', 'trip_recover', 'push_recoil', 'stun_buckle'):
+ motions[reaction]['blend']=.055
 
 profiles={
  'sword':{'name':'Одноручный меч','mainHand':'r','twoHanded':False,'motions':['horizontal','vertical','thrust'],'inertia':18,'amplitude':1,'windup':1,'recovery':1,'grip':[0,0],'secondaryGrip':[0,52],'contact':[0,-240]},

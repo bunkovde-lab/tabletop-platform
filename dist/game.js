@@ -8,7 +8,7 @@ import {INJURY_LABELS} from './battle-consequences.js?v=expedition1';
 import {escapeText} from './company-ui.js?v=expedition1';
 import {EffectPool} from './animation/effect-pool.js?v=1.1.1-r2';
 import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames} from './animation/library.js?v=classic-armory';
-import {PaintedFighter} from './folmer-rig.js?v=techniques1';
+import {PaintedFighter} from './folmer-rig.js?v=grounded1';
 import {mutationParts} from './asset-standard.js?v=1.1.1-r2';
 import {installBattleUI} from './folmer-ui.js?v=mobile2';
 import {RIG_ART} from './visual-loadout.js?v=classic-armory';
@@ -104,8 +104,9 @@ class ArenaScene extends Phaser.Scene {
     const [first,second]=duel.fighters;
     const left=Math.min(first.x,second.x),right=Math.max(first.x,second.x);
     const margin=Math.min(w*.045,35);
-    const reach=first.down||second.down||first.trip||second.trip?460:220;
-    // Reserve space for the silhouette beyond each simulation position.
+    const tilt=Math.max(...this.fighters.map(fighter=>Math.abs(fighter.controller.roll)));
+    // Widen the frame with the rolling silhouette so the camera follows the fall.
+    const reach=mix(220,460,ease(clamp(tilt/1.2,0,1)));
     this.fit=Math.min(this.stageFit,(w-2*margin)/(right-left+2*reach));
     const available=(w/2-margin)/this.fit-reach;
     const target=((left+right)/2-800)*.65;
