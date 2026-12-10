@@ -198,8 +198,10 @@ async function main() {
         localStorage.setItem(SAVE_KEY,JSON.stringify(school.export()));
       });
       await game.reload();
+      await game.locator('#screen[data-view=school] canvas').first().waitFor();
       const settlement=game.locator('footer [data-view=settlement]');
       await settlement.click();
+      await game.locator('.settlement-screen').waitFor();
       assert.equal(await game.locator('.settlement-service').count(),8);
       await game.locator('.settlement-service[data-do=settlement-market]').click();
       assert.equal(await game.locator('#fighter-face').inputValue(),'face_merek');
