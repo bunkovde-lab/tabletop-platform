@@ -210,12 +210,12 @@ async function main() {
       const settlement=game.locator('footer [data-view=settlement]');
       await settlement.click();
       await game.locator('.settlement-screen').waitFor();
-      assert.equal(await game.locator('.settlement-service').count(),9);
-      await game.locator('.settlement-service[data-do=settlement-market]').click();
+      assert.equal(await game.locator('.local-pin').count(),9);
+      await game.locator('.local-pin[data-do=settlement-market]').click();
       assert.equal(await game.locator('#fighter-face').count(),0);
       assert.equal(await game.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')).roster[0].headVariant),'face_merek');
       await settlement.click();
-      await game.locator('.settlement-service[data-do=arena]').click();
+      await game.locator('.local-pin[data-do=arena]').click();
       await game.locator('button[data-contract=practice]').click();
       await game.locator('#actions').getByRole('button',{name:'Начать бой'}).click();
       await game.waitForURL('**/battle.html');

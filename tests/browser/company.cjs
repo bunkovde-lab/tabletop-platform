@@ -71,7 +71,7 @@ async function run() {
       await checkWidth();
       await openSection('settlement');
       await screen('settlement').waitFor();
-      await page.locator('.settlement-service[data-do="settlement-market"]').click();
+      await page.locator('.local-pin[data-do="settlement-market"]').click();
       await page.locator('button[data-item="sword-1"][data-quality="common"]').click();
       await page.getByRole('button',{name:/Купить и надеть/}).click();
       assert.ok((await readSave()).roster[0].equipment.weapon);
@@ -81,7 +81,7 @@ async function run() {
         continue;
       }
       await openSection('settlement');
-      await page.locator('.settlement-service[data-do="arena"]').click();
+      await page.locator('.local-pin[data-do="arena"]').click();
       await page.locator('[data-contract="practice"]').click();
       await button('Начать бой').click();
       await page.waitForURL('**/battle.html');

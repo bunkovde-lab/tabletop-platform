@@ -1,5 +1,5 @@
 /* UI-005: settlement hub, existing generated Folmer art, live controls. */
-.settlement-screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,24%);grid-template-areas:"land roster" "services roster";gap:10px;padding:10px;min-height:100%;color:var(--campaign-text)}
+.settlement-screen{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"land" "services";align-content:start;gap:10px;padding:10px;max-width:1000px;margin:0 auto;color:var(--campaign-text)}
 .settlement-landscape{grid-area:land;position:relative;min-height:clamp(230px,38vh,430px);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;background:linear-gradient(180deg,#100c0980,transparent 38%,#110d0beb 100%),var(--settlement-art) center 47%/cover no-repeat;border:1px solid var(--campaign-edge);box-shadow:inset 0 0 0 3px #201611,inset 0 0 0 4px #62482f}
 .settlement-top{display:flex;align-items:center;justify-content:space-between;padding:12px;gap:12px;color:#fff1d6;text-shadow:0 1px 4px #000}
 .settlement-heading{padding:14px 20px 18px;max-width:720px;text-shadow:0 2px 5px #000}
@@ -7,26 +7,13 @@
 .settlement-heading h1{font-size:clamp(28px,4vw,48px);line-height:1.1;color:#f4d89f;margin:5px 0}
 .settlement-heading p{max-width:58ch;margin:6px 0;color:#f3e5cf;font-size:clamp(13px,1.2vw,16px)}
 .settlement-status{font-size:13px;color:#d5b98a}
-.settlement-services,.settlement-roster{padding:14px;border:1px solid var(--campaign-edge);background:linear-gradient(#171310d9,#20170fd9),url(assets/campaign-ui/leather.webp) center/280px;box-shadow:inset 0 0 0 3px #201611,inset 0 0 0 4px #62482f}
-.settlement-services{grid-area:services}.settlement-roster{grid-area:roster;display:flex;flex-direction:column;gap:8px}
+.settlement-services{padding:14px;border:1px solid var(--campaign-edge);background:linear-gradient(#171310d9,#20170fd9),url(assets/campaign-ui/leather.webp) center/280px;box-shadow:inset 0 0 0 3px #201611,inset 0 0 0 4px #62482f}
+.settlement-services{grid-area:services}
 .settlement-screen h2{font-family:Folmer,Georgia,serif;color:var(--campaign-gold);margin:0;font-size:22px}
 .settlement-service-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.settlement-service-heading small,.settlement-roster p{color:var(--campaign-muted);font-size:13px;margin:0}
-.settlement-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-body:has(#screen) .settlement-screen button.settlement-service,body:has(#screen) .settlement-screen button.settlement-fighter{border:1px solid #826343!important;border-image:none!important;background:linear-gradient(#211910d9,#1c130feb),url(assets/campaign-ui/leather.webp) center/230px!important;box-shadow:none!important;display:flex;align-items:center;gap:10px;min-height:86px;padding:10px;text-align:left;justify-content:flex-start;min-width:0}
-.settlement-service strong,.settlement-fighter strong{font-family:Folmer,Georgia,serif;font-size:clamp(15px,1.5vw,20px);color:#f0d29e;display:block}
-.settlement-service p{font-size:13px;line-height:1.4;margin:3px 0;color:#e2d6c2}
-.settlement-service small,.settlement-fighter small{font-size:12px;color:#cbb38c;display:block;line-height:1.4}
-.settlement-service-icon{flex:none;width:44px;height:44px;display:grid;place-items:center}
-.settlement-service-icon img,.settlement-economy img,.settlement-action img{width:36px;height:36px;object-fit:contain}
-.settlement-chevron{margin-left:auto;color:#bd955d;font-size:26px}
+.settlement-service-heading small{color:var(--campaign-muted);font-size:13px;margin:0}
 body:has(#screen) .settlement-screen button:hover{filter:brightness(1.14)}
 body:has(#screen) .settlement-screen button.settlement-action{background:transparent url(assets/campaign-ui/button.webp) center/100% 100% no-repeat!important;border:0!important;border-image:none!important;padding:6px 12px;min-height:48px}
-.settlement-portrait{width:54px;height:76px;flex:none;padding:4px;background:url(assets/campaign-ui/portrait-frame.webp) center/100% 100% no-repeat}
-.settlement-portrait canvas{width:100%;height:100%;object-fit:contain}
-.settlement-fighter>div:last-child{min-width:0;overflow-wrap:anywhere}
-body:has(#screen) .settlement-screen button.settlement-fighter[aria-pressed=true]{outline:2px solid #d4ae6a!important;outline-offset:-2px}
-.settlement-economy{display:flex;align-items:center;gap:8px;border-top:1px solid #745838;padding:9px 0;color:#c2b19a;font-size:13px}
-.settlement-economy strong{display:block;color:#e7c78e}
-@media(max-width:900px){.settlement-screen{grid-template-columns:minmax(0,1fr);grid-template-areas:"land" "services" "roster"}.settlement-landscape{min-height:280px}.settlement-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.settlement-roster h2,.settlement-roster p{grid-column:1/-1}}
-@media(max-width:560px){.settlement-screen{padding:6px;gap:6px}.settlement-service-grid,.settlement-roster{grid-template-columns:minmax(0,1fr)}.settlement-landscape{min-height:275px}.settlement-heading{padding:12px}.settlement-services,.settlement-roster{padding:9px}.settlement-service-icon{width:36px;height:36px}}
+
+.settlement-action img{width:24px;height:24px;object-fit:contain}
+@media(max-width:560px){.settlement-screen{padding:6px;gap:6px}.settlement-landscape{min-height:210px}.settlement-top{padding:8px;gap:6px}.settlement-heading{padding:10px 12px}.settlement-services{padding:8px}.settlement-service-heading{margin-bottom:8px}}

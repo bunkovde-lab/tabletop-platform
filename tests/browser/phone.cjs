@@ -48,7 +48,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=day-nav1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=local-map2',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -70,6 +70,8 @@ async function run() {
 
       await navigate('settlement');
       assert.equal(await page.locator('.local-plan').count(),1);
+      assert.equal(await page.locator('.settlement-service-grid,.settlement-roster').count(),0);
+      assert.equal(await page.locator('.local-pin').count(),9);
       assert.equal(await page.locator('header [data-view=journal]').count(),1);
       await navigate('map');
       if (width <= 720) {
@@ -79,7 +81,7 @@ async function run() {
         await page.locator('.phone-enter-town').tap();
         await screen('settlement').waitFor();
       } else await navigate('settlement');
-      await page.locator('.settlement-service[data-extra=council]').tap();
+      await page.locator('.local-pin[data-extra=council]').tap();
       await page.getByRole('heading',{name:'Дела компании',exact:true}).waitFor();
       const color = await page.locator('#modal').evaluate(node=>getComputedStyle(node).backgroundImage);
       assert.match(color,/camp-ui\/panel\.webp/);

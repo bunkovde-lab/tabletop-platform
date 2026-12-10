@@ -94,7 +94,6 @@ body:has(#screen) > footer > button{font-size:clamp(12px,2vw,15px)}
 .local-paths path{stroke:#a58350;stroke-width:2;stroke-dasharray:5 4;fill:none;opacity:.6}
 body:has(#screen) .settlement-screen button.local-pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:68px;padding:4px;background:#241b13 url(assets/camp-ui/button.webp) center/100% 100%;color:#f0d9b1;border:1px solid #96754a;text-align:center;font-size:clamp(11px,1.5vw,15px);line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .local-pin img{width:32px;height:32px;object-fit:contain}
-.local-details{margin-top:14px}
 .campaign-map-heading .local-map-return{min-height:44px;display:flex;margin:5px 0;font-size:13px;padding:5px 10px}
 @media(max-width:360px){.local-plan{gap:4px;padding:4px}.local-pin img{width:26px;height:26px}}
 
