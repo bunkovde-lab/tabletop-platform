@@ -16,3 +16,4 @@
 | Мобильные формы, подготовка и открытый шлем | Проверка интеграции | [Задача #17](https://github.com/bunkovde-lab/tabletop-platform/issues/17), [сценарии](docs/folmer/MOBILE.md) |
 | Компактный отряд и портреты бойцов | Проверка интеграции | [Задача #19](https://github.com/bunkovde-lab/tabletop-platform/issues/19), [сценарии](docs/folmer/MOBILE.md) |
 | Тёмные панели кампании и компактная афиша | Проверка интеграции | [Задача #21](https://github.com/bunkovde-lab/tabletop-platform/issues/21) |
+| Дерево навыков и статусы узлов | Проверка интеграции | [Задача #23](https://github.com/bunkovde-lab/tabletop-platform/issues/23) |

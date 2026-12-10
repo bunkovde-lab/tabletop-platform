@@ -41,7 +41,7 @@ async function run(){
    await nav('gear');
    await p.locator('[data-hero-tab=skills]').click();
    await p.locator('[data-perk=edge-tempo]').click();
-   await p.locator('#modal').getByText('Сначала изучи «Чтение дистанции».').waitFor();
+   await p.locator('#modal').getByText('Изучить «Чтение дистанции»').waitFor();
    await p.locator('#close').click();
    const save=await p.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')));
    assert.equal(save.world.position,'gardens');

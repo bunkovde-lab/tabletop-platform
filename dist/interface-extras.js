@@ -1,18 +1,17 @@
 import {fighterVitals} from './fighter-ui.js?v=arena1';
 import {opponentPortrait,opponentSummary} from './arena-ui.js';
-import {branchRequirement} from './perk-branches.js';
+import {perkDetails} from './perk-ui.js';
 import {armoryIcon} from './armory-icons.js';
 import {SLOTS,itemSpec,effectsText} from './shop.js?v=interaction1';
 import {STAT_NAMES,ROLES,SAVE_KEY} from './school.js?v=expedition1';
-import {ALL_TALENTS as TALENTS,TRAITS,EVENTS} from './progression.js?v=expedition1';
+import {TRAITS,EVENTS} from './progression.js?v=expedition1';
 import {DOCTRINES,SPONSORS} from './legacy.js';
 import {ARENAS} from './journey.js?v=expedition1';
 import {originSummary} from './recruit-ui.js';
 import {comparison} from './shop-ui.js?v=interaction1';
 import {trainingView} from './training-ui.js?v=interaction1';
 const icon=(name)=>`<img class="icon" src="assets/ui/${name}.svg" alt="">`;
-export function perkStatus(s,f,t){if(f.talents.includes(t.id))return {allowed:false,label:'Изучен',state:'learned'};const requirement=branchRequirement(t,f,STAT_NAMES);if(requirement)return{allowed:false,label:requirement,state:'locked'};if(t.role&&t.role!==f.role)return{allowed:false,label:'Нужен класс: '+ROLES[t.role],state:'locked'};if(t.exclusive&&f.talents.includes(t.exclusive))return{allowed:false,label:'Несовместим с «'+TALENTS.find(p=>p.id===t.exclusive).name+'»',state:'locked'};if(f.talents.length<t.tier-1)return{allowed:false,label:'Нужно потратить '+(t.tier-1)+' очк.; потрачено '+f.talents.length,state:'locked'};if(!s.talentPoints(f))return{allowed:false,label:'Нет свободных очков перков',state:'locked'};return{allowed:true,label:'Доступен',state:'available'}}
-export function installExtras(c){const {school:s,$,e,modal,render,fighter,canvas,save,go}=c;let chosen=localStorage.getItem('lanista-selected-perk')||null,growth=[];const button=(name,action,id='',disabled=false)=>`<button data-extra="${action}" data-id="${id}"${action==='growth-stat'?' aria-pressed="'+growth.includes(id)+'"':''}${disabled?' disabled':''}>${name}</button>`;const cards=items=>`<div class="detail-cards">${items.join('')}</div>`;
+export function installExtras(c){const {school:s,$,e,modal,render,fighter,canvas,save,go}=c;let growth=[];const button=(name,action,id='',disabled=false)=>`<button data-extra="${action}" data-id="${id}"${action==='growth-stat'?' aria-pressed="'+growth.includes(id)+'"':''}${disabled?' disabled':''}>${name}</button>`;const cards=items=>`<div class="detail-cards">${items.join('')}</div>`;
 function open(title,body,actions=[]){modal(title,body,actions)}
 function act(fn){try{fn();save();$('modal').close();render()}catch(err){open('Действие недоступно',`<p>${e(err.message)}</p>`)}}
 function prepare(id, f=fighter(), stake=0){
@@ -110,7 +109,19 @@ function event(){const current=s.state.event;if(!current)return open('Событ
 function workshop(){const f=fighter(),cost=s.repairCost(f);open('Мастерская',`<p>Ремонт экипировки ${e(f.name)}: ${cost} ден. После ремонта состояние 100%.</p>`+button('Улучшить мастерскую · '+s.upgradeCost('workshop')+' ден.','upgrade','workshop',s.state.buildings.workshop>=3),[['Ремонтировать',()=>s.repair(f.id),!cost||s.state.gold<cost]])}
 function backup(){const url=URL.createObjectURL(new Blob([JSON.stringify(s.export(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Folmer_day_'+s.state.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function system(){open('Фольмер · настройки',`<p>Вольная компания · альфа. Прогресс хранится в этом браузере.</p><label>Масштаб интерфейса<select id="scale-choice">${[100,115,130].map(n=>`<option value="${n}"${+(localStorage.getItem('lanista-scale-v10')||100)===n?' selected':''}>${n}%</option>`).join('')}</select></label>${button('Скачать сохранение','backup')}${button('История убежища','history')}${button('Как играть','help')}<label class="setting"><input type="checkbox" id="reduce-effects"${localStorage.getItem('lanista-reduce-effects')==='true'?' checked':''}>Уменьшить эффекты боя</label>`);$('scale-choice').onchange=ev=>{localStorage.setItem('lanista-scale-v10',ev.target.value);document.documentElement.style.setProperty('--ui',+ev.target.value/100);let old={};try{old=JSON.parse(localStorage.getItem('lanista-interface-v1')||'{}')}catch{}localStorage.setItem('lanista-interface-v1',JSON.stringify({...old,scale:+ev.target.value}))};$('reduce-effects').onchange=ev=>localStorage.setItem('lanista-reduce-effects',ev.target.checked)}
-function handle(b,f){if(b.dataset.contract){prepare(b.dataset.contract);return true}if(b.dataset.perk){chosen=b.dataset.perk;localStorage.setItem('lanista-selected-perk',chosen);const t=TALENTS.find(x=>x.id===chosen),state=perkStatus(s,f,t);render();open(t.name,`${icon(t.tier%3===0?'attack':t.tier%3===1?'guard':'show')}<p>${e(t.description)}</p><p>Стоимость 1 очко. ${e(state.label)}.</p><p>Требуется потратить ${t.tier-1} очк.; потрачено ${f.talents.length}. ${t.role?'Класс: '+ROLES[t.role]:'Любой класс'}.</p>${t.exclusive?'<p>Несовместим с «'+e(TALENTS.find(x=>x.id===t.exclusive).name)+'».</p>':''}`,[['Изучить',()=>s.learnTalent(f.id,t.id),!state.allowed]]);return true}
+function handle(b,f){
+ if(b.dataset.contract){prepare(b.dataset.contract);return true}
+ if(b.dataset.perk){
+  const detail=perkDetails(s,f,b.dataset.perk);
+  if(!detail)return false;
+  const {perk,state,body}=detail;
+  const actions=state.state==='learned'?[]:[['Изучить · 1 очко',()=>{
+   s.learnTalent(f.id,perk.id);
+   queueMicrotask(()=>document.querySelector(`#screen [data-perk="${perk.id}"]`)?.focus({preventScroll:true}));
+  },!state.allowed]];
+  open(perk.name,body,actions);
+  return true;
+ }
 const a=b.dataset.extra;if(!a)return false;const id=b.dataset.id;if(a==='slot-stock'||a==='slot-market')c.openInventory(id,a==='slot-market');if(a==='recruit')recruit();if(a==='hire')act(()=>{const n=s.hire(id);c.select(n.id)});if(a==='league')league();if(a==='cup')cup();if(a==='journey')go('map');if(a==='council')council();if(a==='event')event();if(a==='workshop')workshop();if(a==='upgrade')act(()=>s.upgrade(id));if(a==='travel')act(()=>s.travel(id));if(a==='league-claim')act(()=>s.claimLeague(+id));if(a==='doctrine')act(()=>s.chooseDoctrine(id));if(a==='doctrine-upgrade')act(()=>s.doctrineUpgrade());if(a==='sponsor')act(()=>s.acceptSponsor(id));if(a==='sponsor-claim')act(()=>s.claimSponsor());if(a==='sponsor-dismiss')act(()=>s.dismissSponsor());if(a==='milestone')act(()=>s.claimMilestone(id));if(a==='growth'){growth=[];growthDialog()}if(a==='growth-stat'){const count=Math.min(3,Object.keys(STAT_NAMES).filter(k=>f.stats[k]<30).length);if(growth.includes(id))growth=growth.filter(x=>x!==id);else if(growth.length<count)growth.push(id);growthDialog()}if(a==='backup')backup();if(a==='history')open('История убежища',s.state.history.map(h=>`<p>День ${h.day} · ${e(h.text)}</p>`).join(''));if(a==='help')open('Как играть','<p>Выбери бойца во дворе. Тренировочный двор назначает обучение, лечебница восстанавливает бойцов, оружейная открывает вещи убежища.</p><p>В снаряжении нажми вещь, прочитай сравнение и подтверди надевание. Торговец доступен рядом с инвентарём.</p><p>В развитии выбирай узлы дерева и читай условия. Изучение всегда отдельным нажатием.</p><p>Ворота открывают контракты, лигу и кубок. Во время автобоя независимо выбирай цель ударов, стиль и темп. Кровь, магия и мутации настраиваются в убежище и срабатывают автоматически. Сдача сохраняет бойца, но не даёт наград. Следующий день завершает лечение/обучение и списывает содержание.</p>');return true}
 $('content').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.item)item(b,fighter(),armoryIcon);else handle(b,fighter())});
 let oldPreferences={};try{oldPreferences=JSON.parse(localStorage.getItem('lanista-interface-v1')||'{}')}catch{}const chosenScale=+(localStorage.getItem('lanista-scale-v10')||oldPreferences.scale||100);const initialScale=[100,115,130].includes(chosenScale)?chosenScale:100;document.documentElement.style.setProperty('--ui',initialScale/100);try{localStorage.setItem('lanista-scale-v10',initialScale);localStorage.setItem('lanista-interface-v1',JSON.stringify({...oldPreferences,scale:initialScale}))}catch{}
