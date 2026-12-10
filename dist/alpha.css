@@ -1,6 +1,6 @@
 :root {
-  --alpha-bg: #151716;
-  --alpha-panel: #292d2a;
+  --alpha-bg: #171513;
+  --alpha-panel: #28221e;
   --alpha-bronze: #ae9565;
   --alpha-text: #d8cbb1;
   --alpha-muted: #b5aa94;
@@ -23,7 +23,7 @@ body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
 }
 .alpha-title::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,#151716f5 0%,#151716a1 44%,#15171620 76%),url(assets/campaign-ui/location-relm.webp) center/cover;
+  background: linear-gradient(90deg,#171513f5 0%,#171513a1 44%,#17151320 76%),url(assets/campaign-ui/location-relm.webp) center/cover;
   animation: alpha-pan 24s ease-in-out infinite alternate;
 }
 @keyframes alpha-pan { to { transform: scale(1.055); } }
@@ -33,7 +33,7 @@ body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
 .alpha-menu-actions { display: grid; gap: .55rem; max-width: 27rem; }
 .alpha-menu-actions button { text-align: left; }
 .alpha-primary { background: #604d30; border-color: var(--alpha-bronze); color: #fff0d2; }
-.alpha-import { display: grid; gap: .35rem; min-width: 0; padding: .6rem; border: 1px solid var(--alpha-border); border-radius: .35rem; background: #20231ee6; }
+.alpha-import { display: grid; gap: .35rem; min-width: 0; padding: .6rem; border: 1px solid var(--alpha-border); border-radius: .35rem; background: #251f1ae6; }
 .alpha-import input { min-width: 0; max-width: 100%; }
 
 .alpha-page { width: min(100%,1440px); margin: auto; padding: clamp(12px,2.5vw,34px); }
@@ -43,7 +43,7 @@ body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
 .alpha-panel { min-width: 0; padding: clamp(12px,2vw,22px); background: var(--alpha-panel); border: 1px solid var(--alpha-border); border-radius: .4rem; overflow-wrap: anywhere; }
 .alpha-muted { color: var(--alpha-muted); }
 .alpha-creator { display: grid; grid-template-columns: minmax(0,1fr) minmax(310px,1fr); gap: 1rem; }
-.alpha-character-preview { display: grid; place-items: center; min-width: 0; background: linear-gradient(#15171633,#151716ad),url(assets/folmer/refuge.png) center/cover; border-radius: .4rem; }
+.alpha-character-preview { display: grid; place-items: center; min-width: 0; background: linear-gradient(#17151333,#171513ad),url(assets/folmer/refuge.png) center/cover; border-radius: .4rem; }
 .alpha-character-preview canvas { width: min(100%,400px); height: auto; }
 .alpha-creator form label { display: grid; gap: .3rem; margin-top: .65rem; }
 .alpha-creator input, .alpha-creator select { min-height: 44px; padding: .45rem .7rem; width: 100%; }
@@ -53,7 +53,7 @@ body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
 .alpha-heading, .alpha-actions { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
 .alpha-heading { justify-content: space-between; margin-bottom: 1rem; }
 .alpha-roster { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: .75rem; margin: .8rem 0; }
-.alpha-camp-banner { min-height: 220px; display: grid; align-content: end; padding: 1.4rem; border-radius: .4rem; background: linear-gradient(transparent,#151716e6),url(assets/folmer/refuge.png) center 56%/cover; }
+.alpha-camp-banner { min-height: 220px; display: grid; align-content: end; padding: 1.4rem; border-radius: .4rem; background: linear-gradient(transparent,#171513e6),url(assets/folmer/refuge.png) center 56%/cover; }
 .alpha-journal { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: .75rem; }
 .alpha-journal article { margin-top: .75rem; }
 .alpha-journal table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
@@ -77,7 +77,7 @@ body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
   .alpha-character-preview canvas { width: auto; height: 185px; }
 }
 body:has(#screen:is([data-view=menu],[data-view=creator])) { grid-template-rows: minmax(0,1fr); }
-.alpha-title :is(button,label) { background-image: none; background-color: #292d2ae8; border: 1px solid var(--alpha-border); }
+.alpha-title :is(button,label) { background-image: none; background-color: #28221ee8; border: 1px solid var(--alpha-border); }
 .alpha-title button.alpha-primary { background-color: #604d30; }
 .alpha-knowledge { padding: .65rem .75rem 0; }
 .alpha-manuals { display: grid; gap: .65rem; }

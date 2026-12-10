@@ -39,3 +39,7 @@
 ## Портреты в кампании
 
 [Задача #19](https://github.com/bunkovde-lab/tabletop-platform/issues/19). Выбор бойца и панель отряда находятся в `dist/company-ui.js`, портрет использует исходный атлас головы и шлема в `dist/animation/canvas-preview.js`. Форму выбора лица оставили при создании командира. [Мобильные проверки](docs/folmer/MOBILE.md).
+
+## Афиша арены
+
+[Задача #21](https://github.com/bunkovde-lab/tabletop-platform/issues/21). Карточки боёв и характеристики соперника строит `dist/arena-ui.js`. Блок состояния в выборе бойцов включается на арене через `showCondition`. Фоновый цвет журнала, лагеря и поручений задаёт `--alpha-panel` в `dist/alpha.css`.

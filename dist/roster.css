@@ -78,7 +78,7 @@
   max-height: 27dvh;
   object-fit: contain;
 }
-.duel-pair .fighter-portrait, #modal .detail-cards article .fighter-portrait {
+#modal .detail-cards article .fighter-portrait {
   display: block;
   width: 100%;
   height: clamp(54px,16dvh,112px);

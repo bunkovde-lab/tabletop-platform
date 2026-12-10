@@ -47,7 +47,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=portraits1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=arena1',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -131,13 +131,37 @@ async function run() {
       await page.locator('[data-slot=offhand]').tap();
       await close();
 
+      for (const [view, panel] of [['journal','.alpha-journal .alpha-panel'],['school','.alpha-roster .alpha-panel'],['contracts','.world-job']]) {
+        await navigate(view);
+        assert.equal(await screen(view).locator(panel).first().evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(40, 34, 30)');
+      }
       await navigate('arena');
-      await page.locator('[data-contract=practice]').tap();
+      const choices = screen('arena').locator('.arena-roster .roster-choice');
+      assert.equal(await choices.count(),2);
+      assert.match(await choices.first().textContent(),/Сила .*Техника/);
+      assert.match(await choices.first().textContent(),/Здоровье [0-9]+\/[0-9]+/);
+      assert.equal(await choices.first().locator('progress').getAttribute('max'),'106');
+      assert.equal(await choices.first().locator('.arena-roster-status').getAttribute('data-ready'),String(width!==320));
+      if(width===320)assert.match(await choices.first().locator('.arena-roster-status').textContent(),/Обучение · Дыхание/);
+      const portraits = screen('arena').locator('.arena-offer canvas');
+      assert.equal(await portraits.count(),5);
+      for (const portrait of await portraits.all()) {
+        const {width, facing} = await portrait.evaluate(node=>({
+          width:node.getBoundingClientRect().width,facing:new DOMMatrix(getComputedStyle(node).transform).a,
+        }));
+        assert.ok(width<=50);
+        assert.equal(facing,-1);
+      }
+      const offer = page.locator('[data-contract=practice]');
+      assert.match(await offer.textContent(),/Север[\s\S]*Здоровье.*Сила.*Техника/);
+      await capture('arena-board');
+      await offer.tap();
       const modal = page.locator('#modal[open]');
       await inFrame(modal);
       await inFrame(page.locator('#title'));
       await inFrame(page.locator('#close'));
-      await inFrame(page.locator('.duel-pair figure').first());
+      await inFrame(page.locator('.duel-enemy'));
+      assert.equal(await modal.locator('.duel-enemy canvas').evaluate(node=>new DOMMatrix(getComputedStyle(node).transform).a),-1);
       await inFrame(page.locator('#actions button'));
       const overflow = await page.locator('#content').evaluate(node=>node.scrollWidth-node.clientWidth);
       assert.equal(overflow,0);
