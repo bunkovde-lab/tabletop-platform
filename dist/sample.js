@@ -1,4 +1,4 @@
-import {arenaOffers,opponentPortrait,opponentSummary} from './arena-ui.js';
+import {arenaOverview,arenaOffers,battleVenue,opponentGear,opponentPortrait,opponentSummary} from './arena-ui.js?v=arena-season';
 import {upgradePickers} from './pickers.js';
 import {contractBoard,expeditionCamp,regionalStanding} from './expedition-ui.js';
 import {WORLD_POINTS} from './world-map-data.js?v=expedition1';
@@ -8,10 +8,10 @@ import {armoryIcon as art} from './armory-icons.js';
 import {preparePreviews,drawPreview,drawPortrait} from './animation/canvas-preview.js?v=portraits1';
 import {MUTATIONS} from './asset-standard.js?v=1.1.1-r2';
 import {equipmentVisuals} from './visual-loadout.js?v=classic-armory';
-import {installExtras} from './interface-extras.js?v=perks1';
-import {School,SAVE_KEY} from './school.js?v=expedition1';
+import {installExtras} from './interface-extras.js?v=arena-season';
+import {School,SAVE_KEY} from './school.js?v=arena-season';
 import {SLOTS} from './shop.js?v=expedition1';
-import {campaignMapView,routeStatus} from './campaign-map.js?v=expedition1';
+import {campaignMapView,routeStatus} from './campaign-map.js?v=arena-season';
 import {settlementView} from './settlement-ui.js?v=expedition1';
 import {MANUALS} from './company-knowledge.js';
 import {campView, companyView, creatorView, escapeText, journalView, menuView, rosterPicker} from './company-ui.js?v=arena1';
@@ -64,7 +64,7 @@ function fighter(){return school.state.roster.find(f=>f.id===selected)||school.s
 function save(){if(!hasSave)return;try{if(saveEnabled){localStorage.setItem(SAVE_KEY,JSON.stringify(school.export()));localStorage.setItem('sample-selected',selected)}}catch{saveEnabled=false}const warning=$('save-warning');warning.hidden=saveEnabled;warning.textContent=saveEnabled?'':'Автосохранение недоступно. Скачай копию через меню.'}
 function figure(f, full) {
  const key = f.id;
- figures.set(key,{...f,visualEquipment:equipmentVisuals(school,f),folmer:school.powerProfile(f)});
+ figures.set(key,{...f,visualEquipment:f.visualEquipment||equipmentVisuals(school,f),folmer:school.powerProfile(f)});
  if(full)return `<canvas width="400" height="500" data-fighter="${e(key)}" aria-label="${e(f.name)} · оснащение бойца"></canvas>`;
  return `<canvas class="fighter-portrait" width="176" height="176" data-fighter="${e(key)}" aria-hidden="true"></canvas>`;
 }
@@ -92,7 +92,7 @@ if(view==='journal')html=journalView(school)+'<div class="alpha-page">'+regional
 if(view==='contracts')html=selectBar()+contractBoard(school);
 if(view==='gear')html=heroView({school,fighter:f,canvas,selectBar,tab:heroTab,trader,category,quality,availableOnly,compatibleOnly});
 if(view==='arena'&&!WORLD_POINTS[school.worldPosition()].arena)html='<section class="alpha-page"><h1>Полевая стоянка</h1><p>Афиша открывается на Рельмской арене, Соляном причале и Чёрном перевале.</p><button data-do="contracts">Поручения</button> <button data-do="settlement-map">На карту</button></section>';
-else if(view==='arena')html=extras.arenaTools()+rosterPicker({school,selected:f.id,portrait,showCondition:true})+arenaOffers(school,portrait);
+else if(view==='arena')html=arenaOverview(school)+rosterPicker({school,selected:f.id,portrait,showCondition:true})+arenaOffers(school,portrait);
 $('screen').innerHTML=html;upgradePickers($('screen'));$('screen').dataset.view=view;renderedKey=key;const mapViewport=document.querySelector('.campaign-map-viewport');if(mapViewport){
  const stage=mapViewport.querySelector('.campaign-map-stage'),pin=stage.querySelector('[aria-pressed="true"]');
  if(mapScroll)mapViewport.scrollTo(...mapScroll);else centerMapPin(mapViewport,pin);
@@ -175,10 +175,10 @@ function runWorldAction(action,id,fighter){
  try{
   if(action==='duel'){
    const prep=school.prepareWorldDuel(fighter.id,id);
-   modal(prep.offer.name,`<p>${e(prep.offer.description)}</p>
+   modal(prep.offer.name,`${battleVenue(prep.offer)}<p>${e(prep.offer.description)}</p>
     <div class="arena-offer-opponent"><div class="arena-opponent-data">${opponentSummary(prep.offer)}</div>
      ${opponentPortrait(prep.offer.opponent,portrait)}</div>
-    <p>Награда за победу ${prep.offer.prize} ден.</p>`,
+    ${opponentGear(prep.offer)}<p>Вне зачёта лиги. Награда за победу ${prep.offer.prize} ден.</p>`,
     [['Начать поединок',()=>{school.begin(fighter.id,'duel',0,id);save();location.href='battle.html'}]]);
    return;
   }

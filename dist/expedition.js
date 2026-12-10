@@ -1,3 +1,4 @@
+import {roadOpponent} from './arena-opponents.js';
 import {ARENAS} from './journey.js?v=expedition1';
 import {WORLD_POINTS,worldRoute} from './world-map-data.js?v=expedition1';
 import {FACILITIES,JOB_BY_ID,JOBS,PLACES,REGIONS,ROAD_EVENTS} from './expedition-data.js';
@@ -177,17 +178,12 @@ export const ExpeditionMethods={
   const f=this.fighter(fighterId);
   check(this.available(f),this.status(f));
   const rank=job.rank;
-  const role=rank%2===0?'murmillo':'retiarius';
-  const rating=4+rank*2;
-  const opponent=this.makeFighter('expedition-'+id,
-   ['','Местный поединщик','Ветеран тракта','Гарнизонный мастер','Чемпион округа'][rank],
-   role,'head'+(rank-1),{strength:rating,technique:rating,endurance:rating,agility:rating},rank);
+  const encounter=roadOpponent(this,job);
   const arenaId=ARENAS.find(a=>a.id===job.target)?.id||'aurelia';
-  const profile=this.profile(opponent);
-  const offer={id:'duel',name:job.title,description:job.description,arenaId,arenaName:WORLD_POINTS[job.target].name,
+  const offer={id:'duel',name:job.title,description:job.description,arenaId,siteId:job.target,arenaName:WORLD_POINTS[job.target].name,
    arenaCondition:'Поединок по поручению',appearance:0,prize:job.pay,fee:0,danger:rank>2?2:1,
-   fame:6+rank*2,xp:26+rank*7,opponent,profile};
-  return {fighter:f,offer,profiles:this.arenaProfiles([this.profile(f),profile],arenaId)};
+   fame:6+rank*2,xp:26+rank*7,...encounter};
+  return {fighter:f,offer,profiles:this.arenaProfiles([this.profile(f),encounter.profile],arenaId)};
  },
  worldMarket(){
   const place=at(this.state);

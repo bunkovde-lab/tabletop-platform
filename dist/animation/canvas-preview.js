@@ -43,7 +43,7 @@ function drawFrame(ctx, part, frame, image, scale, equipment) {
   } else ctx.drawImage(image,x,y,w,h,0,0,w*scale,h*scale);
 }
 
-export function drawPortrait(canvas, fighter) {
+export function drawPortrait(canvas, fighter, atlas = id=>images.get(id), facing = 1) {
  const ctx = canvas.getContext('2d');
  ctx.clearRect(0, 0, canvas.width, canvas.height);
  const pack = library.packs.get(CLASSIC_BODY) || library.packs.get(library.defaultPack);
@@ -53,7 +53,7 @@ export function drawPortrait(canvas, fighter) {
  const layers = helmetPart?.coversAnatomy ? [[helmetPart,helmet]] : [[head], [helmetPart,helmet]];
  // The neck socket gives every atlas face the same framing, including equipped helmets.
  const scale = canvas.height / 176;
- ctx.setTransform(scale, 0, 0, scale, canvas.width * .39, canvas.height * .85);
+ ctx.setTransform(facing*scale, 0, 0, scale, canvas.width * (facing===1?.39:.61), canvas.height * .85);
  for (const [part, equipment] of layers) {
   if (!part) continue;
   const frame = library.packs.get(part.packId).frames[part.id];
@@ -61,7 +61,7 @@ export function drawPortrait(canvas, fighter) {
   ctx.save();
   ctx.translate(t.x, t.y);
   ctx.rotate(t.angle);
-  drawFrame(ctx, part, frame, images.get(part.packId), t.scale, equipment);
+  drawFrame(ctx, part, frame, atlas(part.packId), t.scale, equipment);
   ctx.restore();
  }
  ctx.resetTransform();

@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="expedition.css?v=1">
   <link rel="stylesheet" href="interaction.css?v=2">
   <link rel="stylesheet" href="roster.css?v=2">
-  <link rel="stylesheet" href="arena-board.css?v=1">
+  <link rel="stylesheet" href="arena-board.css?v=2">
   <link rel="stylesheet" href="perk-tree.css?v=1">
 </head>
 <body>
@@ -62,7 +62,7 @@
   <script type="module">
     const retry = document.getElementById('arrival-retry');
     retry.onclick = () => location.reload();
-    import('./sample.js?v=perks1').catch(error => {
+    import('./sample.js?v=arena-season').catch(error => {
       document.getElementById('arrival-message').textContent = 'Не удалось загрузить кампанию. Проверь соединение.';
       document.getElementById('arrival-progress').hidden = true;
       retry.hidden = false;
