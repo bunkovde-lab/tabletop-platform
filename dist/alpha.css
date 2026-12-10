@@ -79,3 +79,13 @@ body:has(#screen[data-view=creator]) > :is(header,footer) { display: none; }
   .alpha-creator, .alpha-journal { grid-template-columns: 1fr; }
   .alpha-character-preview canvas { width: auto; height: 185px; }
 }
+body:has(#screen:is([data-view=menu],[data-view=creator])) { grid-template-rows: minmax(0,1fr); }
+.alpha-title :is(button,label) { background-image: none; background-color: #292d2ae8; border: 1px solid var(--alpha-border); }
+.alpha-title button.alpha-primary { background-color: #604d30; }
+.alpha-knowledge { padding: .65rem .75rem 0; }
+.alpha-manuals { display: grid; gap: .65rem; }
+.alpha-manuals small { display: block; }
+#resources .alpha-event { min-width: 0; min-height: 44px; font-size: .83rem; padding: .25rem .55rem; }
+@media(max-width: 600px) {
+  #resources .alpha-event { min-height: 32px; }
+}

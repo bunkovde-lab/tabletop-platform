@@ -179,8 +179,12 @@ async function main() {
         assertInFrame(await measure(game,'lab',label+'-lab'),label+'-lab');
         await game.screenshot({path:resolve(output,label+'-lab.jpg'),type:'jpeg',quality:87});
       }
+      await game.goto(base+'/index.html');
+      await game.getByRole('button',{name:'Новая игра'}).click();
+      await game.getByRole('button',{name:'Основать компанию'}).click();
+      await game.locator('#screen[data-view=map]').waitFor();
       await game.goto(base+'/index.html#school');
-      await game.locator('#screen[data-view=school] canvas').first().waitFor();
+      await game.locator('#screen[data-view=school] .alpha-camp-banner').waitFor();
       await game.locator('footer [data-view=map]').click();
       await game.locator('.campaign-map-stage').waitFor();
       await game.locator('.campaign-map-stage img').first().evaluate(img=>img.decode());
@@ -188,7 +192,7 @@ async function main() {
       await game.locator('#screen[data-view=gear] canvas').first().waitFor();
       await game.locator('#fighter-face').selectOption('face_merek');
       await game.reload();
-      await game.locator('#screen[data-view=school] canvas').first().waitFor();
+      await game.locator('#screen[data-view=school] .alpha-camp-banner').waitFor();
       assert.equal(await game.evaluate(()=>JSON.parse(localStorage.getItem('lanista-school-v2')).roster[0].headVariant),'face_merek');
       await game.evaluate(async()=>{
         const {School,SAVE_KEY}=await import('./school.js');
@@ -198,7 +202,7 @@ async function main() {
         localStorage.setItem(SAVE_KEY,JSON.stringify(school.export()));
       });
       await game.reload();
-      await game.locator('#screen[data-view=school] canvas').first().waitFor();
+      await game.locator('#screen[data-view=school] .alpha-camp-banner').waitFor();
       const settlement=game.locator('footer [data-view=settlement]');
       await settlement.click();
       await game.locator('.settlement-screen').waitFor();

@@ -1,3 +1,5 @@
+import {MANUALS} from './company-knowledge.js';
+
 export const ECONOMY_LABELS = {
   wages: 'Жалование',
   camp: 'Содержание лагеря',
@@ -7,6 +9,7 @@ export const ECONOMY_LABELS = {
   repairs: 'Ремонт',
   development: 'Развитие',
   hiring: 'Найм',
+  books: 'Трактаты',
   equipment: 'Снаряжение',
   arena: 'Арена и награды',
   patrons: 'Покровители',
@@ -36,6 +39,29 @@ export const CompanyMethods = {
     this.state.gold += amount;
     this.state.ledger.unshift({day: this.state.day, category, amount, balance: this.state.gold});
     this.state.ledger.length = Math.min(60, this.state.ledger.length);
+  },
+
+  studyManual(id, manualId) {
+    this.assertIdle();
+    const fighter = this.fighter(id);
+    const manual = MANUALS.find(entry => entry.id === manualId);
+    if (!Array.isArray(fighter.knowledge) || !manual) throw new Error('Трактат недоступен.');
+    if (fighter.knowledge.includes(manualId)) throw new Error('Боец уже изучил этот трактат.');
+    if (fighter.task) throw new Error('Боец сейчас занят.');
+    if (this.state.fame < manual.fame) throw new Error(`Требуется ${manual.fame} славы.`);
+    this.spend(manual.price, 'books');
+    fighter.knowledge.push(manualId);
+    this.log(`${fighter.name} изучает «${manual.name}» за ${manual.price} ден.`);
+  },
+
+  powerProfile(fighter) {
+    const powers = fighter.folmer ?? {};
+    const known = id => !fighter.knowledge || fighter.knowledge.includes(id);
+    return {
+      blood: !!powers.blood && known('blood'),
+      magic: !!powers.magic && known('magic'),
+      mutation: known('mutation') ? powers.mutation ?? 'none' : 'none',
+    };
   },
 
   dismiss(id) {
