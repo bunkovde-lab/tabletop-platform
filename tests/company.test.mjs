@@ -7,6 +7,10 @@ const school = School.foundCompany({
   assetPack: 'folmer-starter-female-v1', headVariant: 'face_runa',
 });
 const hero = school.state.roster[0];
+assert.equal(school.state.roster.length,1);
+assert.deepEqual(new School(school.export()).state.roster,[hero]);
+const legacyDuo=new School().export();
+assert.deepEqual(new School(legacyDuo).state.roster,legacyDuo.roster);
 assert.equal(hero.name, 'Ильва');
 assert.equal(hero.background, 'pit');
 assert.equal(hero.stats.strength, 9);
@@ -14,9 +18,9 @@ assert.equal(hero.assetPack, 'folmer-starter-female-v1');
 assert.throws(() => School.foundCompany({name: ' ', role: 'murmillo', origin: 'pit'}));
 assert.throws(() => school.dismiss(hero.id));
 const hire = school.hire(school.market().candidates[0].id);
-assert.deepEqual(school.dailyExpenses(), {wages: 18, camp: 7});
-school.dismiss(hire.id);
 assert.deepEqual(school.dailyExpenses(), {wages: 12, camp: 7});
+school.dismiss(hire.id);
+assert.deepEqual(school.dailyExpenses(), {wages: 6, camp: 7});
 const helmet = school.buy('helmet-open');
 school.equip(hero.id, 'helmet', helmet.id);
 const armor = school.buy('armor-1');

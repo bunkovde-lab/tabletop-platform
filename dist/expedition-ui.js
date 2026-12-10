@@ -18,7 +18,7 @@ export function contractBoard(school){
     <div class="alpha-actions">${action?button(label,action,j.id):`<button data-world-focus="${target}">Показать цель</button>`}${button('Оставить','abandon',j.id)}</div>
   </article>`;
  });
- const local=offers.map(j=>`<article class="alpha-panel world-job">
+ const local=offers.map(j=>`<article class="alpha-panel world-job" data-job-card="${e(j.id)}" tabindex="-1">
    <small>${JOB_KINDS[j.kind]} · ${place(j.target)}</small><h3>${j.title}</h3><p>${j.description}</p>
    <p>${j.days} дн. · ${j.pay} ден.${j.cost?' · расходы '+j.cost+' ден.':''}${j.fame?' · слава от '+j.fame:''}</p>
    ${school.worldJobBlock(j)?'<small>'+school.worldJobBlock(j)+'</small>':''}${button('Принять','accept',j.id,w.active.length>=2||!!school.worldJobBlock(j))}

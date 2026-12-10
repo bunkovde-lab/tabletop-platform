@@ -215,3 +215,27 @@ body:has(#screen) { grid-template-columns: minmax(0,1fr); }
 }
 
 body :is(button,summary) { -webkit-tap-highlight-color: transparent; }
+
+#f-toggle { display: none; }
+@media (max-width: 720px) and (orientation: portrait) {
+  #folmer-dock {
+    max-height: 48dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-image: none !important;
+    border: 1px solid #6b5744;
+    background: #211b18;
+  }
+  #folmer-dock > #f-toggle {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 8px;
+    background: #2c231b;
+    color: #f2d9b4;
+    border: 1px solid #795f43;
+  }
+  #f-toggle[aria-expanded="false"] + #f-advanced { display: none; }
+  #f-toggle[aria-expanded="true"] + #f-advanced { margin-block-start: 6px; }
+  #folmer-dock #f-feedback:empty { display: none; }
+}

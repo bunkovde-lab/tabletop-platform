@@ -48,6 +48,7 @@ async function verifySite(browser,site,index){
    await overview.locator('img').evaluate(img=>img.decode());
    assert.equal(await overview.locator('img').getAttribute('src'),'assets/arenas/'+site.image+'.webp');
    await capture('board');
+   await overview.locator('summary').click();
    await overview.getByRole('button',{name:/Лига школ/}).click();
    const league=page.locator('#modal[open]');
    assert.match(await league.textContent(),/Победа даёт 6 очков/);

@@ -39,8 +39,7 @@ export class School {
  const hero=school.makeFighter('g1',cleanName,role,role==='murmillo'?'cassius':'head0',base,1,origin);
  hero.assetPack=assetPack||CLASSIC_BODY;hero.headVariant=headVariant;
  hero.knowledge=[];
- school.state.roster[1].knowledge=[];
- school.state.roster[0]=hero;
+ school.state.roster=[hero];
  school.state.history=[{day:1,text:cleanName+' основывает Вольную компанию. В казне 1 200 ден.'}];
  return school;
  }

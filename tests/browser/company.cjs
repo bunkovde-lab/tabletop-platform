@@ -54,9 +54,9 @@ async function run() {
       await openSection('map');
       await screen('map').waitFor();
       await capture('map');
-      assert.equal((await readSave()).roster[0].name, 'Ильва <Рельма>');
+      assert.deepEqual((await readSave()).roster.map(f=>f.name), ['Ильва <Рельма>']);
       await nav('company').click();
-      assert.match(await screen('company').textContent(), /Жалование 12/);
+      assert.match(await screen('company').textContent(), /Жалование 6/);
       await openSection('school');
       await screen('school').getByRole('heading',{name:'Лагерь компании'}).waitFor();
       await screen('school').locator('[data-camp-zone=ritual]').first().click();
@@ -123,7 +123,7 @@ async function run() {
       await button('Восстановить предыдущую кампанию').click();
       await button('Восстановить').click();
       await screen('school').waitFor();
-      assert.equal((await readSave()).roster[0].name, 'Ильва <Рельма>');
+      assert.deepEqual((await readSave()).roster.map(f=>f.name), ['Ильва <Рельма>']);
       assert.deepEqual(errors, []);
       await context.close();
     }

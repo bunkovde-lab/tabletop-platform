@@ -19,27 +19,31 @@ function prepare(id, f=fighter(), stake=0){
  const o=s.offer(id);
  const reason=o.used?'Сегодня этот бой уже сыгран.':o.locked?'Требуется слава: '+o.requiredFame+'.':
    s.state.gold<o.fee?'Не хватает '+(o.fee-s.state.gold)+' ден. на взнос.':
-   !s.available(f)?s.status(f)+'. Выбери другого бойца или вернись позже.':'Боец готов к выступлению.';
+   !s.available(f)?s.status(f)+(s.state.roster.length>1?'. Выбери другого бойца или вернись позже.':'. Вернись, когда боец будет готов.'):'Боец готов к выступлению.';
  const ready=s.available(f)&&!o.used&&!o.locked&&s.state.gold>=o.fee;
  const stakeOptions=['practice','cup'].includes(id)?'':`<label class="duel-choice">Ставка на победу
   <select id="arena-stake">${[0,25,50,100].map(n=>`<option value="${n}"${n===stake?' selected':''}${n&&n+o.fee>s.state.gold?' disabled':''}>${n?n+' ден. · выплата '+(n*2)+' ден.':'Без ставки'}</option>`).join('')}</select></label>`;
- const fighters=`<label class="duel-choice">Боец компании
+ const fighters=s.state.roster.length===1?`<p class="duel-fighter">Твой боец <strong>${e(f.name)}</strong></p>`:`<label class="duel-choice">Боец компании
    <select id="arena-fighter">${s.state.roster.map(g=>`<option value="${e(g.id)}" data-help="${e(s.status(g))} · Здоровье ${Math.ceil(g.hp)}/${s.maxHp(g)}"${g.id===f.id?' selected':''}>${e(g.name)}</option>`).join('')}</select></label>`;
- const payouts=[['Гонорар',o.appearance],['Премия за победу',o.prize],['Взнос',o.fee]];
+ const weapon=o.enemyGear?.find(item=>item.slot==='weapon');
+ const payouts=[['Гонорар',o.appearance],['За победу',o.prize],['Взнос',o.fee]];
  open(o.name,`<div class="duel-prep">
   ${battleVenue(o)}<p class="duel-arena">${e(o.difficulty)} · ${e(leagueLabel(s,o))}</p>
   ${fighters}
   <p class="duel-readiness${ready?' ready':''}">${e(reason)}</p>
+  <dl class="duel-terms">${payouts.map(([label,value])=>`<div><dt>${label}</dt><dd>${value} ден.</dd></div>`).join('')}</dl>
   <figure class="duel-enemy"><figcaption class="arena-opponent-data">${opponentSummary(o)}</figcaption>
     ${opponentPortrait(o.opponent,canvas)}</figure>
+  ${weapon?`<p class="duel-fighter">Оружие соперника <strong>${e(weapon.name)}</strong></p>`: ''}
+
+  ${stakeOptions}
+  <details class="duel-own"><summary>Состояние бойца</summary>${fighterVitals(s,f)}</details>
   ${opponentGear(o)}
-  ${fighterVitals(s,f)}
-  <dl class="duel-terms">${payouts.map(([label,value])=>`<div><dt>${label}</dt><dd>${value} ден.</dd></div>`).join('')}</dl>
-  ${stakeOptions}<p class="alpha-muted">При сдаче выплаты за бой сгорают.</p>
  </div>`,[
   ['Начать бой',()=>{s.begin(f.id,id,Number($('arena-stake')?.value||0));c.select(f.id);save();location.href='battle.html'},!ready],
  ]);
- $('arena-fighter').onchange=ev=>prepare(id,s.fighter(ev.target.value),Number($('arena-stake')?.value||0));
+ const selector=$('arena-fighter');
+ if(selector)selector.onchange=ev=>prepare(id,s.fighter(ev.target.value),Number($('arena-stake')?.value||0));
 }
 function training(f){
  open('Тренировочный двор · '+f.name,trainingView(s,f).replace(/<button[^>]*>[\s\S]*?<\/button>/,'')+

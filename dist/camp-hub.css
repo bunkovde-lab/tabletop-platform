@@ -101,3 +101,42 @@ body:has(#screen) .settlement-screen button.local-pin{display:flex;flex-directio
 body:has(#screen)>footer>#day{white-space:normal;text-align:center;font-size:clamp(10px,1.8vw,14px);line-height:1.12}
 body:has(#screen)>footer>#day>span{max-width:100%;overflow-wrap:normal}
 body>header #resources #road-event img{display:inline-block}
+
+.camp-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px}
+.camp-intro h1{font-size:clamp(20px,5.5vw,28px)}
+.camp-intro p{color:#d2bfa5;font-size:13px}
+body:has(#screen) #screen .camp-hub button.camp-primary{
+  padding:8px 16px;
+  border:0;
+  border-image:none!important;
+  background:#b48853!important;
+  color:#1c140e;
+  font-weight:750;
+}
+.camp-hub .camp-zone{scroll-margin-block:10px}
+.camp-hub .camp-zone h2{justify-content:flex-start}
+.camp-hub :is(.camp-zone,.camp-works,.camp-top .camp-frame){background:#201a16;box-shadow:none;border-color:#554737}
+body:has(#screen)>footer>#day #day-cost{font-size:10px;color:#e5c99e}
+body:has(#screen)>footer>#day .campaign-icon{width:18px;height:18px}
+
+@media(max-width:720px) and (orientation:portrait){
+ body:has(#screen)>footer>button{background:#201a16!important;box-shadow:none!important}
+ body:has(#screen)>footer>button[aria-current=page]{background:#392a1e!important;border-color:#d2a971!important;color:#ffe5bd;box-shadow:none!important}
+ body:has(#screen)>footer>button:not([aria-current=page]){border-color:transparent!important}
+ #screen[data-view=school]{background:#181411}
+ #screen:not([data-view=school]) .alpha-panel{background:#231c16;border-color:#554737}
+ #modal[open]{background:#221a16}
+ .camp-intro{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ body:has(#screen) #screen .camp-hub button.camp-primary{padding:7px 10px}
+ .camp-hub .camp-zone-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}
+}
+
+@media(max-width:720px) and (orientation:portrait){
+ body:has(#screen)>footer>button{border-image:none!important;background-image:none!important}
+ body:has(#screen)>footer>#day .campaign-icon{display:none}
+ body:has(#screen[data-view=school]) > header{grid-template-rows:auto}
+ body:has(#screen[data-view=school]) > header .campaign-brand,
+ body:has(#screen[data-view=school]) > header [data-header-event]{display:none}
+ body:has(#screen[data-view=school]) > header :is(#resources,#journal-nav,#system){grid-row:1}
+ #modal #actions > button:first-child:not(:disabled){border-image:none!important;background:#b48853!important;color:#21150c}
+}
