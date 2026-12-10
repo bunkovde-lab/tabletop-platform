@@ -18,6 +18,10 @@
     {
       "id": "folmer-wardrobe-v1",
       "url": "packs/arena-wardrobe/manifest.runtime.json"
+    },
+    {
+      "id": "folmer-classic-armory-v1",
+      "url": "packs/classic-armory/manifest.runtime.json"
     }
   ],
   "armorSets": {

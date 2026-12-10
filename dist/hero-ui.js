@@ -1,0 +1,105 @@
+import {STAT_NAMES,ROLES} from './school.js?v=classic-armory';
+import {BACKGROUNDS} from './recruits.js';
+import {TRAITS,TALENTS} from './progression.js';
+import {CATALOG,QUALITIES,SLOTS,itemSpec} from './shop.js?v=classic-armory';
+import {perkStatus} from './interface-extras.js?v=classic-armory';
+import {escapeText as e} from './company-ui.js?v=classic-armory';
+import {armoryIcon,slotIcon} from './armory-icons.js';
+
+const labelSlot = (fighter,slot) => slot==='offhand' ?
+  (fighter.role==='retiarius'?'Сковывание':'Щит') : SLOTS[slot];
+
+function silhouette(school,fighter,canvas,headPicker) {
+  return `<section class="hero-look alpha-panel">
+    ${headPicker(fighter)}
+    ${canvas(fighter)}
+    <h2>На бойце</h2>
+    <div class="hero-slots">${Object.keys(SLOTS).map(slot=>{
+      const equipped=school.gear(fighter,slot);
+      return `<button data-slot="${slot}">${slotIcon(school,fighter,slot)}
+        <span><small>${labelSlot(fighter,slot)}</small><strong>${e(equipped?.name||school.baseEquipment(fighter,slot)||'Свободно')}</strong>
+        ${equipped?`<small style="color:${equipped.color}">${equipped.qualityName} · ${equipped.condition}%</small>`:''}</span></button>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function inventory(school,{trader,category,quality,availableOnly,compatibleOnly,fighter}) {
+  const offers=trader?CATALOG.flatMap(item=>QUALITIES.map(q=>school.shopOffer(item.id,q.id))):
+    school.state.inventory.map(item=>({...itemSpec(item),item}));
+  const visible=offers.filter(item=>(category==='all'||item.slot===category)&&
+    (quality==='all'||item.quality===quality)&&
+    (!trader||!availableOnly||(!item.sold&&!item.locked))&&
+    (!compatibleOnly||item.role==='all'||item.role===fighter.role));
+  const options=(entries,current)=>entries.map(([id,label])=>
+    `<option value="${id}"${id===current?' selected':''}>${label}</option>`).join('');
+  return `<section class="alpha-panel hero-inventory"><div class="alpha-heading">
+    <h2>${trader?'Торговец':'Кладовая компании'}</h2>
+    <button data-do="toggle-trader">${trader?'К кладовой':'К торговцу'}</button>
+    </div><div class="hero-filters">
+      <label>Категория<select id="category">${options([['all','Все'],...Object.entries(SLOTS)],category)}</select></label>
+      <label>Качество<select id="quality">${options([['all','Все'],...QUALITIES.map(q=>[q.id,q.name])],quality)}</select></label>
+      <label class="hero-check"><input id="compatible-only" type="checkbox"${compatibleOnly?' checked':''}> Подходит герою</label>
+      ${trader?`<label class="hero-check"><input id="available-only" type="checkbox"${availableOnly?' checked':''}> В продаже</label>`:''}
+    </div>
+    <p class="alpha-muted">${visible.length} / ${offers.length} · ${trader?'Казна '+school.state.gold+' ден.':'Общий инвентарь'}</p>
+    <div class="hero-items">${visible.map(item=>{
+      const owner=item.item&&school.state.roster.find(member=>Object.values(member.equipment).includes(item.item.id));
+      const status=item.sold?'Продано':item.locked?'Слава '+item.fame:owner?'Надето · '+owner.name:'';
+      return `<button data-item="${e(item.item?.id||item.id)}" data-trader="${trader}" data-quality="${item.quality}" class="armory-item">
+        ${armoryIcon(item)}<strong>${e(item.name)}</strong><small style="color:${item.color}">${item.qualityName}</small>
+        <small>${trader?item.price+' ден.':item.condition+'%'}${status?' · '+e(status):''}</small></button>`;
+    }).join('')||(trader||offers.length?'<p>Вещей с такими фильтрами нет.</p>':'<p>Кладовая пока пуста.</p>')}</div>
+  </section>`;
+}
+
+function overview(school,fighter){
+  const profile=school.profile(fighter);
+  const origin=BACKGROUNDS.find(background=>background.id===fighter.background);
+  const traitNames=[fighter.trait,fighter.quirk].filter(Boolean).map(id=>e(TRAITS[id]?.name));
+  const learned=TALENTS.filter(perk=>fighter.talents.includes(perk.id));
+  const stats=Object.entries(STAT_NAMES).map(([id,label])=>[label,fighter.stats[id]]);
+  const effects=[
+    ['Урон','×'+profile.damageScale.toFixed(2)],['Темп','×'+(1/profile.tempo).toFixed(2)],
+    ['Защита',Math.round(profile.damageReduction*100)+'%'],['Вес',profile.weight],
+  ];
+  const rows=entries=>entries.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+  return `<section class="alpha-panel hero-overview">
+    <h2>Характеристики</h2><dl class="alpha-stats">${rows(stats)}</dl>
+    <h2>В бою</h2><dl class="alpha-stats">${rows(effects)}</dl>
+    <p>${e(origin?.name)} · ${traitNames.join(' · ')}</p>
+    <h2>Изученные перки</h2><p>${learned.length?learned.map(perk=>e(perk.name)).join(' · '):'Пока нет'}</p>
+    <div class="alpha-actions"><button data-extra="growth">Повышения${fighter.growth.length?' · '+fighter.growth.length:''}</button>
+      <button data-do="train">Обучить</button><button data-do="clinic">Лечение</button><button data-extra="workshop">Ремонт</button></div>
+  </section>`;
+}
+
+function skills(school,fighter){
+  return `<section class="alpha-panel hero-perks"><div class="alpha-heading">
+    <h2>Перки и навыки</h2><button data-do="folmer-build">Трактаты, магия и мутации</button></div>
+    <p>Свободных очков: ${school.talentPoints(fighter)}</p>
+    ${[...new Set(TALENTS.map(perk=>perk.tier))].map(tier=>`<h3>Ступень ${tier}</h3><div class="hero-perk-tier">
+      ${TALENTS.filter(perk=>perk.tier===tier).map(perk=>{
+        const status=perkStatus(school,fighter,perk);
+        return `<button data-perk="${perk.id}" class="hero-perk ${status.state}"><strong>${e(perk.name)}</strong><small>${e(status.label)}</small></button>`;
+      }).join('')}</div>`).join('')}
+  </section>`;
+}
+
+export function heroView(options) {
+  const {school,fighter,canvas,headPicker,selectBar,tab}=options;
+  const max=school.maxHp(fighter);
+  return `<section class="alpha-page hero-page">
+    <header class="hero-heading"><div><h1>${e(fighter.name)}</h1>
+      <p>${ROLES[fighter.role]} · Уровень ${fighter.level} · Опыт ${fighter.xp}/${school.xpGoal(fighter)}</p>
+      <p>${Math.ceil(fighter.hp)}/${max} здоровья · ${fighter.fatigue}% усталости · ${e(school.status(fighter))}</p></div>
+      ${selectBar()}</header>
+    ${tab==='overview'?'<dl class="hero-quickstats">'+Object.entries(STAT_NAMES).map(([id,label])=>
+      '<div><dt>'+label+'</dt><dd>'+fighter.stats[id]+'</dd></div>').join('')+'</dl>':''}
+    <nav class="hero-tabs" aria-label="Разделы героя">${[['overview','Обзор'],['items','Снаряжение'],['skills','Навыки']].map(([id,label])=>
+      `<button data-hero-tab="${id}" aria-pressed="${tab===id}">${label}</button>`).join('')}</nav>
+    ${tab==='skills'?skills(school,fighter):`<div class="hero-layout">
+      ${silhouette(school,fighter,canvas,headPicker)}
+      ${tab==='items'?inventory(school,options):overview(school,fighter)}
+    </div>`}
+  </section>`;
+}

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="alpha.css?v=mobile2">
   <link rel="stylesheet" href="arrival.css?v=mobile2">
   <link rel="stylesheet" href="phone.css?v=mobile2">
+  <link rel="stylesheet" href="hero.css?v=armory">
 </head>
 <body>
   <header>
@@ -36,13 +37,12 @@
   <footer aria-label="Разделы кампании">
     <button data-view="map"><img class="campaign-icon" src="assets/campaign-ui/icon-map.webp" alt="">Карта</button>
     <button data-view="company"><img class="campaign-icon" src="assets/campaign-ui/icon-company.webp" alt="">Отряд</button>
-    <button data-view="gear"><img class="campaign-icon" src="assets/campaign-ui/icon-character.webp" alt="">Вещи</button>
+    <button data-view="gear"><img class="campaign-icon" src="assets/campaign-ui/icon-character.webp" alt="">Герой</button>
     <button data-view="arena"><img class="campaign-icon" src="assets/campaign-ui/icon-arena.webp" alt="">Арена</button>
     <button id="sections-toggle" aria-expanded="false" aria-controls="secondary-sections"><span aria-hidden="true">···</span>Ещё</button>
     <div id="secondary-sections">
       <button data-view="settlement"><img class="campaign-icon" src="assets/campaign-ui/marker-city.webp" alt="">Поселение</button>
       <button data-view="school"><img class="campaign-icon" src="assets/campaign-ui/icon-camp.webp" alt="">Лагерь</button>
-      <button data-view="skills"><img class="campaign-icon" src="assets/campaign-ui/icon-knowledge.webp" alt="">Развитие</button>
       <button data-view="journal"><img class="campaign-icon" src="assets/campaign-ui/icon-contract.webp" alt="">Журнал</button>
       <button id="day">Следующий день</button>
     </div>
@@ -55,7 +55,7 @@
   <script type="module">
     const retry = document.getElementById('arrival-retry');
     retry.onclick = () => location.reload();
-    import('./sample.js?v=mobile2').catch(error => {
+    import('./sample.js?v=armory').catch(error => {
       document.getElementById('arrival-message').textContent = 'Не удалось загрузить кампанию. Проверь соединение.';
       document.getElementById('arrival-progress').hidden = true;
       retry.hidden = false;

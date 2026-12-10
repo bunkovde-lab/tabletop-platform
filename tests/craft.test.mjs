@@ -25,7 +25,7 @@ const run=d=>{d.start();d.paused=false;while(d.phase==='fighting')d.step(1/60);r
 }
 // All item-quality combinations exist; different quality has independent stock and stable named bonuses.
 {
- const s=new School();s.state.gold=20000;s.state.fame=100;assert.equal(CATALOG.length,24);assert.equal(QUALITIES.length,5);for(const c of CATALOG)for(const q of QUALITIES){const offer=s.shopOffer(c.id,q.id);assert(offer.price>0);assert(Number.isFinite(offer.hp));}const common=s.shopOffer('sword-1'),master=s.shopOffer('sword-1','master');assert(master.attack>common.attack&&master.price>common.price);s.buy('sword-1');assert.throws(()=>s.buy('sword-1'));s.buy('sword-1','fine');const named=s.buy('helmet-open','named');assert(named.signature);assert.deepEqual(itemSpec(new School(s.export()).item(named.id)),itemSpec(named));s.nextDay();assert.throws(()=>s.buy('sword-1'));s.nextDay();assert(s.buy('sword-1'));const snapshot=s.export();assert.throws(()=>s.buy('sword-1','bogus'));assert.deepEqual(s.export(),snapshot);
+ const s=new School();s.state.gold=20000;s.state.fame=100;assert.equal(CATALOG.length,52);assert.equal(QUALITIES.length,5);for(const c of CATALOG)for(const q of QUALITIES){const offer=s.shopOffer(c.id,q.id);assert(offer.price>0);assert(Number.isFinite(offer.hp));}const common=s.shopOffer('sword-1'),master=s.shopOffer('sword-1','master');assert(master.attack>common.attack&&master.price>common.price);s.buy('sword-1');assert.throws(()=>s.buy('sword-1'));s.buy('sword-1','fine');const named=s.buy('helmet-open','named');assert(named.signature);assert.deepEqual(itemSpec(new School(s.export()).item(named.id)),itemSpec(named));s.nextDay();assert.throws(()=>s.buy('sword-1'));s.nextDay();assert(s.buy('sword-1'));const snapshot=s.export();assert.throws(()=>s.buy('sword-1','bogus'));assert.deepEqual(s.export(),snapshot);
 }
 // Comparisons leave the whole save unchanged; armor tradeoffs, new slots and class compatibility work.
 {
@@ -47,4 +47,4 @@ const run=d=>{d.start();d.paused=false;while(d.phase==='fighting')d.step(1/60);r
 {
  const s=new School();for(const mutate of [x=>x.roster[0].stars.will=9,x=>x.roster[0].background='invalid',x=>x.roster[0].quirk='invalid',x=>x.roster[0].growth=[{level:2,rolls:{}}]]){const bad=s.export();mutate(bad);assert.throws(()=>new School(bad));}s.buy('sword-1');const bad=s.export();bad.inventory[0].quality='mythic';assert.throws(()=>new School(bad));
 }
-console.log('Craft: backgrounds, stars, manual growth, saved rolls, veterans, 18 perks, tier/role/exclusive gates, 120 shop variants, stock, comparisons, weight, new slots, unique sales, second-wind replay, damage reduction and v6 migration passed.');
+console.log('Craft: backgrounds, stars, manual growth, saved rolls, veterans, 18 perks, tier/role/exclusive gates, 260 shop variants, stock, comparisons, weight, new slots, unique sales, second-wind replay, damage reduction and v6 migration passed.');

@@ -1,4 +1,4 @@
-import {PaintedFighter} from './folmer-rig.js?v=arena-recovery';import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames,library,loadRuntimePack} from './animation/library.js?v=arena-outfits';import {importFiles} from './animation/browser-import.js?v=arena-outfits';
+import {PaintedFighter} from './folmer-rig.js?v=classic-armory';import {prepareAnimationLibrary,preloadAnimationPacks,registerAnimationFrames,library,loadRuntimePack} from './animation/library.js?v=classic-armory';import {importFiles} from './animation/browser-import.js?v=classic-armory';
 import {matchesBone} from './animation/anatomy.js?v=arena-outfits';
 const $=id=>document.getElementById(id);let scene,paused=false,step=false,activePack;
 const report=x=>$('report').textContent=typeof x==='string'?x:JSON.stringify(x,null,2);

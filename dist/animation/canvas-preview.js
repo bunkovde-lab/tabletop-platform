@@ -1,13 +1,15 @@
-import {library, prepareAnimationLibrary} from './library.js?v=arena-outfits';
+import {CLASSIC_BODY,classicEquipment} from '../classic-loadout.js';
+import {library, prepareAnimationLibrary} from './library.js?v=classic-armory';
 import {AnimationController} from './controller.js?v=arena-outfits';
 import {anatomyResource, findMutation, heldItemTransform, shieldTransform, spriteTransform} from './anatomy.js?v=arena-outfits';
 
 const images = new Map();
+const tintedFrames = new Map();
 let loaded;
 
 export async function preparePreviews() {
  if (!loaded) loaded = (async () => {
-  await prepareAnimationLibrary();
+  await prepareAnimationLibrary({gameOnly:true});
   await Promise.all([...library.packs.values()].map(async pack => {
    const image = new Image();
    image.src = new URL(pack.atlas, pack.baseURL).href + '?revision=' + (pack.revision || 1);
@@ -21,7 +23,7 @@ export async function preparePreviews() {
 export function drawPreview(canvas, fighter) {
  const ctx = canvas.getContext('2d');
  const fallback = library.packs.get(library.defaultPack);
- const pack = library.packs.get(fighter.assetPack) || fallback;
+ const pack = library.packs.get(CLASSIC_BODY) || fallback;
  const rig = library.rig;
  const isRetiarius = fighter.role === 'retiarius';
  const controller = new AnimationController(rig, library.motions, library.profiles, isRetiarius ? 'spear' : 'shield');
@@ -37,7 +39,7 @@ export function drawPreview(canvas, fighter) {
  ctx.scale(scale, scale);
 
  const resource = id => pack.resources.get(id) || fallback.resources.get(id) || library.sharedResources.get(id);
- function draw(part, boneId, slot = null) {
+ function draw(part, boneId, slot = null, equipment = null) {
   if (!part) return;
   const image = images.get(part.packId);
   if (!image) return;
@@ -54,25 +56,35 @@ export function drawPreview(canvas, fighter) {
   }
   ctx.translate(t.x, t.y);
   ctx.rotate(t.angle);
-  ctx.drawImage(image, ...frame.rect, 0, 0, frame.rect[2] * t.scale, frame.rect[3] * t.scale);
+  const [x,y,w,h] = frame.rect;
+  if (equipment?.condition < 30) ctx.globalAlpha *= .7;
+  const tint = equipment?.tint;
+  if (tint && tint.some(channel=>channel!==255)) {
+   const key = [part.packId,part.id,...tint].join(':');
+   if (!tintedFrames.has(key)) {
+    const layer = document.createElement('canvas');
+    layer.width = w;
+    layer.height = h;
+    const ink = layer.getContext('2d');
+    ink.drawImage(image,x,y,w,h,0,0,w,h);
+    ink.globalCompositeOperation = 'multiply';
+    ink.fillStyle = 'rgb('+tint.join(',')+')';
+    ink.fillRect(0,0,w,h);
+    ink.globalCompositeOperation = 'destination-in';
+    ink.drawImage(image,x,y,w,h,0,0,w,h);
+    tintedFrames.set(key,layer);
+   }
+   ctx.drawImage(tintedFrames.get(key),0,0,w*t.scale,h*t.scale);
+  } else ctx.drawImage(image,x,y,w,h,0,0,w*t.scale,h*t.scale);
   ctx.restore();
  }
 
- const slots = {
-  ...pack.starterEquipment,
-  weapon_r: isRetiarius ? 'spear' : 'sword',
-  shield: isRetiarius ? null : 'shield',
-  waist_armor: pack.starterEquipment ? null : 'waist',
-  chest_armor: fighter.equipment?.armor ? 'chest' : pack.starterEquipment?.chest_armor,
-  helmet: fighter.equipment?.helmet ? 'helmet' : null,
-  shin_armor_l: fighter.equipment?.legs ? 'greave' : null,
-  shin_armor_r: fighter.equipment?.legs ? 'greave' : null
- };
+ const slots = classicEquipment(fighter);
  function visit(bone) {
-  const gear = Object.entries(slots).filter(([slot, id]) =>
-   id && slot !== 'shield' && rig.slots[slot] === bone.id && !mutation?.hideSlots?.includes(slot));
+  const gear = Object.entries(slots).filter(([slot, item]) =>
+   item && slot !== 'shield' && rig.slots[slot] === bone.id && !mutation?.hideSlots?.includes(slot));
   const entries = rig.bones.filter(child => child.parent === bone.id);
-  if (bone.anatomy && !gear.some(([, id]) => resource(id)?.coversAnatomy)) entries.unshift(bone);
+  if (bone.anatomy && !gear.some(([, item]) => resource(item.id)?.coversAnatomy)) entries.unshift(bone);
   entries.sort((a, b) => a.depth - b.depth);
   for (const entry of entries) {
    if (entry === bone) {
@@ -80,12 +92,12 @@ export function drawPreview(canvas, fighter) {
     draw(resource(mutation?.replacements?.[bone.id]) || head || anatomyResource(pack, fallback, bone), bone.id);
    } else visit(entry);
   }
-  for (const [slot, id] of gear) draw(resource(id), bone.id, slot);
+  for (const [slot, item] of gear) draw(resource(item.id),bone.id,slot,item);
  }
 
  visit(rig.bones[0]);
  if (slots.shield && !mutation?.hideSlots?.includes('shield')) {
-  draw(resource(slots.shield), rig.slots.shield, 'shield');
+  draw(resource(slots.shield.id),rig.slots.shield,'shield',slots.shield);
  }
  ctx.restore();
 }

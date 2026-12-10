@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {solveTwoBone,softReach} from '../dist/animation/math.js';
 import {AnimationController,profilePhase,sampleMotion} from '../dist/animation/controller.js';
-import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=arena-outfits';
+import {validateManifest,library,registerPack} from '../dist/animation/library.js?v=classic-armory';
 import {PaintedFighter} from '../dist/folmer-rig.js';
 const json=p=>JSON.parse(readFileSync(new URL('../dist/'+p,import.meta.url)));
 const rig=json('assets/rigs/humanoid_v1.json'),motions=json('assets/animations/humanoid_motions_v1.json').motions,profiles=json('assets/animations/weapon_profiles_v1.json').profiles,manifest=json('assets/packs/reference/manifest.runtime.json');
@@ -172,3 +172,39 @@ for (const gender of ['male','female']) {
  }
 }
 console.log('Wardrobe: two bare starters, six compatible faces, full presets, independent waist removal and reversible head coverage PASS');
+
+const armory = json('assets/packs/classic-armory/manifest.runtime.json');
+registerPack(armory, 'https://example.test/armory/manifest.runtime.json');
+const {School} = await import('../dist/school.js');
+const {CATALOG,QUALITIES} = await import('../dist/shop.js');
+const {classicEquipment,CLASSIC_BODY} = await import('../dist/classic-loadout.js');
+const {ICON_IDS} = await import('../dist/armory-icon-layout.js');
+assert.equal(new Set(ICON_IDS).size,CATALOG.length+3);
+for (const spec of CATALOG) {
+ assert.ok(ICON_IDS.includes(spec.id));
+ for(const quality of QUALITIES) {
+  const school=new School();
+  school.state.gold=100000;
+  school.state.fame=100;
+  const fighter=school.fighter(spec.role==='retiarius'?'g2':'g1');
+  const item=school.buy(spec.id,quality.id);
+  school.equip(fighter.id,spec.slot,item.id);
+  const profile={...school.profile(fighter),assetPack:CLASSIC_BODY,classicArmory:true};
+  const actor=new PaintedFighter(scene,'armory',profile.heavy,0,profile);
+  const slots=classicEquipment(profile);
+  for(const [slot,entry] of Object.entries(slots)) {
+   assert.equal(actor.equipment[slot].id,entry.id);
+   assert.ok(actor.resource(entry.id).slots.includes(slot));
+   for(const side of [0,1]) {
+    actor.side=side;
+    actor.pose({moving:0,attack:0,duration:1,x:800},1/60);
+    assert.ok(Number.isFinite(actor.equipment[slot].image.x));
+   }
+  }
+  if(spec.style==='open'||spec.id==='helmet-open')assert.equal(actor.sprites.head.visible,true);
+  item.condition=0;
+  const broken={...profile,visualEquipment:school.profile(fighter).visualEquipment};
+  if(['helmet','armor','legs'].includes(spec.slot))assert.deepEqual(classicEquipment(broken),classicEquipment({...broken,visualEquipment:{...broken.visualEquipment,[spec.slot]:null}}));
+ }
+}
+console.log('Classic armory: 260 variants, slots, tint data, both orientations, breakage and open helmets PASS');

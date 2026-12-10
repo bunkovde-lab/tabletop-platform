@@ -44,7 +44,7 @@ async function run() {
       const form = page.locator('#company-creator');
       await form.getByLabel('Имя').fill('Ильва <Рельма>');
       await form.getByLabel('Происхождение').selectOption('pit');
-      await form.getByLabel('Облик').selectOption('folmer-starter-female-v1');
+      await form.getByLabel('Лицо').selectOption('face_runa');
       await checkWidth();
       await capture('creator');
       await button('Основать компанию').click();

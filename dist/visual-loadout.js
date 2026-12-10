@@ -1,6 +1,6 @@
-import {EQUIPMENT_VISUALS} from './equipment-visuals.js';
+import {EQUIPMENT_VISUALS} from './equipment-visuals.js?v=classic-armory';
 export const VISUAL_KEYS=['gladius','curved-sword','cleaver','trident','oval-shield','round-shield','tower-shield','net','helmet','closed-helmet','armor','legs'];
-export function equipmentVisuals(s,f){return Object.fromEntries(['weapon','offhand','armor','helmet','legs'].map(slot=>{const item=s.gear(f,slot);let shape=item?(EQUIPMENT_VISUALS[item.id]?.shape||(slot==='weapon'?(f.role==='retiarius'?'trident':'gladius'):slot==='offhand'?(f.role==='retiarius'?'net':'oval-shield'):slot)):slot==='weapon'?(f.role==='retiarius'?'trident':'gladius'):slot==='offhand'?(f.role==='retiarius'?'net':'oval-shield'):null;if(item?.id==='helmet-closed')shape='closed-helmet';return[slot,{shape,quality:item?.quality||'base',id:item?.id||null}]}))}
+export function equipmentVisuals(s,f){return Object.fromEntries(['weapon','offhand','armor','helmet','legs'].map(slot=>{const item=s.gear(f,slot);let shape=item?(EQUIPMENT_VISUALS[item.id]?.shape||(slot==='weapon'?(f.role==='retiarius'?'trident':'gladius'):slot==='offhand'?(f.role==='retiarius'?'net':'oval-shield'):slot)):slot==='weapon'?(f.role==='retiarius'?'trident':'gladius'):slot==='offhand'?(f.role==='retiarius'?'net':'oval-shield'):null;if(item?.id==='helmet-closed')shape='closed-helmet';return[slot,{shape,quality:item?.quality||'base',id:item?.id||null,condition:item?.condition??100,...(item?.style?{style:item.style}:{}),...(item?.finish?{finish:item.finish}:{})}]}))}
 // The same source frames, grips and sizes are used by Canvas and Phaser.
 export const RIG_ART={
  gladius:{source:'cassius',frame:'weapon',w:34,h:160,ox:.5,oy:.83},

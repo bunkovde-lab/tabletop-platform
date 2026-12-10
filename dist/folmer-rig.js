@@ -1,4 +1,5 @@
-import {library} from './animation/library.js?v=arena-outfits';
+import {classicEquipment} from './classic-loadout.js';
+import {library} from './animation/library.js?v=classic-armory';
 import {anatomyResource, findMutation, heldItemTransform, matchesBone, shieldTransform, spriteTransform} from './animation/anatomy.js?v=arena-outfits';
 import {AnimationController} from './animation/controller.js?v=arena-outfits';
 const SCALE=768/450;
@@ -111,9 +112,11 @@ export class PaintedFighter{
    (slot === 'shield' ? this.root : this.nodes[boneId]).add(image);
    equipped = this.equipment[slot] = {image};
   }
-  Object.assign(equipped, {id, hidden:!!state.hidden, destroyed:!!state.destroyed, condition:state.condition ?? 100});
+  Object.assign(equipped, {id, hidden:!!state.hidden, destroyed:!!state.destroyed, condition:state.condition ?? 100,tint:state.tint});
   this.skin(equipped.image, resource);
   equipped.image.setDepth(resource.depth ?? 10).setAlpha(equipped.condition < 30 ? .7 : 1);
+  if(state.tint){const [red,green,blue]=state.tint;equipped.image.setTint((red<<16)|(green<<8)|blue);}
+  else equipped.image.clearTint();
   if (slot === 'shield') this.root.sort('depth');
   else this.nodes[boneId].sort('depth');
   if (slot === 'weapon_r') this.weapon = equipped.image;
@@ -121,7 +124,17 @@ export class PaintedFighter{
   this.refreshEquipmentVisibility();
  }
  setEquipmentState(slot,state){const e=this.equipment[slot];if(e?.id)this.equip(slot,e.id,{...e,...state});}
- setLoadout(v){const mapping={gladius:'sword','curved-sword':'sword',cleaver:'sword',trident:'spear','oval-shield':'shield','round-shield':'buckler','tower-shield':'shield',net:'buckler',armor:'chest',helmet:'helmet','closed-helmet':'helmet',legs:'greave'};
+ setLoadout(v){
+  if(this.profile.classicArmory){
+   this.setWeaponProfile(this.heavy?'shield':'spear');
+   const slots=classicEquipment(this.profile);
+   for(const slot of new Set([...Object.keys(this.equipment),...Object.keys(slots)])){
+    const resource=slots[slot];
+    this.equip(slot,resource?.id||null,resource);
+   }
+   return;
+  }
+  const mapping={gladius:'sword','curved-sword':'sword',cleaver:'sword',trident:'spear','oval-shield':'shield','round-shield':'buckler','tower-shield':'shield',net:'buckler',armor:'chest',helmet:'helmet','closed-helmet':'helmet',legs:'greave'};
   const profile = this.profile.animationProfile || (this.heavy ? 'shield' : 'spear');
   this.setWeaponProfile(profile);
   if (!this.profile.animationProfile) {
