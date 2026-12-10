@@ -61,6 +61,22 @@ export function spriteTransform(resource, frame, length = 0, angle = resource.an
  return {scale, angle, x: x * cos - y * sin + offsetX, y: x * sin + y * cos + offsetY};
 }
 
+// Resize the classic shell around its brow so the open visor keeps its eye line.
+const classicHelmetFits = {
+ 'armory-open': [1.21, 1.13, 57, -72],
+ helmet: [1.16, 1.11, 29, -50],
+ watch_helmet: [1.12, 1.11, 30, -54]
+};
+
+export function classicHelmetTransform(resource, frame) {
+ const t = spriteTransform(resource, frame);
+ const fit = classicHelmetFits[resource.id];
+ if (!fit) return t;
+ const [width, height, browX, browY] = fit;
+ return {...t, scaleX:t.scale * width, scaleY:t.scale * height,
+  x:browX + (t.x - browX) * width, y:browY + (t.y - browY) * height};
+}
+
 export function heldItemTransform(resource, frame, slot, controller) {
  const bone = controller.rig.slots[slot];
  const weapon = slot.startsWith('weapon_');

@@ -1,6 +1,6 @@
-import {classicEquipment} from './classic-loadout.js';
+import {CLASSIC_BODY,classicEquipment} from './classic-loadout.js';
 import {library} from './animation/library.js?v=classic-armory';
-import {anatomyResource, findMutation, heldItemTransform, matchesBone, shieldTransform, spriteTransform} from './animation/anatomy.js?v=arena-outfits';
+import {anatomyResource, classicHelmetTransform, findMutation, heldItemTransform, matchesBone, shieldTransform, spriteTransform} from './animation/anatomy.js?v=helmet-fit1';
 import {AnimationController} from './animation/controller.js?v=grounded1';
 const SCALE=768/450;
 export class PaintedFighter{
@@ -33,13 +33,15 @@ export class PaintedFighter{
   this.headVariant = library.heads.has(id) ? id : undefined;
   this.skin(this.sprites.head, this.partForBone(this.controller.bindings.head), 'head');
  }
- skin(sprite, resource, boneId = null) {
+ skin(sprite, resource, boneId = null, slot = null) {
   const resourcePack = library.packs.get(resource.packId);
   const frame = resourcePack.frames[resource.id];
   if (!frame) throw Error('Missing atlas frame ' + resource.id);
-  const t = spriteTransform(resource, frame, this.controller.lengths[boneId]);
+  const t = slot === 'helmet' && this.pack.id === CLASSIC_BODY
+   ? classicHelmetTransform(resource, frame)
+   : spriteTransform(resource, frame, this.controller.lengths[boneId]);
   sprite.setTexture('anim-pack:' + resourcePack.id, resource.id).setOrigin(0);
-  sprite.setScale(t.scale).setPosition(t.x,t.y).setRotation(t.angle);
+  sprite.setScale(t.scaleX ?? t.scale, t.scaleY ?? t.scale).setPosition(t.x,t.y).setRotation(t.angle);
  }
  refreshAnatomy() {
   for (const bone of this.spec.bones) {
@@ -113,7 +115,7 @@ export class PaintedFighter{
    equipped = this.equipment[slot] = {image};
   }
   Object.assign(equipped, {id, hidden:!!state.hidden, destroyed:!!state.destroyed, condition:state.condition ?? 100,tint:state.tint});
-  this.skin(equipped.image, resource);
+  this.skin(equipped.image, resource, null, slot);
   equipped.image.setDepth(resource.depth ?? 10).setAlpha(equipped.condition < 30 ? .7 : 1);
   if(state.tint){const [red,green,blue]=state.tint;equipped.image.setTint((red<<16)|(green<<8)|blue);}
   else equipped.image.clearTint();

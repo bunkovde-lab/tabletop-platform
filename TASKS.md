@@ -21,3 +21,4 @@
 | Опора в боевых анимациях | Проверено локально | [Опора, падение, подъём, возврат после толчка и хват копья](docs/folmer/TECHNIQUES.md#опора-и-перенос-веса), задача #2 |
 | Оружейные и тактические контрматчи | Проверка интеграции | [Задача #30](https://github.com/bunkovde-lab/tabletop-platform/issues/30), [результаты](docs/folmer/COMBAT_BALANCE.md) |
 | Толчок копьём и Торв | Проверка интеграции | [Задача #32](https://github.com/bunkovde-lab/tabletop-platform/issues/32) |
+| Посадка всех шлемов и слои экипировки | Проверено локально | [Задача #34](https://github.com/bunkovde-lab/tabletop-platform/issues/34), [проверка и кадры](docs/folmer/ARMORY.md#посадка-шлемов-и-слои-брони) |
