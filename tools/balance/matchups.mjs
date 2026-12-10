@@ -50,11 +50,12 @@ const count=Number(process.argv[2]||6);
 assert.ok(Number.isInteger(count)&&count>0);
 const prepared=tiers.map((_,tier)=>Object.fromEntries(Object.keys(builds).map(name=>[name,prepare(name,tier)])));
 let total=0;
-function series(ours,opponent,tactic,seedOffset=0) {
+function series(ours,opponent,tactic,seedOffset=0,disableTechnique=false) {
   let wins=0,time=0,judges=0,margin=0;
   for(let i=0;i<count;i++) {
     const duel=new Duel(20911+seedOffset+i*40507,[ours,opponent]);
     for(const [key,value] of Object.entries(tactic))duel.setTactic(key,value);
+    if(disableTechnique)duel.fighters[0].techniqueCooldown=101;
     duel.start();
     while(duel.phase==='fighting'){duel.step(1/60);duel.drain();}
     assert.ok(duel.time<=100.1);
@@ -65,6 +66,29 @@ function series(ours,opponent,tactic,seedOffset=0) {
     total++;
   }
   return {n:count,wins,seconds:+(time/count).toFixed(1),judges,margin:+(margin/count).toFixed(3)};
+}
+
+if(process.argv.includes('--finals')) {
+  const seedOffset=Number(process.argv[4]||0);
+  const finals=[];
+  for(const tier of [1,2])for(const [ours,{school,profile}] of Object.entries(prepared[tier])){
+    school.arriveWorld('vesper');
+    school.state.fame=60;
+    const offer=school.offer('champion');
+    const profiles=school.arenaProfiles([profile,offer.profile],offer.arenaId);
+    for(const style of ['standard','pressure','cover','control'])
+      finals.push({level:tiers[tier].level,ours,style,...series(...profiles,tactics[style],seedOffset)});
+  }
+  const {school,fighter,profile}=prepared[1].spear;
+  const rival={...prepared[1].mace.profile,id:'enemy',arenaTactics:defenders.mace};
+  const experience=[];
+  for(const [label,talents] of [['learned',fighter.talents],['noDrive',fighter.talents.filter(id=>id!=='edge-close')],['unspent',[]]]){
+    const p=school.profile({...fighter,talents});
+    experience.push({label,...series({...p,hp:p.maxHp},rival,tactics.cover,seedOffset)});
+  }
+  experience.push({label:'samePerksNoTechnique',...series(profile,rival,tactics.cover,seedOffset,true)});
+  console.log(JSON.stringify({total,finals,experience}));
+  process.exit(0);
 }
 
 if(process.argv.includes('--verify')) {

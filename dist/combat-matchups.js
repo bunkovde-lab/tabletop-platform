@@ -1,5 +1,6 @@
 // Matchups depend on the equipment and current orders on both sides.
-export const COMBAT_RULES = 2;
+export const MATCHUP_RULES = 2;
+export const COMBAT_RULES = 3;
 
 export const TACTIC_HINTS = {
   target: {

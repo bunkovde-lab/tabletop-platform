@@ -82,3 +82,14 @@ for(const site of BATTLE_SITES){
 }
 assert.equal(art.size,6);
 console.log(`Arena opponents: ${variants} rotating offers, 8 named road fighters, fame and gear tiers, frozen checkpoint, 6 unique battle backgrounds PASS`);
+
+const pass=new School();
+pass.state.fame=60;
+pass.arriveWorld('vesper');
+const torv=pass.offer('champion');
+assert.equal(torv.profile.arenaTactics.style,'guard');
+assert.deepEqual(torv.profile.enragedTactics,{style:'attack',pace:'normal',target:'body'});
+const final=pass.begin('g1','champion');
+assert.deepEqual(final.profiles[1].enragedTactics,torv.profile.enragedTactics);
+const resumed=new School(pass.export());
+assert.deepEqual(resumed.state.pendingBattle.profiles[1].enragedTactics,torv.profile.enragedTactics);

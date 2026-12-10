@@ -1,4 +1,4 @@
-import {COMBAT_RULES,matchupStrike} from './combat-matchups.js';
+import {COMBAT_RULES,MATCHUP_RULES,matchupStrike,weaponFamily} from './combat-matchups.js';
 import {TECHNIQUES,chooseTechnique} from './combat-techniques.js';
 import {Duel as LegacyDuel} from './combat.js';
 export const TARGETS={head:{name:'Голова',icon:0,accuracy:.76,damage:1.13},body:{name:'Корпус',icon:1,accuracy:.96,damage:1},arms:{name:'Руки',icon:2,accuracy:.85,damage:.82},legs:{name:'Ноги',icon:3,accuracy:.88,damage:.86}};
@@ -10,11 +10,12 @@ function enemyTarget(roll,preferred){
  if(!Object.hasOwn(TARGETS,preferred))return ENEMY_TARGETS[Math.floor(roll*4)];
  return roll<.5?preferred:ENEMY_TARGETS[Math.floor((roll-.5)*8)];
 }
-const tacticsFor=(duel,f,index)=>index===0?duel.folmer:f.profile.arenaTactics;
+const tacticsFor=(duel,f,index)=>index===0?duel.folmer:
+ (f.enraged?f.profile.enragedTactics:null)||f.profile.arenaTactics;
 const paceFor=(duel,f,index)=>{
  const preferred=tacticsFor(duel,f,index)?.pace;
  const key=index===1&&preferred==='fast'&&f.stamina<34?'normal':preferred;
- const paces=duel.folmer.version>=COMBAT_RULES?MATCHUP_PACES:PACES;
+ const paces=duel.folmer.version>=MATCHUP_RULES?MATCHUP_PACES:PACES;
  return paces[key]||paces.normal;
 };
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -27,18 +28,22 @@ export class Duel extends LegacyDuel{
  }
  beginAttack(f,distance){
   f.technique=f.techniqueCooldown===0?chooseTechnique(f,distance):null;
-  if(f.technique==='spear_drive'&&this.folmer.version>=COMBAT_RULES&&distance<245){
+  if(f.technique==='spear_drive'&&this.folmer.version>=MATCHUP_RULES&&distance<245){
    const index=this.fighters.indexOf(f);
    const enemy=this.fighters[1-index];
-   const target=tacticsFor(this,f,index)?.target;
-   if(target!=='legs'&&!(enemy.zones.legs>=1.6&&enemy.stamina<38))f.technique=null;
+   const own=tacticsFor(this,f,index);
+   const counter=this.extendedThrust(f.technique)&&own?.style==='guard'&&
+    (weaponFamily(enemy)==='mace'||tacticsFor(this,enemy,1-index)?.style==='attack');
+   if(!counter&&own?.target!=='legs'&&!(enemy.zones.legs>=1.6&&enemy.stamina<38))f.technique=null;
   }
   const move=TECHNIQUES[f.technique];
-  f.duration=move?.duration??(f.heavy?1:1.08);
-  if(move){f.stamina-=move.cost;f.techniqueCooldown=7;}
+  const extendedThrust=this.extendedThrust(f.technique);
+  f.duration=extendedThrust?1.08:(move?.duration??(f.heavy?1:1.08));
+  if(move){if(!extendedThrust)f.stamina-=move.cost;f.techniqueCooldown=7;}
   super.beginAttack(f);
  }
- attackReach(f){return TECHNIQUES[f.technique]?.reach??super.attackReach(f);}
+ extendedThrust(technique){return technique==='spear_drive'&&this.folmer.version>=COMBAT_RULES;}
+ attackReach(f){return this.extendedThrust(f.technique)?super.attackReach(f):(TECHNIQUES[f.technique]?.reach??super.attackReach(f));}
  interrupt(f){f.attack=0;f.hit=false;f.moving=0;f.technique=null;}
  react(i,id,blocked){
   const f=this.fighters[i],e=this.fighters[1-i];
@@ -64,7 +69,7 @@ export class Duel extends LegacyDuel{
  setTactic(kind,value){const choices={target:TARGETS,style:STYLES,pace:PACES};if(!choices[kind]?.[value]||!['ready','fighting'].includes(this.phase))return false;this.folmer[kind]=value;this.emit('tactic',{kind,value});return true;}
  tick(dt){
   const originals=this.fighters.map(f=>({tempo:f.tempo,damageScale:f.damageScale,blockBonus:f.blockBonus,regenBonus:f.regenBonus,enraged:f.enraged,x:f.x}));
-  this.fighters.forEach((f,i)=>{const style=STYLES[tacticsFor(this,f,i)?.style]||STYLES.balance,pace=paceFor(this,f,i);f.techniqueCooldown=Math.max(0,f.techniqueCooldown-dt);f.trip=Math.max(0,f.trip-dt);f.parry=Math.max(0,f.parry-dt*3);f.dodge=Math.max(0,f.dodge-dt*3);f.stun=Math.max(0,f.stun-dt);f.stunResist=Math.max(0,f.stunResist-dt);if(f.stun>0)f.cooldown=Math.max(f.cooldown,f.stun);f.tempo*=style.interval*pace.interval*(1+f.zones.arms*.1+f.zones.legs*(this.folmer.version>=COMBAT_RULES?.12:.06));f.damageScale*=style.damage*(1-f.zones.arms*.12);f.blockBonus-=f.heavy&&f.shieldIntegrity===0?(f.profile.shieldBlock||0):0;f.blockBonus+=style.guard+(f.ward>0?.12:0)-f.zones.arms*(this.folmer.version>=COMBAT_RULES?.047:.025);f.regenBonus=(f.regenBonus||0)+pace.regen-5-f.zones.body*.7;
+  this.fighters.forEach((f,i)=>{const style=STYLES[tacticsFor(this,f,i)?.style]||STYLES.balance,pace=paceFor(this,f,i);f.techniqueCooldown=Math.max(0,f.techniqueCooldown-dt);f.trip=Math.max(0,f.trip-dt);f.parry=Math.max(0,f.parry-dt*3);f.dodge=Math.max(0,f.dodge-dt*3);f.stun=Math.max(0,f.stun-dt);f.stunResist=Math.max(0,f.stunResist-dt);if(f.stun>0)f.cooldown=Math.max(f.cooldown,f.stun);f.tempo*=style.interval*pace.interval*(1+f.zones.arms*.1+f.zones.legs*(this.folmer.version>=MATCHUP_RULES?.12:.06));f.damageScale*=style.damage*(1-f.zones.arms*.12);f.blockBonus-=f.heavy&&f.shieldIntegrity===0?(f.profile.shieldBlock||0):0;f.blockBonus+=style.guard+(f.ward>0?.12:0)-f.zones.arms*(this.folmer.version>=MATCHUP_RULES?.047:.025);f.regenBonus=(f.regenBonus||0)+pace.regen-5-f.zones.body*.7;
 
    f.mana=clamp(f.mana+dt*1.5,0,60);f.ward=Math.max(0,f.ward-dt);for(const k in f.skillCooldown)f.skillCooldown[k]=Math.max(0,f.skillCooldown[k]-dt);
   });
@@ -81,9 +86,10 @@ export class Duel extends LegacyDuel{
   const f=this.fighters[i],e=this.fighters[1-i];
   const technique=f.technique;
   const chosen=i===0?this.folmer.target:enemyTarget(this.rng.next(),f.profile.arenaTactics?.target);
-  const zone=technique==='shield_bash'?'head':technique==='spear_drive'?'legs':chosen;
+  const extendedThrust=this.extendedThrust(technique);
+  const zone=technique==='shield_bash'?'head':technique==='spear_drive'&&!extendedThrust?'legs':chosen;
   const target=TARGETS[zone];
-  const current=this.folmer.version>=COMBAT_RULES;
+  const current=this.folmer.version>=MATCHUP_RULES;
   const matchup=current?matchupStrike(f,e,zone,tacticsFor(this,f,i),tacticsFor(this,e,1-i),Math.abs(f.x-e.x),technique):null;
   const accuracy=target.accuracy+e.zones.legs*.025-f.zones.arms*.025+(matchup?.accuracy||0);
   if(!inRange||f.stun>0||(technique==='shield_bash'&&f.shieldIntegrity===0)||this.rng.next()>clamp(accuracy,.45,.99)){
@@ -96,7 +102,7 @@ export class Duel extends LegacyDuel{
   const ward=e.profile.damageReduction||0;
   const pierced=ward*(matchup?.armorPiercing||0);
   const armorFactor=pierced>0&&ward<1?(1-ward+pierced)/(1-ward):1;
-  const techniqueDamage=TECHNIQUES[technique]?.damage??1;
+  const techniqueDamage=extendedThrust?1:(TECHNIQUES[technique]?.damage??1);
   f.damageScale*=target.damage*techniqueDamage;
   if(matchup){f.damageScale*=matchup.damage*armorFactor;e.blockBonus+=matchup.block;}
   super.resolve(i,true);
@@ -124,5 +130,5 @@ export class Duel extends LegacyDuel{
   if(technique&&e.hp>0)this.react(i,technique,false);
  }
  snapshot(){return {...super.snapshot(),folmer:structuredClone(this.folmer)};}
- static restore(data){const old=LegacyDuel.restore(data),d=new Duel(data.seed,data.profiles);Object.assign(d,old);d.folmer={version:1,target:'body',style:'balance',pace:'normal',...(data.folmer||{})};if(![1,COMBAT_RULES].includes(d.folmer.version)||!TARGETS[d.folmer.target]||!STYLES[d.folmer.style]||!PACES[d.folmer.pace])throw Error('Повреждены боевые настройки');d.fighters=d.fighters.map((f,i)=>({...new Duel(data.seed,data.profiles).fighters[i],...f,config:config(f.config||f.profile.folmer)}));for(const f of d.fighters){if(!Object.values(f.zones).every(n=>Number.isFinite(n)&&n>=0&&n<=3)||!['blood','mana','ward','stun','stunResist','parry','dodge','skillClock'].every(k=>Number.isFinite(f[k])&&f[k]>=0)||!Object.values(f.skillCooldown).every(n=>Number.isFinite(n)&&n>=0))throw Error('Повреждено состояние способностей');if((f.technique!==null&&!Object.hasOwn(TECHNIQUES,f.technique))||!['techniqueCooldown','trip','shieldDamage','shieldIntegrity'].every(k=>Number.isFinite(f[k])&&f[k]>=0)||f.shieldIntegrity>100||!Number.isFinite(f.pushVelocity))throw Error('Повреждено состояние боевого приёма');}return d;}
+ static restore(data){const old=LegacyDuel.restore(data),d=new Duel(data.seed,data.profiles);Object.assign(d,old);d.folmer={version:1,target:'body',style:'balance',pace:'normal',...(data.folmer||{})};if(![1,MATCHUP_RULES,COMBAT_RULES].includes(d.folmer.version)||!TARGETS[d.folmer.target]||!STYLES[d.folmer.style]||!PACES[d.folmer.pace])throw Error('Повреждены боевые настройки');d.fighters=d.fighters.map((f,i)=>({...new Duel(data.seed,data.profiles).fighters[i],...f,config:config(f.config||f.profile.folmer)}));for(const f of d.fighters){if(!Object.values(f.zones).every(n=>Number.isFinite(n)&&n>=0&&n<=3)||!['blood','mana','ward','stun','stunResist','parry','dodge','skillClock'].every(k=>Number.isFinite(f[k])&&f[k]>=0)||!Object.values(f.skillCooldown).every(n=>Number.isFinite(n)&&n>=0))throw Error('Повреждено состояние способностей');if((f.technique!==null&&!Object.hasOwn(TECHNIQUES,f.technique))||!['techniqueCooldown','trip','shieldDamage','shieldIntegrity'].every(k=>Number.isFinite(f[k])&&f[k]>=0)||f.shieldIntegrity>100||!Number.isFinite(f.pushVelocity))throw Error('Повреждено состояние боевого приёма');}return d;}
 }
