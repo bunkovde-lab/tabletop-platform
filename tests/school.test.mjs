@@ -15,13 +15,13 @@ const run=(s,id,c)=>{const p=s.begin(id,c),d=new Duel(p.seed,p.profiles);d.start
  f.hp=18;f.injuryDays=2;f.fatigue=90;s.heal(f.id);assert.throws(()=>s.train(f.id,'strength'));s.nextDay();assert(f.task);s.nextDay();assert.equal(f.hp,s.maxHp(f));assert.equal(f.injuryDays,0);assert.equal(f.fatigue,0);assert(s.available(f));
 }
 {
- const s=new School();assert.throws(()=>s.begin('g1','champion'));s.fighter('g1').assetPack='split-test';
+ const s=new School();assert.throws(()=>s.begin('g1','champion'));s.fighter('g1').assetPack='split-test';s.fighter('g1').headVariant='face_soren';
  const start=s.state.gold,p=s.begin('g1','show');
- assert.equal(p.profiles[0].assetPack,'split-test');assert.equal(p.profiles[1].assetPack,undefined);
+ assert.equal(p.profiles[0].assetPack,'split-test');assert.equal(p.profiles[0].headVariant,'face_soren');assert.equal(p.profiles[1].assetPack,undefined);
  assert.equal(s.state.gold,start-20);assert.throws(()=>s.begin('g2','duel'));assert.throws(()=>s.nextDay());assert.throws(()=>s.buy('sword-1'));
  let d=new Duel(p.seed,p.profiles);d.start();d.order('guard');for(let i=0;i<777;i++)d.step(1/60);
  s.state.pendingBattle.checkpoint=d.snapshot();const saved=new School(s.export());let restored=Duel.restore(saved.state.pendingBattle.checkpoint);
- assert.equal(restored.fighters[0].profile.assetPack,'split-test');
+ assert.equal(restored.fighters[0].profile.assetPack,'split-test');assert.equal(restored.fighters[0].profile.headVariant,'face_soren');
  while(d.phase==='fighting'){d.step(1/60);restored.step(1/60);}assert.deepEqual(restored.snapshot(),d.snapshot());
  const r=saved.settle(restored);assert(r.income>=80);assert.equal(saved.state.gold,start-20+r.income);assert.equal(saved.state.pendingBattle,null);assert.throws(()=>saved.settle(restored));assert.throws(()=>saved.begin('g1','duel'));assert.throws(()=>saved.begin('g2','show'));
 }

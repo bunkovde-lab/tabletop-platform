@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "id": "folmer-wardrobe-v1",
+  "standard": "FOLMER_HUMANOID_V1",
+  "resourceCount": 15,
+  "uniqueBaseSprites": 0,
+  "atlasSize": [
+    2048,
+    948
+  ],
+  "trimPreservesPivots": true,
+  "warnings": []
+}
