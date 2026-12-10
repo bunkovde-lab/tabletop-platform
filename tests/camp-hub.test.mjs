@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {School} from '../dist/school.js';
+import {campHub} from '../dist/camp-hub.js';
+const school=School.foundCompany({name:'Ильва <Рельма>',role:'murmillo',origin:'pit'});
+const fighter=school.state.roster[0];
+school.state.event=null;
+fighter.hp=1;
+const render=zone=>campHub({school,fighter,portrait:()=>'<canvas></canvas>',zone});
+const html=render('forge');
+assert.match(html,/Лагерь компании/);
+assert.match(html,/Ильва &lt;Рельма&gt;/);
+assert.match(html,/data-camp-heal=/);
+assert.match(html,/data-extra="workshop"/);
+assert.match(html,/data-world-action="camp" data-id="repair"/);
+for(const zone of ['hq','clinic','barracks','forge','training','stock','contracts','ritual','road']){
+ assert.match(html,new RegExp('data-camp-zone="'+zone+'"'));
+ assert.match(render(zone),new RegExp('data-camp-zone="'+zone+'" aria-pressed="true"'));
+}
+assert.match(render('ritual'),/data-do="folmer-build"/);
+assert.match(render('road'),/data-do="settlement-map"/);
+assert.match(render('stock'),/data-camp-go="items"/);
+const manifest=JSON.parse(readFileSync(new URL('../dist/assets/camp-ui/manifest.json',import.meta.url),'utf8'));
+for(const name of manifest.files)assert.ok(existsSync(new URL('../dist/assets/camp-ui/'+name,import.meta.url)),name);
+console.log('Camp hub: nine zones, live injury and actions, escaping and generated asset manifest passed.');

@@ -62,3 +62,13 @@ body:has(#screen) > footer .campaign-icon{width:25px;height:25px;object-fit:cont
 #secondary-sections #day{grid-column:1/-1}
 @media(max-width:520px){.camp-scene{min-height:0;aspect-ratio:3/2}.camp-hub .camp-hotspot{min-height:38px;font-size:10px;padding:2px 4px}.camp-scene-heading h1{font-size:15px}.camp-scene-heading small{font-size:10px}.camp-hub .camp-hotspot img{width:16px;height:16px}body:has(#screen)>footer .campaign-icon{width:22px;height:22px}}
 @media(max-width:360px){body:has(#screen)>footer{gap:2px;padding:3px 2px}body:has(#screen)>footer>button{font-size:9px}}
+
+/* Apply the reference's shared metal and leather surfaces throughout the campaign,
+   without replacing distinct settlement, arena or map imagery. */
+body:has(#screen) > header{background:#181411 url(assets/camp-ui/panel.webp) center/100% 100%;border-color:#96754a}
+#screen:not([data-view=school]) .alpha-panel{background-color:#211914;background-image:url(assets/camp-ui/panel.webp);background-size:100% 100%;border-color:#846844}
+#screen:not([data-view=school]) :is(.alpha-actions,.hero-tabs,.alpha-menu-actions) > button,
+#modal #actions > button{background:#211914 url(assets/camp-ui/button.webp) center/100% 100%;border-color:#96754a;color:#f1dbb8}
+#screen:not([data-view=school]) :is(.alpha-actions,.hero-tabs,.alpha-menu-actions)>button:is(.alpha-primary,[aria-pressed=true],[aria-current=page]),
+#modal #actions > button:first-child:not(:disabled){background-image:url(assets/camp-ui/button-active.webp)}
+#modal[open]{background:#221a16 url(assets/camp-ui/panel.webp) center/100% 100%;border-color:#a38355}

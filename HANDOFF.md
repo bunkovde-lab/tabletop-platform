@@ -46,4 +46,4 @@
 
 ## UI-CAMP-001 · рабочая ветка
 
-Задача [#25](https://github.com/bunkovde-lab/tabletop-platform/issues/25), ветка `ui/camp-hub-portrait`. Лагерь становится основным экраном кампании; новый модуль `dist/camp-hub.js`, стили `dist/camp-hub.css`, переходы через `dist/sample.js`, меню `dist/index.html`, сценарий `tests/browser/company.cjs`. Сохранение не меняется. До приёмки используются имеющиеся фон refuge и иконки campaign-ui; отдельный чистый AI-фон, новые текстуры и визуальная проверка ещё нужны. PR #24 по аренам может пересекаться в sample.js; перед слиянием сохранить обе стороны.
+Задача [#25](https://github.com/bunkovde-lab/tabletop-platform/issues/25), ветка `ui/camp-hub-portrait`. Лагерь становится основным экраном кампании; новый модуль `dist/camp-hub.js`, стили `dist/camp-hub.css`, переходы через `dist/sample.js`, меню `dist/index.html`, сценарий `tests/browser/company.cjs`. Сохранение не меняется. AI-фон и 22 графических элемента добавлены в `dist/assets/camp-ui/`, подключены к интерфейсу; ручная визуальная приёмка ещё нужна. См. `docs/folmer/UI-CAMP-001.md`. PR #24 по аренам может пересекаться в sample.js; перед слиянием сохранить обе стороны.
