@@ -36,6 +36,10 @@
 
 [Задача #17](https://github.com/bunkovde-lab/tabletop-platform/issues/17). Формы кампании расширяет `dist/pickers.js`, шкалы строит `dist/fighter-ui.js`, макет окна задаёт `dist/interaction.css`. Атлас открытого шлема имеет ревизию 2, сборка выполняется через `python3 tools/asset-pipeline/build-classic-armory.py`. [Проверки и кадры](docs/folmer/MOBILE.md).
 
+## Арены и соперники
+
+Составы и экипировка находятся в `dist/arena-opponents.js`, площадки и сезон в `dist/journey.js` и `dist/league.js`. Афиша, правила, источники изображений и проверка описаны в [ARENAS.md](docs/folmer/ARENAS.md).
+
 ## Портреты в кампании
 
 [Задача #19](https://github.com/bunkovde-lab/tabletop-platform/issues/19). Выбор бойца и панель отряда находятся в `dist/company-ui.js`, портрет использует исходный атлас головы и шлема в `dist/animation/canvas-preview.js`. Форму выбора лица оставили при создании командира. [Мобильные проверки](docs/folmer/MOBILE.md).

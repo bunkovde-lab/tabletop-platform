@@ -47,7 +47,7 @@ async function run() {
       if (width === 390) {
         let release;
         const hold = new Promise(resolve=>release=resolve);
-        await page.route('**/sample.js?v=arena1',async route=>{await hold;await route.continue();});
+        await page.route('**/sample.js?v=arena-season',async route=>{await hold;await route.continue();});
         await page.goto(base+'/index.html',{waitUntil:'commit'});
         await page.locator('#campaign-loader').waitFor();
         await inFrame(page.locator('#campaign-loader'));
@@ -153,7 +153,7 @@ async function run() {
         assert.equal(facing,-1);
       }
       const offer = page.locator('[data-contract=practice]');
-      assert.match(await offer.textContent(),/Север[\s\S]*Здоровье.*Сила.*Техника/);
+      assert.match(await offer.textContent(),/Ардт[\s\S]*Здоровье.*Сила.*Техника/);
       await capture('arena-board');
       await offer.tap();
       const modal = page.locator('#modal[open]');

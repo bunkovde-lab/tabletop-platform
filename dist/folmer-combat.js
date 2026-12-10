@@ -2,6 +2,12 @@ import {Duel as LegacyDuel} from './combat.js';
 export const TARGETS={head:{name:'Голова',icon:0,accuracy:.76,damage:1.13},body:{name:'Корпус',icon:1,accuracy:.96,damage:1},arms:{name:'Руки',icon:2,accuracy:.85,damage:.82},legs:{name:'Ноги',icon:3,accuracy:.88,damage:.86}};
 export const STYLES={attack:{name:'Атака',icon:4,interval:.85,damage:1.12,guard:-.08},balance:{name:'Баланс',icon:5,interval:1,damage:1,guard:0},guard:{name:'Защита',icon:6,interval:1.24,damage:.9,guard:.13}};
 export const PACES={slow:{name:'Размеренный',icon:7,interval:1.25,cost:.8,regen:6},normal:{name:'Обычный',icon:8,interval:1,cost:1,regen:4},fast:{name:'Высокий',icon:9,interval:.76,cost:1.35,regen:2.5}};
+const ENEMY_TARGETS=['head','body','arms','legs'];
+const tacticsFor=(duel,f,index)=>index===0?duel.folmer:f.profile.arenaTactics;
+const paceFor=(duel,f,index)=>{
+ const preferred=tacticsFor(duel,f,index)?.pace;
+ return PACES[index===1&&preferred==='fast'&&f.stamina<34?'normal':preferred]||PACES.normal;
+};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const config=p=>({blood:!!p?.blood,magic:!!p?.magic,mutation:['none','arm','legs','head'].includes(p?.mutation)?p.mutation:'none'});
 export class Duel extends LegacyDuel{
@@ -9,12 +15,12 @@ export class Duel extends LegacyDuel{
  setTactic(kind,value){const choices={target:TARGETS,style:STYLES,pace:PACES};if(!choices[kind]?.[value]||!['ready','fighting'].includes(this.phase))return false;this.folmer[kind]=value;this.emit('tactic',{kind,value});return true;}
  tick(dt){
   const originals=this.fighters.map(f=>({tempo:f.tempo,damageScale:f.damageScale,blockBonus:f.blockBonus,regenBonus:f.regenBonus,enraged:f.enraged,x:f.x}));
-  this.fighters.forEach((f,i)=>{const style=STYLES[i===0?this.folmer.style:'balance'],pace=PACES[i===0?this.folmer.pace:'normal'];f.parry=Math.max(0,f.parry-dt*3);f.dodge=Math.max(0,f.dodge-dt*3);f.stun=Math.max(0,f.stun-dt);f.stunResist=Math.max(0,f.stunResist-dt);if(f.stun>0)f.cooldown=Math.max(f.cooldown,f.stun);f.tempo*=style.interval*pace.interval*(1+f.zones.arms*.1+f.zones.legs*.06);f.damageScale*=style.damage*(1-f.zones.arms*.12);f.blockBonus+=style.guard+(f.ward>0?.12:0)-f.zones.arms*.025;f.regenBonus=(f.regenBonus||0)+pace.regen-5-f.zones.body*.7;
+  this.fighters.forEach((f,i)=>{const style=STYLES[tacticsFor(this,f,i)?.style]||STYLES.balance,pace=paceFor(this,f,i);f.parry=Math.max(0,f.parry-dt*3);f.dodge=Math.max(0,f.dodge-dt*3);f.stun=Math.max(0,f.stun-dt);f.stunResist=Math.max(0,f.stunResist-dt);if(f.stun>0)f.cooldown=Math.max(f.cooldown,f.stun);f.tempo*=style.interval*pace.interval*(1+f.zones.arms*.1+f.zones.legs*.06);f.damageScale*=style.damage*(1-f.zones.arms*.12);f.blockBonus+=style.guard+(f.ward>0?.12:0)-f.zones.arms*.025;f.regenBonus=(f.regenBonus||0)+pace.regen-5-f.zones.body*.7;
 
    f.mana=clamp(f.mana+dt*1.5,0,60);f.ward=Math.max(0,f.ward-dt);for(const k in f.skillCooldown)f.skillCooldown[k]=Math.max(0,f.skillCooldown[k]-dt);
   });
   const index=this.fighters.map(f=>f.attackIndex);super.tick(dt);
-  this.fighters.forEach((f,i)=>{const pace=PACES[i===0?this.folmer.pace:'normal'];if(f.attackIndex>index[i])f.stamina=clamp(f.stamina-17*(pace.cost-1),0,100);const state=originals[i],x=f.stun>0?state.x:state.x+(f.x-state.x)*(1-f.zones.legs*.16),enraged=f.enraged;Object.assign(f,{tempo:state.tempo,damageScale:state.damageScale*(!state.enraged&&enraged?1.18:1),blockBonus:state.blockBonus,regenBonus:state.regenBonus});f.x=x;});
+  this.fighters.forEach((f,i)=>{const pace=paceFor(this,f,i);if(f.attackIndex>index[i])f.stamina=clamp(f.stamina-17*(pace.cost-1),0,100);const state=originals[i],x=f.stun>0?state.x:state.x+(f.x-state.x)*(1-f.zones.legs*.16),enraged=f.enraged;Object.assign(f,{tempo:state.tempo,damageScale:state.damageScale*(!state.enraged&&enraged?1.18:1),blockBonus:state.blockBonus,regenBonus:state.regenBonus});f.x=x;});
   if(this.phase==='fighting')this.skills(dt);
  }
  skills(dt){this.fighters.forEach((f,i)=>{const e=this.fighters[1-i];f.skillClock+=dt;
@@ -22,7 +28,13 @@ export class Duel extends LegacyDuel{
   if(f.config.blood&&f.blood>=25&&f.hp<f.maxHp*.75&&f.skillCooldown.blood===0){f.blood-=25;const heal=Math.min(f.maxHp-f.hp,f.maxHp*.08);f.hp+=heal;f.skillCooldown.blood=9;this.emit('ability',{i,skill:'blood',label:'КРОВАВОЕ ВОССТАНОВЛЕНИЕ'});}
   if(f.config.mutation!=='none'&&f.skillClock>=9&&f.stamina>=18&&f.skillCooldown.mutation===0&&Math.abs(f.x-e.x)<260&&f.stun<=0){f.skillClock=0;f.stamina-=18;f.skillCooldown.mutation=9;const damage=Math.min(e.hp,4*f.damageScale);e.hp-=damage;f.damage+=damage;f.hits++;e.hurt=1;this.emit('ability',{i,skill:'mutation',label:'МУТАЦИЯ'});this.emit('hit',{i,target:1-i,damage,critical:false,zone:'body'});}
  });if(this.fighters.some(f=>f.hp<=0))this.finish(this.fighters[0].hp>0?0:1,'submission');}
- resolve(i,inRange){const f=this.fighters[i],e=this.fighters[1-i],zone=i===0?this.folmer.target:['head','body','arms','legs'][Math.floor(this.rng.next()*4)],target=TARGETS[zone];
+ resolve(i,inRange){
+  const f=this.fighters[i],e=this.fighters[1-i];
+  const preferred=f.profile.arenaTactics?.target;
+  const roll=i===0?0:this.rng.next();
+  const zone=i===0?this.folmer.target:roll<.5&&Object.hasOwn(TARGETS,preferred)
+   ?preferred:ENEMY_TARGETS[Math.floor((Object.hasOwn(TARGETS,preferred)?roll*2-1:roll)*4)];
+  const target=TARGETS[zone];
   if(!inRange||f.stun>0||this.rng.next()>clamp(target.accuracy+e.zones.legs*.025-f.zones.arms*.025,.45,.99)){e.dodge=1;this.emit('miss',{i,target:1-i,zone});return;}
   const before=this.events.length,damageScale=f.damageScale;f.damageScale*=target.damage;super.resolve(i,true);f.damageScale=damageScale;
   const event=this.events.slice(before).find(x=>x.type==='hit');if(!event){if(e.block>0&&this.rng.next()<.45){e.parry=1;this.emit('parry',{i,target:1-i});}return;}

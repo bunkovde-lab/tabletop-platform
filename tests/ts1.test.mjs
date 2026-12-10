@@ -12,7 +12,7 @@ record('Immediate surrender: zero rewards, paid fee retained, no extra fine, day
  const s=new School(),gold=s.state.gold,p=s.begin('g1','show'),d=new Duel(p.seed,p.profiles);d.start();assert.equal(p.settlementRules,2);d.surrender();const r=s.settle(d);zero(r);assert.equal(s.state.gold,gold-20);assert.equal(s.state.losses,1);assert.equal(s.fighter('g1').losses,1);assert(s.state.history[0].text.includes('Сдача'));assert.throws(()=>s.begin('g1','duel'));assert.throws(()=>s.begin('g2','show'));assert.throws(()=>s.settle(d));
 });
 record('Surrender after 3–4 seconds with zero own hits: zero rewards',()=>{
- const s=new School(),p=s.begin('g1','practice'),d=new Duel(p.seed,p.profiles);d.start();step(d,3.13);assert.equal(d.fighters[0].hits,0);assert(d.time>=3&&d.time<4);d.surrender();zero(s.settle(d));
+ const s=new School(),p=s.begin('g1','practice'),d=new Duel(p.seed,p.profiles);d.start();for(const fighter of d.fighters)fighter.cooldown=5;step(d,3.13);assert.equal(d.fighters[0].hits,0);assert(d.time>=3&&d.time<4);d.surrender();zero(s.settle(d));
 });
 record('Surrender after own hits: zero rewards, damage and equipment wear retained',()=>{
  const s=new School();const item=s.buy('sword-1');s.equip('g1','weapon',item.id);const p=s.begin('g1','duel'),d=new Duel(p.seed,p.profiles);d.start();while(d.fighters[0].hits<2&&d.phase==='fighting')d.step(1/60);assert.equal(d.phase,'fighting');const hp=d.fighters[0].hp,gold=s.state.gold;d.surrender();zero(s.settle(d));assert.equal(s.state.gold,gold);assert.equal(s.fighter('g1').hp,Math.max(18,hp));assert.equal(s.fighter('g1').injuryDays,2);assert(s.fighter('g1').fatigue>0);assert(item.condition<100);
